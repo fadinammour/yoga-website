@@ -35,12 +35,12 @@ Synchronizes website text and photography from the read-only `Yoga_Site_CMS/` Go
 - Normalizes `[COURS_STUDIOS]` external URLs via `_normalize_http_url()` (auto-prepends `https://` to bare domains, strips unsafe schemes such as `javascript:`) and preserves malformed studio rows as notes rather than raising.
 - Normalizes `[CONTACT]` Instagram values (handles `@user`, schemeless `instagram.com/user`, and mobile `?igsh=` share URLs via `urllib.parse.urlparse`), WhatsApp (`https://wa.me/<digits>`), and phone (`tel:...`).
 - Transliterates Unicode accents when deriving album slugs (`01_Lumière_Matinale` → `lumiere-matinale`) and disambiguates collisions via `disambiguate_slug()` (`-2`, `-3`).
-- Parses optional mobile `[CAPTIONS]` / `[LEGENDES]` blocks inside album `description` Docs (`IMG_001.jpg: FR | EN`), overriding Drive file `description` metadata on case-insensitive filename match.
+- Parses the single album caption source: optional `[LEGENDES]` / `[CAPTIONS]` block inside each album's `description` Google Doc, matching photos by 1-based position (`1 : FR | EN`), filename stem, or exact filename (case-insensitive).
 
 ### 2. Image Optimization (`scripts/image_processor.py`)
 - Registers `pillow-heif` lazily if installed so native iPhone `.heic`/`.heif` uploads decode cleanly.
 - Applies `ImageOps.exif_transpose()` before resizing so smartphone portrait photos retain vertical orientation.
-- Composites transparent images (`RGBA`/`LA`/palette transparency) onto warm canvas `#F7F5F0`.
+- Composites transparent images (`RGBA`/`LA`/palette transparency) onto warm canvas `#FCFBF8`.
 - Emits downscale-only WebP variants at target widths `(480, 960, 1600)` (plus native width if between thresholds or `< 480px`), never upscaling.
 - Emits relative paths (`media/<album-slug>/<id>-<w>w.webp` or `media/site/<role>-<w>w.webp`) without leading slashes so Astro's `withBase()` joins them safely.
 - Raises `ImageProcessingError` on unreadable/corrupt binaries; `sync_from_source` logs a warning to `stderr` and skips only the corrupt file.
@@ -49,7 +49,7 @@ Synchronizes website text and photography from the read-only `Yoga_Site_CMS/` Go
 - **Empty `Infos_Site`:** Falls back to full `src/data/sample-content.json` text while keeping real Drive albums and root images.
 - **Populated `Infos_Site`:** Never leaks fake sample schedules or placeholder contact info into omitted sections; only optional metadata (`site_title`, `tagline`, `legal`) falls back to defaults.
 - **Root images (`hero.*`, `portrait.*`):** First matching file (sorted alphabetically) wins; subsequent duplicates are skipped before download/processing to prevent disk overwrites.
-- **N+1 API prevention:** `DriveItem.description` is `str | None = None`; both `AppsScriptDriveSource.list_children` and `GoogleServiceAccountSource.list_children` populate `""` when empty, so `get_file_description()` is only invoked when `description is None`.
+- **Single caption source (zero metadata calls):** Photo captions come exclusively from each album's `description` Doc (`[LEGENDES]` / `[CAPTIONS]`); hidden Drive file `description` metadata is ignored, eliminating per-photo `get_file_description()` API calls.
 - **Secret hygiene:** Neither `GoogleServiceAccountSource` nor `AppsScriptDriveSource` echoes raw credential/token strings in exception messages.
 
 ---

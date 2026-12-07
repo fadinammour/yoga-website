@@ -78,6 +78,26 @@ def test_parse_album_description_falls_back_when_en_missing():
     assert captions == {}
 
 
+def test_parse_album_description_numbered_legendes():
+    raw = """Statues et arbres
+
+Promenades d'automne à Paris.
+
+[LEGENDES]
+1 : La Liberté en automne | Liberty in autumn
+3 : Souvenir d'automne | Autumn memory
+
+=== EN ===
+Statues and Trees
+
+Autumn walks in Paris.
+"""
+    title, desc, captions = parse_album_description(raw, "Fallback")
+    assert title == LocalizedText(fr="Statues et arbres", en="Statues and Trees")
+    assert captions["1"] == LocalizedText(fr="La Liberté en automne", en="Liberty in autumn")
+    assert captions["3"] == LocalizedText(fr="Souvenir d'automne", en="Autumn memory")
+
+
 def test_parse_infos_site_full_bilingual_with_bom_and_crlf():
     raw = """\ufeff[SITE_TITLE]\r
 Atelier Souffle & Lumière\r

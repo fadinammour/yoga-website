@@ -36,7 +36,6 @@ from scripts.parser import (
     disambiguate_slug,
     parse_album_description,
     parse_infos_site,
-    parse_photo_caption,
     slugify_album_folder,
 )
 
@@ -156,11 +155,6 @@ def sync_from_source(
             stem_lower == "portrait" and portrait_image is not None
         ):
             continue
-        raw_desc = (
-            item.description
-            if item.description is not None
-            else source.get_file_description(item.id)
-        )
         try:
             processed = process_image(
                 raw_bytes=source.download_file(item.id),
@@ -169,7 +163,7 @@ def sync_from_source(
                 url_prefix="media/site",
                 photo_id=item.id,
                 filename=item.name,
-                caption=parse_photo_caption(raw_desc),
+                caption=LocalizedText(fr="", en=""),
             )
             if stem_lower == "hero":
                 hero_image = processed
@@ -221,17 +215,15 @@ def sync_from_source(
                 key=lambda x: x.name.lower(),
             )
             processed_photos: list[ProcessedImage] = []
-            for img_item in image_items:
-                override = caption_overrides.get(img_item.name.strip().lower())
-                if override is not None:
-                    caption = override
-                else:
-                    raw_desc = (
-                        img_item.description
-                        if img_item.description is not None
-                        else source.get_file_description(img_item.id)
-                    )
-                    caption = parse_photo_caption(raw_desc)
+            for idx, img_item in enumerate(image_items, start=1):
+                fname_key = img_item.name.strip().lower()
+                stem_key = Path(img_item.name).stem.strip().lower()
+                caption = (
+                    caption_overrides.get(fname_key)
+                    or caption_overrides.get(stem_key)
+                    or caption_overrides.get(str(idx))
+                    or LocalizedText(fr="", en="")
+                )
                 try:
                     processed = process_image(
                         raw_bytes=source.download_file(img_item.id),
