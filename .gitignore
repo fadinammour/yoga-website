@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build outputs
+dist/
+.astro/
+
+# Generated CMS content & processed media binaries (NEVER commit!)
+public/media/
+src/data/site-content.json
+
+# Secrets & local environment
+.env
+.env.*
+*service-account*.json
+credentials*.json
+*.pem
+
+# Local scratch & Superpowers working artifacts
+.superpowers/
+docs/superpowers/
+.DS_Store
+Thumbs.db
