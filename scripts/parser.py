@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from typing import Any
+from typing import Any, TypeVar
+from urllib.parse import urlparse
 
 from scripts.models import ContactInfo, LocalizedList, LocalizedText, StudioClass
+
+_T = TypeVar("_T")
 
 _EN_DIVIDER_RE = re.compile(r"(?im)^\s*===\s*EN\s*===\s*$")
 _SECTION_HEADER_RE = re.compile(r"^\s*\[([^\]]+)\]\s*$")
@@ -38,6 +41,22 @@ _SECTION_ALIASES: dict[str, str] = {
     "CONTACT": "contact",
     "MENTIONS_LEGALES": "legal",
     "LEGAL": "legal",
+}
+
+_CONTACT_KEY_ALIASES: dict[str, str] = {
+    "EMAIL": "email",
+    "E_MAIL": "email",
+    "MAIL": "email",
+    "INSTAGRAM": "instagram",
+    "IG": "instagram",
+    "WHATSAPP": "whatsapp",
+    "PHONE": "phone",
+    "TEL": "phone",
+    "TELEPHONE": "phone",
+    "LOCATION": "location",
+    "LIEU": "location",
+    "ADRESSE": "location",
+    "NOTE": "note",
 }
 
 
@@ -195,8 +214,6 @@ def _split_sections(block: str) -> dict[str, str]:
 
 
 def _normalize_http_url(value: str) -> str:
-    from urllib.parse import urlparse
-
     cleaned = value.strip()
     if not cleaned:
         return ""
@@ -238,8 +255,6 @@ def _parse_studios(block: str) -> list[StudioClass]:
 
 
 def _normalize_instagram(value: str) -> tuple[str, str]:
-    from urllib.parse import urlparse
-
     cleaned = value.strip()
     if not cleaned:
         return "", ""
@@ -281,68 +296,48 @@ def _normalize_whatsapp_url(value: str) -> str:
     return f"https://wa.me/{digits}" if digits else ""
 
 
+def _extract_contact_fields(block: str) -> tuple[dict[str, str], list[str]]:
+    fields: dict[str, str] = {}
+    notes: list[str] = []
+    for raw_line in block.split("\n"):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if ":" in line:
+            raw_key, raw_val = line.split(":", 1)
+            canonical = _CONTACT_KEY_ALIASES.get(_ascii_key(raw_key))
+            if canonical is not None:
+                val = raw_val.strip()
+                if canonical == "note":
+                    if val:
+                        notes.append(val)
+                else:
+                    fields[canonical] = val
+                continue
+        notes.append(line)
+    return fields, notes
+
+
 def _parse_contact(fr_block: str, en_block: str) -> ContactInfo | None:
     if not fr_block.strip() and not en_block.strip():
         return None
 
-    def extract(block: str) -> tuple[dict[str, str], list[str]]:
-        kv: dict[str, str] = {}
-        notes: list[str] = []
-        for raw_line in block.split("\n"):
-            line = raw_line.strip()
-            if not line or line.startswith("#"):
-                continue
-            if ":" in line:
-                k, v = line.split(":", 1)
-                key = _ascii_key(k)
-                val = v.strip()
-                if key in {
-                    "EMAIL",
-                    "E_MAIL",
-                    "MAIL",
-                    "INSTAGRAM",
-                    "IG",
-                    "WHATSAPP",
-                    "PHONE",
-                    "TEL",
-                    "TELEPHONE",
-                    "LOCATION",
-                    "LIEU",
-                    "ADRESSE",
-                    "NOTE",
-                }:
-                    if key == "NOTE":
-                        if val:
-                            notes.append(val)
-                    else:
-                        kv[key] = val
-                    continue
-            notes.append(line)
-        return kv, notes
+    fr_fields, fr_notes = _extract_contact_fields(fr_block)
+    en_fields, en_notes = _extract_contact_fields(en_block)
 
-    fr_kv, fr_notes = extract(fr_block)
-    en_kv, en_notes = extract(en_block)
-
-    email = fr_kv.get("EMAIL") or fr_kv.get("E_MAIL") or fr_kv.get("MAIL") or en_kv.get("EMAIL", "")
-    ig_raw = fr_kv.get("INSTAGRAM") or fr_kv.get("IG") or en_kv.get("INSTAGRAM", "")
-    ig_handle, ig_url = _normalize_instagram(ig_raw)
-
-    wa_raw = fr_kv.get("WHATSAPP") or en_kv.get("WHATSAPP", "")
+    email = fr_fields.get("email") or en_fields.get("email", "")
+    ig_handle, ig_url = _normalize_instagram(
+        fr_fields.get("instagram") or en_fields.get("instagram", "")
+    )
+    wa_raw = fr_fields.get("whatsapp") or en_fields.get("whatsapp", "")
     wa_url = _normalize_whatsapp_url(wa_raw)
     wa_display = wa_raw if wa_raw and not wa_raw.startswith("http") else ""
 
-    phone_raw = (
-        fr_kv.get("PHONE")
-        or fr_kv.get("TEL")
-        or fr_kv.get("TELEPHONE")
-        or en_kv.get("PHONE", "")
-    )
+    phone_raw = fr_fields.get("phone") or en_fields.get("phone", "")
     phone_href = _normalize_phone_href(phone_raw)
 
-    loc_fr = fr_kv.get("LOCATION") or fr_kv.get("LIEU") or fr_kv.get("ADRESSE") or "Paris, France"
-    loc_en = en_kv.get("LOCATION") or en_kv.get("LIEU") or en_kv.get("ADRESSE") or loc_fr
-
-    final_en_notes = en_notes if en_notes else list(fr_notes)
+    loc_fr = fr_fields.get("location") or "Paris, France"
+    loc_en = en_fields.get("location") or loc_fr
 
     return ContactInfo(
         email=email,
@@ -353,8 +348,26 @@ def _parse_contact(fr_block: str, en_block: str) -> ContactInfo | None:
         phone_display=phone_raw,
         phone_href=phone_href,
         location=LocalizedText(fr=loc_fr, en=loc_en),
-        note=LocalizedList(fr=fr_notes, en=final_en_notes),
+        note=LocalizedList(fr=fr_notes, en=en_notes if en_notes else list(fr_notes)),
     )
+
+
+def _parse_localized_single_line(fr_raw: str, en_raw: str) -> LocalizedText | None:
+    fr_val = " ".join(_split_paragraphs(fr_raw))
+    en_val = " ".join(_split_paragraphs(en_raw)) or fr_val
+    if not (fr_val or en_val):
+        return None
+    return LocalizedText(fr=fr_val or en_val, en=en_val)
+
+
+def _merge_localized_lists(
+    fr_items: list[_T], en_items: list[_T]
+) -> tuple[list[_T], list[_T]] | None:
+    if not (fr_items or en_items):
+        return None
+    final_fr = fr_items if fr_items else list(en_items)
+    final_en = en_items if en_items else list(final_fr)
+    return final_fr, final_en
 
 
 def parse_infos_site(raw_text: str) -> dict[str, Any]:
@@ -369,33 +382,27 @@ def parse_infos_site(raw_text: str) -> dict[str, Any]:
 
     result: dict[str, Any] = {}
 
-    if fr_sections.get("site_title") or en_sections.get("site_title"):
-        fr_val = " ".join(_split_paragraphs(fr_sections.get("site_title", "")))
-        en_val = " ".join(_split_paragraphs(en_sections.get("site_title", ""))) or fr_val
-        if fr_val or en_val:
-            result["site_title"] = LocalizedText(fr=fr_val or en_val, en=en_val)
-
-    if fr_sections.get("tagline") or en_sections.get("tagline"):
-        fr_val = " ".join(_split_paragraphs(fr_sections.get("tagline", "")))
-        en_val = " ".join(_split_paragraphs(en_sections.get("tagline", ""))) or fr_val
-        if fr_val or en_val:
-            result["tagline"] = LocalizedText(fr=fr_val or en_val, en=en_val)
+    for key in ("site_title", "tagline"):
+        localized = _parse_localized_single_line(
+            fr_sections.get(key, ""), en_sections.get(key, "")
+        )
+        if localized is not None:
+            result[key] = localized
 
     for key in ("bio", "iyengar", "zoom", "private", "legal"):
-        fr_list = _split_paragraphs(fr_sections.get(key, ""))
-        en_list = _split_paragraphs(en_sections.get(key, ""))
-        if fr_list or en_list:
-            final_fr = fr_list if fr_list else list(en_list)
-            final_en = en_list if en_list else list(final_fr)
-            result[key] = LocalizedList(fr=final_fr, en=final_en)
+        merged = _merge_localized_lists(
+            _split_paragraphs(fr_sections.get(key, "")),
+            _split_paragraphs(en_sections.get(key, "")),
+        )
+        if merged is not None:
+            result[key] = LocalizedList(fr=merged[0], en=merged[1])
 
-    studios_fr = _parse_studios(fr_sections.get("studios", ""))
-    studios_en = _parse_studios(en_sections.get("studios", ""))
-    if studios_fr or studios_en:
-        final_studios_fr = studios_fr if studios_fr else list(studios_en)
-        final_studios_en = studios_en if studios_en else list(final_studios_fr)
-        result["studios_fr"] = final_studios_fr
-        result["studios_en"] = final_studios_en
+    merged_studios = _merge_localized_lists(
+        _parse_studios(fr_sections.get("studios", "")),
+        _parse_studios(en_sections.get("studios", "")),
+    )
+    if merged_studios is not None:
+        result["studios_fr"], result["studios_en"] = merged_studios
 
     contact = _parse_contact(
         fr_sections.get("contact", ""), en_sections.get("contact", "")

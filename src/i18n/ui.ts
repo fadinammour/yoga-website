@@ -1,4 +1,4 @@
-import type { Lang } from "../lib/types";
+import type { Lang, RouteKey } from "../lib/types";
 
 export interface UiStrings {
   skipToContent: string;
@@ -44,10 +44,6 @@ export interface UiStrings {
     iyengarBannerText: string;
     iyengarBannerLink: string;
     studiosHeading: string;
-    studioColDay: string;
-    studioColTime: string;
-    studioColStudio: string;
-    studioColAddress: string;
     studioWebsite: string;
     zoomEyebrow: string;
     zoomHeading: string;
@@ -161,10 +157,6 @@ export const ui: Record<Lang, UiStrings> = {
       iyengarBannerText: "Envie d'en savoir plus sur la précision, les supports et l'esprit du Yoga Iyengar ?",
       iyengarBannerLink: "Découvrir le Yoga Iyengar",
       studiosHeading: "Cours collectifs en salle",
-      studioColDay: "Jour",
-      studioColTime: "Horaire",
-      studioColStudio: "Lieu / Studio",
-      studioColAddress: "Adresse",
       studioWebsite: "Infos",
       zoomEyebrow: "En ligne",
       zoomHeading: "Cours sur Zoom",
@@ -289,10 +281,6 @@ export const ui: Record<Lang, UiStrings> = {
       iyengarBannerText: "Curious about alignment, props, and the spirit of Iyengar Yoga?",
       iyengarBannerLink: "Discover Iyengar Yoga",
       studiosHeading: "In-person classes",
-      studioColDay: "Day",
-      studioColTime: "Time",
-      studioColStudio: "Venue / Studio",
-      studioColAddress: "Location",
       studioWebsite: "Details",
       zoomEyebrow: "Online",
       zoomHeading: "Zoom classes",
@@ -374,3 +362,19 @@ export const ui: Record<Lang, UiStrings> = {
     },
   },
 };
+
+export interface PrimaryNavItem {
+  key: RouteKey;
+  label: string;
+}
+
+export function getPrimaryNavItems(lang: Lang, showIyengar: boolean): PrimaryNavItem[] {
+  const nav = ui[lang].nav;
+  return [
+    { key: "yoga", label: nav.yoga },
+    ...(showIyengar ? [{ key: "iyengar" as RouteKey, label: nav.iyengar }] : []),
+    { key: "about", label: nav.about },
+    { key: "gallery", label: nav.gallery },
+    { key: "contact", label: nav.contact },
+  ];
+}

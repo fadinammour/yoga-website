@@ -1,11 +1,14 @@
-"""Google Drive read-only source adapters (Service Account API v3 + local gdrive CLI)."""
+"""Google Drive read-only source adapters (Service Account API v3, Apps Script Web App, gdrive CLI)."""
 
 from __future__ import annotations
 
+import base64
 import io
 import json
 import subprocess
 import tempfile
+import urllib.error
+import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -88,31 +91,28 @@ class GoogleServiceAccountSource:
 
         return items
 
-    def export_doc_text(self, file_id: str) -> str:
+    @staticmethod
+    def _download_media(request) -> bytes:
         from googleapiclient.http import MediaIoBaseDownload
 
-        request = self._service.files().export_media(
-            fileId=file_id, mimeType="text/plain"
-        )
-        buf = io.BytesIO()
-        downloader = MediaIoBaseDownload(buf, request)
-        done = False
-        while not done:
-            _, done = downloader.next_chunk()
-        return buf.getvalue().decode("utf-8", errors="replace")
-
-    def download_file(self, file_id: str) -> bytes:
-        from googleapiclient.http import MediaIoBaseDownload
-
-        request = self._service.files().get_media(
-            fileId=file_id, supportsAllDrives=True
-        )
         buf = io.BytesIO()
         downloader = MediaIoBaseDownload(buf, request)
         done = False
         while not done:
             _, done = downloader.next_chunk()
         return buf.getvalue()
+
+    def export_doc_text(self, file_id: str) -> str:
+        request = self._service.files().export_media(
+            fileId=file_id, mimeType="text/plain"
+        )
+        return self._download_media(request).decode("utf-8", errors="replace")
+
+    def download_file(self, file_id: str) -> bytes:
+        request = self._service.files().get_media(
+            fileId=file_id, supportsAllDrives=True
+        )
+        return self._download_media(request)
 
     def get_file_description(self, file_id: str) -> str:
         resp = (
@@ -182,17 +182,9 @@ class AppsScriptDriveSource:
         self._endpoint_url = endpoint_url.strip()
         self._token = token.strip()
         self._timeout = timeout
-        if opener is None:
-            import urllib.request
-
-            self._opener = urllib.request.urlopen
-        else:
-            self._opener = opener
+        self._opener = urllib.request.urlopen if opener is None else opener
 
     def _call(self, action: str, item_id: str) -> dict:
-        import urllib.error
-        import urllib.request
-
         body = json.dumps(
             {"token": self._token, "action": action, "id": item_id}
         ).encode("utf-8")
@@ -244,8 +236,6 @@ class AppsScriptDriveSource:
         return str(data.get("text", ""))
 
     def download_file(self, file_id: str) -> bytes:
-        import base64
-
         data = self._call("download", file_id)
         return base64.b64decode(str(data.get("base64", "")))
 

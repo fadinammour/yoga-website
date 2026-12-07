@@ -19,12 +19,13 @@ Renders a zero-bloat, WCAG AA accessible, bilingual (**FR / EN**) static portfol
 | `astro.config.mjs` | Static SSG config (`output: "static"`, `trailingSlash: "always"`), `@tailwindcss/vite`, env-driven `SITE_URL` and `BASE_PATH`. |
 | `src/lib/types.ts` | TypeScript interfaces mirroring `scripts/models.py` manifest schema. |
 | `src/lib/url-core.mjs` & `src/lib/urls.ts` | Pure URL joining (`withBase`), localized route mapping (`getLocalizedPath`, `getAlternatePath`), `buildSrcSet`, and `toAbsoluteUrl`. Split into `.mjs` core + `.ts` wrapper so Node's native test runner tests routing logic directly without a TS bundler. |
-| `src/lib/content.ts` | Build-time loader (`getSiteContent`, `getAlbumCover`, `getHeroOrFallbackImage`, `getDefaultOgImage`, `hasIyengarPage`, `getIyengarParagraphs`). |
-| `src/i18n/ui.ts` | All static UI copy, navigation labels, page titles, meta descriptions, and accessibility `aria-label` strings for `fr` and `en`. |
+| `src/lib/content.ts` | Build-time loader and image/content helpers (`getSiteContent`, `getAlbumCover`, `getHeroOrFallbackImage`, `getDefaultOgImage`, `getLargestVariant`, `getPhotoAlt`, `hasIyengarPage`, `getIyengarParagraphs`). |
+| `src/i18n/ui.ts` | All static UI copy, navigation labels, `getPrimaryNavItems()` shared navigation ordering, page titles, meta descriptions, and accessibility `aria-label` strings for `fr` and `en`. |
 | `src/styles/global.css` | Tailwind CSS v4 + `@tailwindcss/typography` + modern sans-serif design tokens (`Plus Jakarta Sans` + `Inter`, luminous ivory `#FCFBF8`, sand `#F4F1EA`, eucalyptus `#2F6F5E` / `#EBF2EE`, warm terracotta `#B85D3B` / `#F9EFE6`). |
 | `src/layouts/BaseLayout.astro` | HTML document shell: `<html lang>`, Google Fonts (`Plus Jakarta Sans`, `Inter`), canonical + `hreflang` (`fr`, `en`, `x-default`), Open Graph / Twitter metadata, skip-to-content link, `Header`, `Footer`. |
-| `src/components/Header.astro` | Minimal sticky nav (yoga-first ordering, optional Iyengar link), zero-JS `<details>` mobile menu, and route-preserving FR/EN toggle that stores `preferredLang` in `localStorage`. |
-| `src/components/Footer.astro` | Sober footer with localized nav (including optional Iyengar link), Instagram link, copyright, and legal notice link. |
+| `src/components/Header.astro` | Minimal sticky nav (yoga-first ordering via `getPrimaryNavItems`), zero-JS `<details>` mobile menu, and route-preserving FR/EN toggle that stores `preferredLang` in `localStorage`. |
+| `src/components/Footer.astro` | Sober footer with localized nav (via `getPrimaryNavItems`), Instagram link, copyright, and legal notice link. |
+| `src/components/AlbumCard.astro` | Reusable album cover card (responsive cover or title fallback, configurable `h2`/`h3` heading, photo count, optional excerpt) shared by `HomeView` and `GalleryView`. |
 | `src/components/ResponsiveImage.astro` | Emits `<img srcset sizes width height loading decoding fetchpriority>` using Pillow WebP variants for zero CLS. |
 | `src/components/Lightbox.astro` | Native HTML `<dialog>` lightbox for album pages with keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`), click-outside-to-close (`#lightbox-stage`), touch swipe, captions, and focus restoration. |
 | `src/views/*.astro` | 8 shared bilingual views (`HomeView`, `YogaView`, `IyengarView`, `GalleryView`, `AlbumView`, `AboutView`, `ContactView`, `LegalView`). |

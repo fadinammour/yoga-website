@@ -53,14 +53,10 @@ def _to_rgb(img: Image.Image) -> Image.Image:
 
 
 def _compute_target_widths(original_width: int) -> list[int]:
-    widths = [w for w in TARGET_WIDTHS if w < original_width]
-    if original_width in TARGET_WIDTHS:
+    widths = [w for w in TARGET_WIDTHS if w <= original_width]
+    if not widths or (original_width < TARGET_WIDTHS[-1] and original_width not in widths):
         widths.append(original_width)
-    elif original_width < TARGET_WIDTHS[0]:
-        widths = [original_width]
-    elif original_width < TARGET_WIDTHS[-1] and original_width not in widths:
-        widths.append(original_width)
-    return sorted(set(widths))
+    return sorted(widths)
 
 
 def process_image(
@@ -123,19 +119,14 @@ def process_image(
         raise ImageProcessingError(f"Failed to process image '{filename}': {exc}") from exc
 
 
-def _load_font(size: int, serif: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    candidates = (
-        [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
-        ]
-        if serif
-        else [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-        ]
-    )
-    for path in candidates:
+_SANS_FONT_CANDIDATES: tuple[str, ...] = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+)
+
+
+def _load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    for path in _SANS_FONT_CANDIDATES:
         if Path(path).exists():
             try:
                 return ImageFont.truetype(path, size=size)
@@ -175,8 +166,8 @@ def generate_placeholder_image(
 
     title_size = max(24, min(width, height) // 18)
     sub_size = max(16, min(width, height) // 36)
-    title_font = _load_font(title_size, serif=False)
-    sub_font = _load_font(sub_size, serif=False)
+    title_font = _load_font(title_size)
+    sub_font = _load_font(sub_size)
 
     cx = width // 2
     cy = height // 2

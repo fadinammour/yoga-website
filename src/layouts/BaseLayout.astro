@@ -2,7 +2,12 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { getDefaultOgImage, getSiteContent, hasIyengarPage } from "../lib/content";
+import {
+  getDefaultOgImage,
+  getLargestVariant,
+  getSiteContent,
+  hasIyengarPage,
+} from "../lib/content";
 import type { Lang, ProcessedImage, RouteKey } from "../lib/types";
 import { getLocalizedPath, toAbsoluteUrl, withBase } from "../lib/urls";
 import { ui } from "../i18n/ui";
@@ -31,9 +36,7 @@ const canonicalUrl = toAbsoluteUrl(currentPath, Astro.site);
 const frUrl = toAbsoluteUrl(frPath, Astro.site);
 const enUrl = toAbsoluteUrl(enPath, Astro.site);
 
-const resolvedOgImage = ogImage ?? getDefaultOgImage(content);
-const ogImageVariant =
-  resolvedOgImage?.variants[resolvedOgImage.variants.length - 1] ?? null;
+const ogImageVariant = getLargestVariant(ogImage ?? getDefaultOgImage(content));
 const ogImageUrl = ogImageVariant
   ? toAbsoluteUrl(withBase(ogImageVariant.path), Astro.site)
   : null;

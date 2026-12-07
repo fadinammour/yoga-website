@@ -1,5 +1,5 @@
 ---
-import { ui } from "../i18n/ui";
+import { getPrimaryNavItems, ui } from "../i18n/ui";
 import type { Lang, SiteContent } from "../lib/types";
 import { getLocalizedPath } from "../lib/urls";
 
@@ -12,6 +12,7 @@ interface Props {
 
 const { lang, siteTitle, content, showIyengar = false } = Astro.props;
 const t = ui[lang];
+const navItems = getPrimaryNavItems(lang, showIyengar);
 const year = new Date().getFullYear();
 ---
 
@@ -26,25 +27,16 @@ const year = new Date().getFullYear();
       </div>
 
       <nav aria-label={t.footerNavAria} class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--color-muted)]">
-        <a href={getLocalizedPath(lang, "yoga")} class="hover:text-[var(--color-accent)] transition-colors">
-          {t.nav.yoga}
-        </a>
         {
-          showIyengar && (
-            <a href={getLocalizedPath(lang, "iyengar")} class="hover:text-[var(--color-accent)] transition-colors">
-              {t.nav.iyengar}
+          navItems.map((item) => (
+            <a
+              href={getLocalizedPath(lang, item.key)}
+              class="hover:text-[var(--color-accent)] transition-colors"
+            >
+              {item.label}
             </a>
-          )
+          ))
         }
-        <a href={getLocalizedPath(lang, "about")} class="hover:text-[var(--color-accent)] transition-colors">
-          {t.nav.about}
-        </a>
-        <a href={getLocalizedPath(lang, "gallery")} class="hover:text-[var(--color-accent)] transition-colors">
-          {t.nav.gallery}
-        </a>
-        <a href={getLocalizedPath(lang, "contact")} class="hover:text-[var(--color-accent)] transition-colors">
-          {t.nav.contact}
-        </a>
         {
           content.contact.instagramUrl && (
             <a

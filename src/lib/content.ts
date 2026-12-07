@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Album, ProcessedImage, SiteContent } from "./types";
+import type { Album, ImageVariant, Lang, ProcessedImage, SiteContent } from "./types";
 
 let cachedContent: SiteContent | null = null;
 
@@ -28,8 +28,7 @@ export function getAlbumCover(album: Album): ProcessedImage | null {
   return album.photos[0];
 }
 
-export function getHeroOrFallbackImage(content: SiteContent): ProcessedImage | null {
-  if (content.site.heroImage) return content.site.heroImage;
+function getFirstAlbumCover(content: SiteContent): ProcessedImage | null {
   for (const album of content.albums) {
     const cover = getAlbumCover(album);
     if (cover) return cover;
@@ -37,14 +36,27 @@ export function getHeroOrFallbackImage(content: SiteContent): ProcessedImage | n
   return null;
 }
 
+export function getHeroOrFallbackImage(content: SiteContent): ProcessedImage | null {
+  return content.site.heroImage ?? getFirstAlbumCover(content);
+}
+
 export function getDefaultOgImage(content: SiteContent): ProcessedImage | null {
-  if (content.site.heroImage) return content.site.heroImage;
-  if (content.site.portraitImage) return content.site.portraitImage;
-  for (const album of content.albums) {
-    const cover = getAlbumCover(album);
-    if (cover) return cover;
-  }
-  return null;
+  return content.site.heroImage ?? content.site.portraitImage ?? getFirstAlbumCover(content);
+}
+
+export function getLargestVariant(image: ProcessedImage | null | undefined): ImageVariant | null {
+  if (!image || !image.variants.length) return null;
+  return image.variants[image.variants.length - 1];
+}
+
+export function getPhotoAlt(
+  photo: ProcessedImage,
+  lang: Lang,
+  albumTitle: string,
+  index: number,
+  photoLabel: string
+): string {
+  return photo.caption[lang] || `${albumTitle} — ${photoLabel} ${index + 1}`;
 }
 
 export function hasIyengarPage(content: SiteContent): boolean {
@@ -53,7 +65,7 @@ export function hasIyengarPage(content: SiteContent): boolean {
   return frLen > 0 || enLen > 0;
 }
 
-export function getIyengarParagraphs(content: SiteContent, lang: "fr" | "en"): string[] {
+export function getIyengarParagraphs(content: SiteContent, lang: Lang): string[] {
   const localized = content.iyengar?.[lang] ?? [];
   if (localized.length > 0) return localized;
   return content.iyengar?.fr ?? content.iyengar?.en ?? [];

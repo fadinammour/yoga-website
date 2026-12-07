@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AlbumCard from "../components/AlbumCard.astro";
 import ResponsiveImage from "../components/ResponsiveImage.astro";
 import { ui } from "../i18n/ui";
 import {
-  getAlbumCover,
   getHeroOrFallbackImage,
   getIyengarParagraphs,
   getSiteContent,
@@ -102,12 +102,7 @@ const zoomPreview = content.classes.zoom[lang][0] || "";
   <!-- Primary Focus: Yoga Teaching & Optional Yoga Iyengar -->
   <section class="border-t hairline py-16 sm:py-22">
     <div class="editorial-container grid md:grid-cols-12 gap-8">
-      <div
-        class:list={[
-          "surface-accent p-8 sm:p-10 flex flex-col justify-between gap-6",
-          showIyengar ? "md:col-span-7" : "md:col-span-7",
-        ]}
-      >
+      <div class="md:col-span-7 surface-accent p-8 sm:p-10 flex flex-col justify-between gap-6">
         <div>
           <p class="eyebrow">{t.home.yogaSectionEyebrow}</p>
           <h2 class="text-2xl sm:text-3xl font-semibold mt-3">
@@ -117,7 +112,7 @@ const zoomPreview = content.classes.zoom[lang][0] || "";
             studiosPreview.length > 0 && (
               <ul class="mt-6 space-y-2.5 text-sm text-[var(--color-muted)]">
                 {studiosPreview.map((item) => (
-                  <li class="flex flex-wrap gap-x-2 border-b border-[#d5e4dc] pb-2.5 last:border-b-0">
+                  <li class="flex flex-wrap gap-x-2 border-b border-[var(--color-accent-border)] pb-2.5 last:border-b-0">
                     {item.day && (
                       <span class="text-[var(--color-ink)] font-medium">
                         {item.day}
@@ -251,43 +246,14 @@ const zoomPreview = content.classes.zoom[lang][0] || "";
                   : "sm:grid-cols-2 lg:grid-cols-3",
             ]}
           >
-            {featuredAlbums.map((album) => {
-              const cover = getAlbumCover(album);
-              const count = album.photos.length;
-              const countLabel =
-                count === 1 ? t.gallery.photoSingular : t.gallery.photoPlural;
-              return (
-                <article class="group">
-                  <a
-                    href={getLocalizedPath(lang, "album", album.slug)}
-                    class="block"
-                  >
-                    {cover ? (
-                      <div class="photo-frame overflow-hidden bg-[var(--color-surface)] border hairline aspect-[4/3]">
-                        <ResponsiveImage
-                          image={cover}
-                          alt={cover.caption[lang] || album.title[lang]}
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          class="w-full h-full object-cover"
-                        />
-                      </div>
-                    ) : (
-                      <div class="aspect-[4/3] surface-card flex items-center justify-center text-sm text-[var(--color-muted)]">
-                        {album.title[lang]}
-                      </div>
-                    )}
-                    <div class="mt-3.5 flex items-baseline justify-between gap-3">
-                      <h3 class="text-lg font-medium group-hover:text-[var(--color-accent)] transition-colors">
-                        {album.title[lang]}
-                      </h3>
-                      <span class="text-xs text-[var(--color-muted)] shrink-0">
-                        {count} {countLabel}
-                      </span>
-                    </div>
-                  </a>
-                </article>
-              );
-            })}
+            {featuredAlbums.map((album) => (
+              <AlbumCard
+                album={album}
+                lang={lang}
+                headingLevel="h3"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
+            ))}
           </div>
         </div>
       </section>

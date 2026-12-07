@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ResponsiveImage from "../components/ResponsiveImage.astro";
 import Lightbox from "../components/Lightbox.astro";
 import { ui } from "../i18n/ui";
-import { getAlbumCover } from "../lib/content";
+import { getAlbumCover, getPhotoAlt } from "../lib/content";
 import type { Album, Lang } from "../lib/types";
 import { getLocalizedPath } from "../lib/urls";
 
@@ -54,7 +54,7 @@ const metaDesc = intro[0] || `${title} — ${t.gallery.metaTitle}`;
         <div class="columns-1 sm:columns-2 gap-8">
           {album.photos.map((photo, index) => {
             const caption = photo.caption[lang];
-            const alt = caption || `${title} — ${t.album.photoLabel} ${index + 1}`;
+            const alt = getPhotoAlt(photo, lang, title, index, t.album.photoLabel);
             return (
               <figure class="break-inside-avoid mb-8">
                 <button
