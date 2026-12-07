@@ -1,0 +1,31 @@
+---
+import type { ProcessedImage } from "../lib/types";
+import { buildSrcSet, withBase } from "../lib/urls";
+
+interface Props {
+  image: ProcessedImage;
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { image, alt, sizes, eager = false, class: className = "" } = Astro.props;
+const fallbackVariant =
+  image.variants[Math.min(1, image.variants.length - 1)] ?? image.variants[0];
+const src = fallbackVariant ? withBase(fallbackVariant.path) : "";
+const srcset = buildSrcSet(image.variants);
+---
+
+<img
+  src={src}
+  srcset={srcset}
+  sizes={sizes}
+  alt={alt}
+  width={image.width}
+  height={image.height}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+  fetchpriority={eager ? "high" : undefined}
+  class={className}
+/>

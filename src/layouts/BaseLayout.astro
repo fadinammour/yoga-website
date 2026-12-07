@@ -1,0 +1,89 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { getDefaultOgImage, getSiteContent } from "../lib/content";
+import type { Lang, ProcessedImage, RouteKey } from "../lib/types";
+import { getLocalizedPath, toAbsoluteUrl, withBase } from "../lib/urls";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+  slug?: string;
+  pageTitle: string;
+  description: string;
+  ogImage?: ProcessedImage | null;
+}
+
+const { lang, route, slug, pageTitle, description, ogImage } = Astro.props;
+const content = getSiteContent();
+const t = ui[lang];
+const siteTitle = content.site.title[lang];
+const fullTitle = route === "home" ? `${siteTitle} — ${content.site.tagline[lang]}` : `${pageTitle} — ${siteTitle}`;
+
+const frPath = getLocalizedPath("fr", route, slug);
+const enPath = getLocalizedPath("en", route, slug);
+const currentPath = lang === "fr" ? frPath : enPath;
+
+const canonicalUrl = toAbsoluteUrl(currentPath, Astro.site);
+const frUrl = toAbsoluteUrl(frPath, Astro.site);
+const enUrl = toAbsoluteUrl(enPath, Astro.site);
+
+const resolvedOgImage = ogImage ?? getDefaultOgImage(content);
+const ogImageVariant =
+  resolvedOgImage?.variants[resolvedOgImage.variants.length - 1] ?? null;
+const ogImageUrl = ogImageVariant
+  ? toAbsoluteUrl(withBase(ogImageVariant.path), Astro.site)
+  : null;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F7F5F0" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={frUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_US"} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content={ogImageUrl ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+    />
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[var(--color-ink)] focus:text-[var(--color-bg)] focus:px-4 focus:py-2 focus:text-sm"
+    >
+      {t.skipToContent}
+    </a>
+
+    <Header lang={lang} route={route} slug={slug} siteTitle={siteTitle} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer lang={lang} siteTitle={siteTitle} content={content} />
+  </body>
+</html>
