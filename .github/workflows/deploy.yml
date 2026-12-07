@@ -54,17 +54,21 @@ jobs:
 
       - name: Sync content & optimize photography from Google Drive
         env:
+          GOOGLE_APPS_SCRIPT_URL: ${{ secrets.GOOGLE_APPS_SCRIPT_URL }}
+          GOOGLE_APPS_SCRIPT_TOKEN: ${{ secrets.GOOGLE_APPS_SCRIPT_TOKEN }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_DRIVE_ROOT_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID }}
           ALLOW_SAMPLE_BUILD: ${{ vars.ALLOW_SAMPLE_BUILD }}
         run: |
-          if [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ] && [ -n "$GOOGLE_DRIVE_ROOT_FOLDER_ID" ]; then
+          if [ -n "$GOOGLE_APPS_SCRIPT_URL" ] && [ -n "$GOOGLE_APPS_SCRIPT_TOKEN" ] && [ -n "$GOOGLE_DRIVE_ROOT_FOLDER_ID" ]; then
+            python -m scripts.sync_drive --mode apps-script --clean
+          elif [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ] && [ -n "$GOOGLE_DRIVE_ROOT_FOLDER_ID" ]; then
             python -m scripts.sync_drive --mode service-account --clean
           elif [ "$ALLOW_SAMPLE_BUILD" = "true" ]; then
             echo "::notice::Using sample content because ALLOW_SAMPLE_BUILD=true and Drive secrets are not set."
             python -m scripts.sync_drive --mode sample --clean
           else
-            echo "::error::Missing required GitHub Secrets: GOOGLE_SERVICE_ACCOUNT_JSON and GOOGLE_DRIVE_ROOT_FOLDER_ID. Set them in Repository Settings > Secrets and variables > Actions (or set variable ALLOW_SAMPLE_BUILD=true for a sample preview)."
+            echo "::error::Missing Google Drive secrets. Set GOOGLE_DRIVE_ROOT_FOLDER_ID plus either (GOOGLE_APPS_SCRIPT_URL + GOOGLE_APPS_SCRIPT_TOKEN) for zero-GCP Apps Script, or GOOGLE_SERVICE_ACCOUNT_JSON for GCP Service Account (or set variable ALLOW_SAMPLE_BUILD=true for a sample preview)."
             exit 1
           fi
 

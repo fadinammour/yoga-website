@@ -10,6 +10,7 @@ This directory records the key architectural decisions made for the Parisian Yog
 | [0002](./0002-single-doc-bilingual-google-drive-cms.md) | Single-Doc bilingual Google Drive CMS (`=== EN ===`) with optional root media & mobile captions | Accepted | 2026-12-07 |
 | [0003](./0003-localized-static-routes-and-zero-js-text-pages.md) | Dedicated `/fr/` and `/en/` static routes with shared views, zero-JS text pages, and portable `withBase()` URLs | Accepted | 2026-12-07 |
 | [0004](./0004-github-pages-cicd-and-secret-hygiene.md) | GitHub Pages deployment via GitHub Actions with strict secret & binary-asset hygiene | Accepted | 2026-12-07 |
+| [0005](./0005-zero-gcp-apps-script-drive-bridge.md) | Zero-GCP Google Apps Script read-only Drive bridge (`--mode apps-script`) | Accepted | 2026-12-07 |
 
 ## Authoring a New ADR
 
