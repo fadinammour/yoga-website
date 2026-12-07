@@ -195,3 +195,11 @@ npm run build && .venv/bin/pytest tests/verify_dist.py -v
 ## Customizing Colors & Typography
 
 All visual tokens live in a single place at the top of `src/styles/global.css` (`--color-bg`, `--color-surface`, `--color-ink`, `--color-muted`, `--color-border`, `--color-accent`, `--font-serif`, `--font-sans`).
+
+---
+
+## Technical Documentation & ADRs
+
+- **Documentation Index:** [docs/README.md](./docs/README.md)
+- **Module Docs:** [docs/modules/](./docs/modules/) (ETL pipeline, Astro frontend, CI/CD, testing, Antigravity context)
+- **Architecture Decision Records:** [docs/adr/README.md](./docs/adr/README.md)

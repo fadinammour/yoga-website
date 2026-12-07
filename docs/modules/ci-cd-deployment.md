@@ -1,0 +1,47 @@
+# Module: CI/CD & GitHub Pages Deployment
+
+**Workflow file:** `.github/workflows/deploy.yml`
+
+---
+
+## Purpose
+
+Automates testing, Google Drive CMS synchronization, Pillow image optimization, static Astro building, post-build verification, and zero-cost deployment to GitHub Pages.
+
+---
+
+## Triggers & Concurrency
+
+- **`push` to `main`:** Rebuilds and deploys code or configuration changes immediately.
+- **`schedule` (`0 3 * * *`):** Nightly 03:00 UTC rebuild to pick up Google Drive edits automatically.
+- **`workflow_dispatch`:** One-click manual trigger in GitHub Actions for immediate publishing after smartphone edits.
+- **Concurrency:** Group `pages` with `cancel-in-progress: true` prevents overlapping deployments.
+- **Permissions:** Minimal `contents: read`, `pages: write`, `id-token: write`.
+
+---
+
+## Pipeline Stages
+
+1. **Python setup & unit tests:** Installs Python 3.12 + `scripts/requirements.txt` & `scripts/requirements-dev.txt` (with pip cache) and runs `pytest -v`.
+2. **Node setup & routing tests:** Installs Node.js 22 + `npm ci` (with npm cache) and runs `npm run test:js`.
+3. **Google Drive CMS sync:**
+   - If both `secrets.GOOGLE_SERVICE_ACCOUNT_JSON` and `secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID` are set → runs `python -m scripts.sync_drive --mode service-account --clean`.
+   - Else if repository variable `vars.ALLOW_SAMPLE_BUILD == 'true'` → runs `python -m scripts.sync_drive --mode sample --clean` for initial preview deployments.
+   - Else → fails explicitly with an actionable `::error::` annotation.
+4. **Static build & post-build audit:**
+   - Sets `SITE_URL` from `vars.SITE_URL` (default `https://<owner>.github.io`).
+   - Derives `BASE_PATH` from `vars.BASE_PATH` or `/${GITHUB_REPOSITORY#*/}` in bash (safe across `push`, `schedule`, and `workflow_dispatch`, avoiding `github.event.repository.name` which is undefined on cron runs).
+   - Runs `npm run build` followed by `pytest tests/verify_dist.py -v`.
+5. **Publish:** Uploads `./dist` via `actions/upload-pages-artifact@v3` and deploys to the `github-pages` environment via `actions/deploy-pages@v4`.
+
+---
+
+## Required Secrets & Optional Variables
+
+| Name | Kind | Required | Purpose |
+|---|---|---|---|
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | Secret | Yes (production) | Full JSON key for read-only Google Cloud Service Account |
+| `GOOGLE_DRIVE_ROOT_FOLDER_ID` | Secret | Yes (production) | Folder ID of `Yoga_Site_CMS/` |
+| `ALLOW_SAMPLE_BUILD` | Variable | No | Set to `true` to deploy sample content before configuring Google Cloud |
+| `SITE_URL` | Variable | No | Custom origin (e.g., `https://yourdomain.com`) |
+| `BASE_PATH` | Variable | No | Custom base path (e.g., `/` for custom domain; defaults to `/<repo-name>`) |

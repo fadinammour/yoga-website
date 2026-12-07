@@ -23,7 +23,13 @@ Production-grade, zero-cost, bilingual (**FR / EN**) static portfolio and digita
 - `src/` — Astro pages (`pages/fr/`, `pages/en/`), shared views (`views/`), components (`components/`), i18n (`i18n/ui.ts`), typed data/URL helpers (`lib/`), and tokenized styling (`styles/global.css`).
 - `src/data/sample-content.json` — Committed fallback/demo content.
 - `tests/` — Python `pytest` suite (`test_*.py`), post-build dist audit (`verify_dist.py`), and Node URL tests (`urls.test.mjs`).
-- `docs/superpowers/` — Approved design spec and implementation plans.
+- `docs/modules/` — Up-to-date Markdown documentation for each solution module (ETL, Astro frontend, CI/CD, testing, Antigravity context).
+- `docs/adr/` — Architecture Decision Records (`NNNN-kebab-title.md`) capturing key technical choices and trade-offs.
+
+## Documentation & ADR Discipline
+- **Keep module docs synchronized with code (`docs/modules/`):** Whenever you add, remove, or change a module's public interfaces, data contracts, CLI flags, routes, workflows, or operational behavior, update the corresponding Markdown file in `docs/modules/` (and `docs/README.md` if a new module is introduced) in the same commit.
+- **Record architectural decisions (`docs/adr/`):** Whenever a change introduces or alters a significant architectural choice (stack, CMS schema, image pipeline, routing/i18n strategy, hosting/CI, or security model), add a numbered ADR (`docs/adr/NNNN-short-kebab-title.md`) with **Status**, **Context**, **Decision**, and **Consequences**, and register it in `docs/adr/README.md`. Never rewrite past decisions silently—add a new ADR that marks the old one `Superseded by NNNN`.
+- **Keep ephemeral agent artifacts out of Git:** Superpowers scratch directories (`.superpowers/` and `docs/superpowers/`) are gitignored; promote durable design rationale into `docs/adr/` and current system behavior into `docs/modules/`.
 
 ## Common Commands
 - Python unit tests: `.venv/bin/pytest -v`
@@ -39,3 +45,4 @@ Production-grade, zero-cost, bilingual (**FR / EN**) static portfolio and digita
 3. **Domain & subpath portability:** Always route internal links and media paths through `withBase()` in `src/lib/urls.ts` so `BASE_PATH=/yoga-website` and `BASE_PATH=/` both work without code edits.
 4. **WCAG AA accessibility:** Semantic landmarks, single `<h1>` per page, keyboard-accessible lightbox, accessible `alt` text on every image, and verified contrast tokens.
 5. **Forgiving CMS parsing:** Minor typos, missing EN translations, empty docs, or individual corrupt images must degrade gracefully rather than breaking deployment.
+6. **Living documentation & ADRs:** Code changes must leave `docs/modules/` accurate, architectural changes must be captured in `docs/adr/`, and `docs/superpowers/` / `.superpowers/` must remain untracked.
