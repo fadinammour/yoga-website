@@ -10,9 +10,9 @@ Production-grade, zero-cost, bilingual (**FR / EN**) static portfolio and digita
 
 ## Google Drive CMS Contract (`Yoga_Site_CMS/`)
 - `Infos_Site` (single Google Doc, FR on top, optional `=== EN ===` divider below):
-  - Optional `[SITE_TITLE]`, `[TAGLINE]`, `[MENTIONS_LEGALES]` (aliases `[LEGAL]`).
+  - Optional `[SITE_TITLE]`, `[TAGLINE]`, `[YOGA_IYENGAR]` (aliases `[IYENGAR]`, `[IYENGAR_YOGA]` — when present, automatically generates and links `/fr/yoga-iyengar/` ↔ `/en/iyengar-yoga/`; omit to hide), `[MENTIONS_LEGALES]` (aliases `[LEGAL]`).
   - Core sections: `[BIO]`, `[COURS_STUDIOS]` (`Day | Time | Studio | Paris Address | Optional URL`), `[COURS_ZOOM]`, `[COURS_PRIVES]`, `[CONTACT]` (`Email:`, `Instagram:`, `WhatsApp:`, `Phone:`, `Location:`).
-  - English aliases accepted (`[STUDIO_CLASSES]`, `[ZOOM_CLASSES]`, `[PRIVATE_CLASSES]`, `[LEGAL]`). Missing EN sections fall back to FR. Empty doc falls back to `src/data/sample-content.json`.
+  - English aliases accepted (`[IYENGAR_YOGA]`, `[STUDIO_CLASSES]`, `[ZOOM_CLASSES]`, `[PRIVATE_CLASSES]`, `[LEGAL]`). Missing EN sections fall back to FR. Empty doc falls back to `src/data/sample-content.json`.
 - Optional root images: `hero.*` (Home hero + OG preview) and `portrait.*` (About page portrait).
 - `Albums/<NN_Name>/`: Sorted lexicographically by folder name.
   - Optional `description` Google Doc or `description.txt` (first line = title, remaining lines = intro, optional `=== EN ===`, optional `[CAPTIONS]` / `[LEGENDES]` block with `IMG_001.jpg: FR | EN` for mobile editing).

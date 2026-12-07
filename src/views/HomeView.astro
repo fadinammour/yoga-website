@@ -5,7 +5,9 @@ import { ui } from "../i18n/ui";
 import {
   getAlbumCover,
   getHeroOrFallbackImage,
+  getIyengarParagraphs,
   getSiteContent,
+  hasIyengarPage,
 } from "../lib/content";
 import type { Lang } from "../lib/types";
 import { getLocalizedPath } from "../lib/urls";
@@ -18,9 +20,12 @@ const { lang } = Astro.props;
 const content = getSiteContent();
 const t = ui[lang];
 const heroImage = getHeroOrFallbackImage(content);
+const showIyengar = hasIyengarPage(content);
+const iyengarExcerpt = getIyengarParagraphs(content, lang)[0] || "";
 const featuredAlbums = content.albums.slice(0, 3);
 const firstBio = content.bio[lang][0] || "";
 const studiosPreview = content.classes.studios[lang].slice(0, 3);
+const zoomPreview = content.classes.zoom[lang][0] || "";
 ---
 
 <BaseLayout
@@ -30,7 +35,7 @@ const studiosPreview = content.classes.studios[lang].slice(0, 3);
   description={t.home.metaDescription}
   ogImage={heroImage}
 >
-  <!-- Editorial Hero -->
+  <!-- Modern Yoga-First Hero -->
   <section class="editorial-container pt-14 sm:pt-20 pb-16 sm:pb-24">
     <div
       class:list={[
@@ -38,41 +43,49 @@ const studiosPreview = content.classes.studios[lang].slice(0, 3);
         heroImage ? "lg:grid-cols-12" : "max-w-3xl",
       ]}
     >
-      <div class={heroImage ? "lg:col-span-5" : ""}>
+      <div class={heroImage ? "lg:col-span-6" : ""}>
         <p class="eyebrow">{content.contact.location[lang]}</p>
-        <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] mt-4">
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold leading-[1.12] tracking-tight mt-4">
           {content.site.title[lang]}
         </h1>
-        <p class="text-lg sm:text-xl text-[var(--color-muted)] font-light mt-4">
+        <p class="text-lg sm:text-xl text-[var(--color-accent)] font-medium mt-4">
           {content.site.tagline[lang]}
         </p>
         {
           firstBio && (
-            <p class="text-sm sm:text-base text-[var(--color-muted)] mt-6 leading-relaxed">
+            <p class="text-base text-[var(--color-muted)] mt-5 leading-relaxed">
               {firstBio}
             </p>
           )
         }
-        <div class="flex flex-wrap gap-3 mt-9">
+        <div class="flex flex-wrap gap-3 mt-8">
           <a href={getLocalizedPath(lang, "yoga")} class="btn-primary">
             {t.home.ctaYoga}
           </a>
-          <a href={getLocalizedPath(lang, "gallery")} class="btn-secondary">
-            {t.home.ctaGallery}
-          </a>
+          {
+            showIyengar ? (
+              <a href={getLocalizedPath(lang, "iyengar")} class="btn-secondary">
+                {t.home.ctaIyengar}
+              </a>
+            ) : (
+              <a href={getLocalizedPath(lang, "about")} class="btn-secondary">
+                {t.home.ctaAbout}
+              </a>
+            )
+          }
         </div>
       </div>
 
       {
         heroImage && (
-          <div class="lg:col-span-7">
+          <div class="lg:col-span-6">
             <figure class="photo-frame overflow-hidden bg-[var(--color-surface)] border hairline">
               <ResponsiveImage
                 image={heroImage}
                 alt={heroImage.caption[lang] || content.site.title[lang]}
-                sizes="(max-width: 1024px) 100vw, 58vw"
+                sizes="(max-width: 1024px) 100vw, 48vw"
                 eager={true}
-                class="w-full h-auto block object-cover max-h-[70vh]"
+                class="w-full h-auto block object-cover max-h-[66vh]"
               />
             </figure>
             {heroImage.caption[lang] && (
@@ -86,19 +99,143 @@ const studiosPreview = content.classes.studios[lang].slice(0, 3);
     </div>
   </section>
 
-  <!-- Photography Preview -->
+  <!-- Primary Focus: Yoga Teaching & Optional Yoga Iyengar -->
+  <section class="border-t hairline py-16 sm:py-22">
+    <div class="editorial-container grid md:grid-cols-12 gap-8">
+      <div
+        class:list={[
+          "surface-accent p-8 sm:p-10 flex flex-col justify-between gap-6",
+          showIyengar ? "md:col-span-7" : "md:col-span-7",
+        ]}
+      >
+        <div>
+          <p class="eyebrow">{t.home.yogaSectionEyebrow}</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold mt-3">
+            {t.home.yogaSectionHeading}
+          </h2>
+          {
+            studiosPreview.length > 0 && (
+              <ul class="mt-6 space-y-2.5 text-sm text-[var(--color-muted)]">
+                {studiosPreview.map((item) => (
+                  <li class="flex flex-wrap gap-x-2 border-b border-[#d5e4dc] pb-2.5 last:border-b-0">
+                    {item.day && (
+                      <span class="text-[var(--color-ink)] font-medium">
+                        {item.day}
+                      </span>
+                    )}
+                    {item.time && <span>· {item.time}</span>}
+                    <span class="text-[var(--color-ink)]">· {item.studio}</span>
+                    {item.address && <span>({item.address})</span>}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+          {
+            zoomPreview && (
+              <p class="text-sm text-[var(--color-muted)] mt-4 leading-relaxed">
+                {zoomPreview}
+              </p>
+            )
+          }
+        </div>
+        <div>
+          <a
+            href={getLocalizedPath(lang, "yoga")}
+            class="text-sm font-medium text-[var(--color-accent)] hover:underline"
+          >
+            {t.home.yogaSectionLink} →
+          </a>
+        </div>
+      </div>
+
+      {
+        showIyengar ? (
+          <div class="md:col-span-5 surface-warm p-8 sm:p-10 flex flex-col justify-between gap-6">
+            <div>
+              <p class="eyebrow">{t.home.iyengarCardEyebrow}</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold mt-3">
+                {t.home.iyengarCardHeading}
+              </h2>
+              {iyengarExcerpt && (
+                <p class="mt-5 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
+                  {iyengarExcerpt}
+                </p>
+              )}
+            </div>
+            <div>
+              <a
+                href={getLocalizedPath(lang, "iyengar")}
+                class="text-sm font-medium text-[var(--color-warm)] hover:underline"
+              >
+                {t.home.iyengarCardLink} →
+              </a>
+            </div>
+          </div>
+        ) : (
+          <div class="md:col-span-5 surface-card p-8 sm:p-10 flex flex-col justify-between gap-6">
+            <div>
+              <p class="eyebrow">{t.home.aboutTeaserLabel}</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold mt-3">
+                {t.home.aboutTeaserHeading}
+              </h2>
+              <div class="mt-5 space-y-3 text-sm text-[var(--color-muted)] leading-relaxed">
+                {content.bio[lang].slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+            </div>
+            <div>
+              <a
+                href={getLocalizedPath(lang, "about")}
+                class="text-sm font-medium text-[var(--color-accent)] hover:underline"
+              >
+                {t.home.aboutTeaserLink} →
+              </a>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Teacher Background Band (when Iyengar card takes the upper right slot) -->
+  {
+    showIyengar && content.bio[lang].length > 0 && (
+      <section class="editorial-container pb-16 sm:pb-20">
+        <div class="surface-card p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <p class="eyebrow">{t.home.aboutTeaserLabel}</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold mt-2">
+              {t.home.aboutTeaserHeading}
+            </h2>
+            <div class="mt-4 space-y-3 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
+              {content.bio[lang].slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </div>
+          <div class="shrink-0">
+            <a href={getLocalizedPath(lang, "about")} class="btn-secondary">
+              {t.home.aboutTeaserLink} →
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Secondary / Understated Photography Journal -->
   {
     featuredAlbums.length > 0 && (
-      <section class="border-t hairline py-16 sm:py-24">
+      <section class="border-t hairline py-14 sm:py-20">
         <div class="editorial-container">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p class="eyebrow">{t.nav.gallery}</p>
-              <h2 class="text-3xl sm:text-4xl mt-2">{t.home.featuredPhotosHeading}</h2>
+              <p class="eyebrow">{t.home.featuredPhotosEyebrow}</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold mt-2">
+                {t.home.featuredPhotosHeading}
+              </h2>
             </div>
             <a
               href={getLocalizedPath(lang, "gallery")}
-              class="text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)] underline decoration-[var(--color-border)] hover:decoration-[var(--color-ink)] transition-colors"
+              class="text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors"
             >
               {t.home.viewAllAlbums} →
             </a>
@@ -106,11 +243,11 @@ const studiosPreview = content.classes.studios[lang].slice(0, 3);
 
           <div
             class:list={[
-              "grid gap-8",
+              "grid gap-7",
               featuredAlbums.length === 1
-                ? "max-w-2xl"
+                ? "max-w-lg"
                 : featuredAlbums.length === 2
-                  ? "sm:grid-cols-2"
+                  ? "sm:grid-cols-2 max-w-4xl"
                   : "sm:grid-cols-2 lg:grid-cols-3",
             ]}
           >
@@ -139,19 +276,14 @@ const studiosPreview = content.classes.studios[lang].slice(0, 3);
                         {album.title[lang]}
                       </div>
                     )}
-                    <div class="mt-4 flex items-baseline justify-between gap-3">
-                      <h3 class="text-2xl group-hover:text-[var(--color-accent)] transition-colors">
+                    <div class="mt-3.5 flex items-baseline justify-between gap-3">
+                      <h3 class="text-lg font-medium group-hover:text-[var(--color-accent)] transition-colors">
                         {album.title[lang]}
                       </h3>
                       <span class="text-xs text-[var(--color-muted)] shrink-0">
                         {count} {countLabel}
                       </span>
                     </div>
-                    {album.description[lang][0] && (
-                      <p class="text-sm text-[var(--color-muted)] mt-2 line-clamp-2">
-                        {album.description[lang][0]}
-                      </p>
-                    )}
                   </a>
                 </article>
               );
@@ -161,60 +293,4 @@ const studiosPreview = content.classes.studios[lang].slice(0, 3);
       </section>
     )
   }
-
-  <!-- Yoga & About Editorial Teasers -->
-  <section class="border-t hairline py-16 sm:py-24">
-    <div class="editorial-container grid md:grid-cols-2 gap-8 lg:gap-12">
-      <div class="surface-card p-8 sm:p-10 flex flex-col justify-between gap-6">
-        <div>
-          <p class="eyebrow">{t.home.yogaTeaserLabel}</p>
-          <h2 class="text-2xl sm:text-3xl mt-3">{t.home.yogaTeaserHeading}</h2>
-          {
-            studiosPreview.length > 0 && (
-              <ul class="mt-6 space-y-2.5 text-sm text-[var(--color-muted)]">
-                {studiosPreview.map((item) => (
-                  <li class="flex flex-wrap gap-x-2 border-b hairline pb-2 last:border-b-0">
-                    {item.day && (
-                      <span class="text-[var(--color-ink)] font-medium">
-                        {item.day}
-                      </span>
-                    )}
-                    {item.time && <span>· {item.time}</span>}
-                    <span>· {item.studio}</span>
-                    {item.address && <span>({item.address})</span>}
-                  </li>
-                ))}
-              </ul>
-            )
-          }
-        </div>
-        <div>
-          <a
-            href={getLocalizedPath(lang, "yoga")}
-            class="text-sm text-[var(--color-ink)] underline decoration-[var(--color-accent)] hover:opacity-75 transition-opacity"
-          >
-            {t.home.yogaTeaserLink} →
-          </a>
-        </div>
-      </div>
-
-      <div class="surface-card p-8 sm:p-10 flex flex-col justify-between gap-6">
-        <div>
-          <p class="eyebrow">{t.home.aboutTeaserLabel}</p>
-          <h2 class="text-2xl sm:text-3xl mt-3">{t.home.aboutTeaserHeading}</h2>
-          <div class="mt-6 space-y-3 text-sm text-[var(--color-muted)] leading-relaxed">
-            {content.bio[lang].slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
-          </div>
-        </div>
-        <div>
-          <a
-            href={getLocalizedPath(lang, "about")}
-            class="text-sm text-[var(--color-ink)] underline decoration-[var(--color-accent)] hover:opacity-75 transition-opacity"
-          >
-            {t.home.aboutTeaserLink} →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
 </BaseLayout>

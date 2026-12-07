@@ -347,3 +347,52 @@ def test_duplicate_root_hero_does_not_overwrite_first_hero_webp(tmp_path: Path):
     with Image.open(out_media / "site" / "hero-480w.webp") as im:
         assert im.size == (480, 360)
 
+
+def test_sync_optional_iyengar_section_enabled_only_when_present(tmp_path: Path):
+    source_with = FakeDriveSource(
+        children={
+            "root": [
+                DriveItem("doc-infos", "Infos_Site", "application/vnd.google-apps.document"),
+            ],
+        },
+        docs={
+            "doc-infos": (
+                "[BIO]\nProfesseure de yoga à Paris.\n\n"
+                "[YOGA_IYENGAR]\nAlignement, précision et supports.\n"
+            ),
+        },
+        files={},
+    )
+    res_with = sync_from_source(
+        source=source_with,
+        root_folder_id="root",
+        out_data=tmp_path / "with-iyengar.json",
+        out_media=tmp_path / "media1",
+        sample_fallback_path=Path("src/data/sample-content.json"),
+        source_label="service-account",
+        clean=True,
+    )
+    assert res_with.iyengar.fr == ["Alignement, précision et supports."]
+
+    source_without = FakeDriveSource(
+        children={
+            "root": [
+                DriveItem("doc-infos", "Infos_Site", "application/vnd.google-apps.document"),
+            ],
+        },
+        docs={"doc-infos": "[BIO]\nProfesseure de yoga à Paris.\n"},
+        files={},
+    )
+    res_without = sync_from_source(
+        source=source_without,
+        root_folder_id="root",
+        out_data=tmp_path / "without-iyengar.json",
+        out_media=tmp_path / "media2",
+        sample_fallback_path=Path("src/data/sample-content.json"),
+        source_label="service-account",
+        clean=True,
+    )
+    assert res_without.iyengar.fr == []
+    assert res_without.iyengar.en == []
+
+

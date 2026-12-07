@@ -43,6 +43,14 @@ test("getLocalizedPath and getAlternatePath map FR <-> EN routes including album
     getAlternatePath("en", "about", undefined, "/yoga-website"),
     "/yoga-website/fr/a-propos/"
   );
+  assert.equal(
+    getLocalizedPath("fr", "iyengar", undefined, "/yoga-website"),
+    "/yoga-website/fr/yoga-iyengar/"
+  );
+  assert.equal(
+    getAlternatePath("fr", "iyengar", undefined, "/yoga-website"),
+    "/yoga-website/en/iyengar-yoga/"
+  );
 });
 
 test("buildSrcSet prefixes every variant with base path", () => {

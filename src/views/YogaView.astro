@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { ui } from "../i18n/ui";
-import { getSiteContent } from "../lib/content";
+import { getSiteContent, hasIyengarPage } from "../lib/content";
 import type { Lang } from "../lib/types";
 import { getLocalizedPath } from "../lib/urls";
 
@@ -11,6 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const content = getSiteContent();
+const showIyengar = hasIyengarPage(content);
 const t = ui[lang];
 const studios = content.classes.studios[lang];
 const zoomParagraphs = content.classes.zoom[lang];
@@ -23,14 +24,33 @@ const privateParagraphs = content.classes.private[lang];
   pageTitle={t.yoga.metaTitle}
   description={t.yoga.metaDescription}
 >
-  <section class="editorial-container pt-14 sm:pt-20 pb-12">
+  <section class="editorial-container pt-14 sm:pt-20 pb-10">
     <div class="max-w-2xl">
       <p class="eyebrow">{content.contact.location[lang]}</p>
-      <h1 class="text-4xl sm:text-5xl mt-3">{t.yoga.heading}</h1>
+      <h1 class="text-4xl sm:text-5xl font-semibold mt-3">{t.yoga.heading}</h1>
       <p class="text-base sm:text-lg text-[var(--color-muted)] mt-4 leading-relaxed">
         {t.yoga.intro}
       </p>
     </div>
+
+    {
+      showIyengar && (
+        <div class="mt-8 surface-warm p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="eyebrow">{t.yoga.iyengarBannerEyebrow}</p>
+            <p class="text-sm sm:text-base text-[var(--color-ink)] mt-1">
+              {t.yoga.iyengarBannerText}
+            </p>
+          </div>
+          <a
+            href={getLocalizedPath(lang, "iyengar")}
+            class="text-sm font-medium text-[var(--color-warm)] hover:underline shrink-0"
+          >
+            {t.yoga.iyengarBannerLink} →
+          </a>
+        </div>
+      )
+    }
   </section>
 
   <!-- Paris Studios Schedule -->

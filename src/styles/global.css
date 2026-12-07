@@ -2,16 +2,19 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  /* Sober Parisian Editorial Design Tokens — edit here to customize palette & typography */
-  --color-bg: #f7f5f0;
-  --color-surface: #efece5;
-  --color-ink: #1f1e1c;
-  --color-muted: #5c5852;
-  --color-border: #ddd8ce;
-  --color-accent: #4e5e50;
-  --color-accent-hover: #3d4b3f;
+  /* Modern, Clean & Subtly Cheerful Palette — edit tokens here to customize */
+  --color-bg: #fcfbf8;
+  --color-surface: #f4f1ea;
+  --color-accent-soft: #ebf2ee;
+  --color-warm-soft: #f9efe6;
+  --color-ink: #1e2422;
+  --color-muted: #525c58;
+  --color-border: #e3ded4;
+  --color-accent: #2f6f5e;
+  --color-accent-hover: #24594b;
+  --color-warm: #b85d3b;
 
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -38,9 +41,9 @@
   h2,
   h3,
   .font-editorial {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.025em;
     color: var(--color-ink);
   }
 
@@ -69,6 +72,19 @@
 .surface-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.surface-accent {
+  background-color: var(--color-accent-soft);
+  border: 1px solid #d5e4dc;
+  border-radius: 0.75rem;
+}
+
+.surface-warm {
+  background-color: var(--color-warm-soft);
+  border: 1px solid #eed9c8;
+  border-radius: 0.75rem;
 }
 
 .btn-primary {
@@ -76,16 +92,19 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background-color: var(--color-ink);
-  color: var(--color-bg);
+  padding: 0.75rem 1.45rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-accent);
+  color: #fcfbf8;
+  font-family: var(--font-display);
   font-size: 0.875rem;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .btn-primary:hover {
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-hover);
 }
 
 .btn-secondary {
@@ -93,25 +112,30 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.45rem;
+  border-radius: 0.5rem;
   background-color: transparent;
   color: var(--color-ink);
   border: 1px solid var(--color-border);
+  font-family: var(--font-display);
   font-size: 0.875rem;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   transition: border-color 180ms ease, background-color 180ms ease;
 }
 
 .btn-secondary:hover {
-  border-color: var(--color-ink);
-  background-color: var(--color-surface);
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
 }
 
 .eyebrow {
+  font-family: var(--font-display);
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--color-warm);
 }
 
 /* Mobile details menu without JavaScript */
@@ -131,12 +155,12 @@ dialog.lightbox-dialog {
   margin: 0;
   padding: 0;
   border: none;
-  background-color: rgba(24, 23, 21, 0.96);
-  color: #f7f5f0;
+  background-color: rgba(24, 29, 27, 0.96);
+  color: #fcfbf8;
 }
 
 dialog.lightbox-dialog::backdrop {
-  background-color: rgba(24, 23, 21, 0.92);
+  background-color: rgba(24, 29, 27, 0.92);
 }
 
 dialog.lightbox-dialog[open] {
@@ -146,6 +170,10 @@ dialog.lightbox-dialog[open] {
 }
 
 /* Subtle photo zoom on hover */
+.photo-frame {
+  border-radius: 0.625rem;
+}
+
 .photo-frame img {
   transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }

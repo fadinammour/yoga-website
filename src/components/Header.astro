@@ -8,15 +8,17 @@ interface Props {
   route: RouteKey;
   slug?: string;
   siteTitle: string;
+  showIyengar?: boolean;
 }
 
-const { lang, route, slug, siteTitle } = Astro.props;
+const { lang, route, slug, siteTitle, showIyengar = false } = Astro.props;
 const t = ui[lang];
 
 const navItems: Array<{ key: RouteKey; label: string }> = [
   { key: "yoga", label: t.nav.yoga },
-  { key: "gallery", label: t.nav.gallery },
+  ...(showIyengar ? [{ key: "iyengar" as RouteKey, label: t.nav.iyengar }] : []),
   { key: "about", label: t.nav.about },
+  { key: "gallery", label: t.nav.gallery },
   { key: "contact", label: t.nav.contact },
 ];
 
@@ -29,13 +31,13 @@ const isGalleryActive = route === "gallery" || route === "album";
   <div class="editorial-container flex items-center justify-between py-5">
     <a
       href={homeHref}
-      class="font-editorial text-xl sm:text-2xl tracking-tight text-[var(--color-ink)] hover:opacity-75 transition-opacity"
+      class="font-editorial text-lg sm:text-xl font-semibold tracking-tight text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors"
     >
       {siteTitle}
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav aria-label="Navigation" class="hidden md:flex items-center gap-8 text-sm">
+    <!-- Desktop Navigation (Yoga-first ordering) -->
+    <nav aria-label="Navigation" class="hidden md:flex items-center gap-7 text-sm">
       {
         navItems.map((item) => {
           const active =
@@ -47,7 +49,7 @@ const isGalleryActive = route === "gallery" || route === "album";
               class:list={[
                 "transition-colors py-1",
                 active
-                  ? "text-[var(--color-ink)] underline decoration-[var(--color-accent)] decoration-1"
+                  ? "text-[var(--color-accent)] font-medium underline decoration-[var(--color-warm)] decoration-2"
                   : "text-[var(--color-muted)] hover:text-[var(--color-ink)]",
               ]}
             >
@@ -64,7 +66,7 @@ const isGalleryActive = route === "gallery" || route === "album";
         hreflang={lang === "fr" ? "en" : "fr"}
         aria-label={t.langSwitchLabel}
         onclick={`try{localStorage.setItem("preferredLang","${lang === "fr" ? "en" : "fr"}")}catch{}`}
-        class="text-xs tracking-[0.14em] uppercase px-2.5 py-1 border hairline text-[var(--color-ink)] hover:border-[var(--color-ink)] hover:bg-[var(--color-surface)] transition-colors"
+        class="text-xs font-medium tracking-[0.1em] uppercase px-2.5 py-1 rounded-md border hairline text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
       >
         {t.langSwitchShort}
       </a>
@@ -77,20 +79,20 @@ const isGalleryActive = route === "gallery" || route === "album";
         hreflang={lang === "fr" ? "en" : "fr"}
         aria-label={t.langSwitchLabel}
         onclick={`try{localStorage.setItem("preferredLang","${lang === "fr" ? "en" : "fr"}")}catch{}`}
-        class="text-xs tracking-[0.14em] uppercase px-2.5 py-1 border hairline text-[var(--color-ink)]"
+        class="text-xs font-medium tracking-[0.1em] uppercase px-2.5 py-1 rounded-md border hairline text-[var(--color-ink)]"
       >
         {t.langSwitchShort}
       </a>
 
       <details class="mobile-nav relative">
         <summary
-          class="cursor-pointer select-none px-3 py-1.5 text-xs tracking-[0.12em] uppercase border hairline text-[var(--color-ink)]"
+          class="cursor-pointer select-none px-3 py-1.5 text-xs font-medium tracking-[0.1em] uppercase rounded-md border hairline text-[var(--color-ink)]"
         >
           {t.menuLabel}
         </summary>
         <nav
           aria-label={t.mobileNavAria}
-          class="absolute right-0 mt-2 w-52 bg-[var(--color-bg)] border hairline shadow-sm py-3 px-4 flex flex-col gap-3 text-sm z-40"
+          class="absolute right-0 mt-2 w-56 bg-[var(--color-bg)] border hairline rounded-lg shadow-sm py-3 px-4 flex flex-col gap-3 text-sm z-40"
         >
           <a
             href={homeHref}
@@ -98,7 +100,7 @@ const isGalleryActive = route === "gallery" || route === "album";
             class:list={[
               "py-1",
               route === "home"
-                ? "text-[var(--color-ink)] font-medium"
+                ? "text-[var(--color-accent)] font-medium"
                 : "text-[var(--color-muted)]",
             ]}
           >
@@ -115,7 +117,7 @@ const isGalleryActive = route === "gallery" || route === "album";
                   class:list={[
                     "py-1",
                     active
-                      ? "text-[var(--color-ink)] font-medium"
+                      ? "text-[var(--color-accent)] font-medium"
                       : "text-[var(--color-muted)]",
                   ]}
                 >

@@ -117,9 +117,9 @@ const contact = content.contact;
 
       {
         content.classes.zoom[lang].length > 0 && (
-          <aside class="md:col-span-5 surface-card p-8 self-start">
+          <aside class="md:col-span-5 surface-accent p-8 self-start">
             <p class="eyebrow">Zoom & Yoga</p>
-            <h2 class="text-2xl mt-2">{t.contact.zoomReminderHeading}</h2>
+            <h2 class="text-2xl font-semibold mt-2">{t.contact.zoomReminderHeading}</h2>
             <div class="mt-4 space-y-3 text-sm text-[var(--color-muted)] leading-relaxed">
               {content.classes.zoom[lang].map((line) => <p>{line}</p>)}
             </div>

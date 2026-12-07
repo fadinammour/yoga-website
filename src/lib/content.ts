@@ -46,3 +46,15 @@ export function getDefaultOgImage(content: SiteContent): ProcessedImage | null {
   }
   return null;
 }
+
+export function hasIyengarPage(content: SiteContent): boolean {
+  const frLen = content.iyengar?.fr?.length ?? 0;
+  const enLen = content.iyengar?.en?.length ?? 0;
+  return frLen > 0 || enLen > 0;
+}
+
+export function getIyengarParagraphs(content: SiteContent, lang: "fr" | "en"): string[] {
+  const localized = content.iyengar?.[lang] ?? [];
+  if (localized.length > 0) return localized;
+  return content.iyengar?.fr ?? content.iyengar?.en ?? [];
+}

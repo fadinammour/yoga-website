@@ -30,7 +30,7 @@ Synchronizes website text and photography from the read-only `Yoga_Site_CMS/` Go
 ### 1. Single-Doc Bilingual Parsing (`scripts/parser.py`)
 - Strips UTF-8 BOM (`\ufeff`) and normalizes `\r\n`/`\r` line endings.
 - Splits French (top) and optional English (bottom) blocks on `^===\s*EN\s*===$` (case-insensitive).
-- Recognizes French headers (`[SITE_TITLE]`, `[TAGLINE]`, `[BIO]`, `[COURS_STUDIOS]`, `[COURS_ZOOM]`, `[COURS_PRIVES]`, `[CONTACT]`, `[MENTIONS_LEGALES]`) and English aliases (`[STUDIO_CLASSES]`, `[ZOOM_CLASSES]`, `[PRIVATE_CLASSES]`, `[LEGAL]`).
+- Recognizes French headers (`[SITE_TITLE]`, `[TAGLINE]`, `[BIO]`, `[YOGA_IYENGAR]`, `[COURS_STUDIOS]`, `[COURS_ZOOM]`, `[COURS_PRIVES]`, `[CONTACT]`, `[MENTIONS_LEGALES]`) and English/short aliases (`[IYENGAR]`, `[IYENGAR_YOGA]`, `[STUDIO_CLASSES]`, `[ZOOM_CLASSES]`, `[PRIVATE_CLASSES]`, `[LEGAL]`).
 - Treats each non-empty line in prose/bullet sections as a distinct paragraph entry (matching Google Docs `text/plain` export behavior).
 - Normalizes `[COURS_STUDIOS]` external URLs via `_normalize_http_url()` (auto-prepends `https://` to bare domains, strips unsafe schemes such as `javascript:`) and preserves malformed studio rows as notes rather than raising.
 - Normalizes `[CONTACT]` Instagram values (handles `@user`, schemeless `instagram.com/user`, and mobile `?igsh=` share URLs via `urllib.parse.urlparse`), WhatsApp (`https://wa.me/<digits>`), and phone (`tel:...`).

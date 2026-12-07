@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ui } from "../i18n/ui";
+import { getIyengarParagraphs, getSiteContent } from "../lib/content";
+import type { Lang } from "../lib/types";
+import { getLocalizedPath } from "../lib/urls";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const content = getSiteContent();
+const t = ui[lang];
+const paragraphs = getIyengarParagraphs(content, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  route="iyengar"
+  pageTitle={t.iyengar.metaTitle}
+  description={t.iyengar.metaDescription}
+>
+  <section class="editorial-container pt-14 sm:pt-20 pb-12">
+    <div class="max-w-3xl">
+      <p class="eyebrow">{t.iyengar.eyebrow}</p>
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight mt-3">
+        {t.iyengar.heading}
+      </h1>
+      <p class="text-lg sm:text-xl text-[var(--color-muted)] mt-4 leading-relaxed">
+        {t.iyengar.intro}
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Iyengar presentation from Google Drive [YOGA_IYENGAR] -->
+  <section class="editorial-container pb-16">
+    <div class="max-w-3xl space-y-5 text-base sm:text-lg text-[var(--color-ink)]/90 leading-relaxed">
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <!-- Core Pillars -->
+  <section class="editorial-container pb-16">
+    <h2 class="text-2xl sm:text-3xl font-semibold mb-8">
+      {t.iyengar.pillarsHeading}
+    </h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {
+        t.iyengar.pillars.map((pillar, idx) => (
+          <article
+            class:list={[
+              "p-7",
+              idx === 0
+                ? "surface-accent"
+                : idx === 1
+                  ? "surface-warm"
+                  : "surface-card",
+            ]}
+          >
+            <h3 class="text-lg font-semibold text-[var(--color-ink)]">
+              {pillar.title}
+            </h3>
+            <p class="text-sm text-[var(--color-muted)] mt-3 leading-relaxed">
+              {pillar.detail}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-wrap gap-3 mt-12">
+      <a href={getLocalizedPath(lang, "yoga")} class="btn-primary">
+        {t.iyengar.ctaClasses}
+      </a>
+      <a href={getLocalizedPath(lang, "contact")} class="btn-secondary">
+        {t.iyengar.ctaContact}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

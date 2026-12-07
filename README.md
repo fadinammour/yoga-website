@@ -55,21 +55,26 @@ Votre Nom — Yoga & Photographie
 Yoga et photographie à Paris
 
 [BIO]
-Premier paragraphe de présentation (yoga et photographie à Paris).
+Premier paragraphe de présentation (parcours de professeure de yoga à Paris).
 
-Deuxième paragraphe sur votre approche et votre parcours.
+Deuxième paragraphe sur votre approche pédagogique et votre regard photographique.
+
+[YOGA_IYENGAR]
+# Section optionnelle : si présente, active automatiquement la page /fr/yoga-iyengar/ (et /en/iyengar-yoga/).
+# Supprimez cette section pour masquer la page.
+Présentation du Yoga Iyengar, de l'alignement, des supports et de ses bienfaits.
 
 [COURS_STUDIOS]
-# Format : Jour | Horaire | Nom du Studio | Arrondissement ou Adresse | Lien (optionnel)
+# Format : Jour | Horaire | Lieu / Studio | Arrondissement ou Adresse | Lien (optionnel)
 Lundi | 19h00 – 20h15 | Studio Exemple | Paris 11e, 10 rue de la Folie-Méricourt | https://studio-exemple.fr
-Jeudi | 08h30 – 09h30 | Maison du Souffle | Paris 3e
+Jeudi | 08h30 – 09h30 | Salle Exemple | Paris 3e
 
 [COURS_ZOOM]
 Cours en direct sur Zoom tous les dimanches de 10h00 à 11h00 (heure de Paris).
 Écrivez-moi par e-mail ou WhatsApp pour recevoir le lien de connexion.
 
 [COURS_PRIVES]
-Cours particuliers et petits groupes à domicile ou en studio dans Paris.
+Cours particuliers et petits groupes à domicile ou en salle dans Paris.
 Pratique adaptée à votre rythme et à vos objectifs.
 
 [CONTACT]
@@ -90,12 +95,15 @@ Hébergement : GitHub Pages — GitHub, Inc.
 Your Name — Yoga & Photography
 
 [TAGLINE]
-Yoga and photography in Paris
+Yoga Teacher & Photographer in Paris
 
 [BIO]
-First introductory paragraph about your yoga teaching and photography in Paris.
+First introductory paragraph about your yoga teaching in Paris.
 
-Second paragraph about your background and approach.
+Second paragraph about your background, pedagogy, and photography.
+
+[IYENGAR_YOGA]
+Introduction to Iyengar Yoga, alignment, props, and benefits (optional page).
 
 [STUDIO_CLASSES]
 Monday | 7:00 PM – 8:15 PM | Studio Exemple | Paris 11th, 10 rue de la Folie-Méricourt | https://studio-exemple.fr

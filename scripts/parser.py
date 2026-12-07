@@ -23,6 +23,9 @@ _SECTION_ALIASES: dict[str, str] = {
     "BIO": "bio",
     "ABOUT": "bio",
     "A_PROPOS": "bio",
+    "YOGA_IYENGAR": "iyengar",
+    "IYENGAR": "iyengar",
+    "IYENGAR_YOGA": "iyengar",
     "COURS_STUDIOS": "studios",
     "STUDIO_CLASSES": "studios",
     "STUDIOS": "studios",
@@ -378,7 +381,7 @@ def parse_infos_site(raw_text: str) -> dict[str, Any]:
         if fr_val or en_val:
             result["tagline"] = LocalizedText(fr=fr_val or en_val, en=en_val)
 
-    for key in ("bio", "zoom", "private", "legal"):
+    for key in ("bio", "iyengar", "zoom", "private", "legal"):
         fr_list = _split_paragraphs(fr_sections.get(key, ""))
         en_list = _split_paragraphs(en_sections.get(key, ""))
         if fr_list or en_list:

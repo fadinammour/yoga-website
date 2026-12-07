@@ -277,6 +277,7 @@ def sync_from_source(
     if not parsed_infos:
         # Infos_Site is completely empty -> fall back to full sample text
         bio = baseline.bio
+        iyengar = baseline.iyengar
         classes = baseline.classes
         contact = baseline.contact
         legal = baseline.legal
@@ -286,6 +287,7 @@ def sync_from_source(
 
         empty_list = LocalizedList(fr=[], en=[])
         bio = parsed_infos.get("bio", empty_list)
+        iyengar = parsed_infos.get("iyengar", empty_list)
         classes = ClassesSection(
             studios_fr=parsed_infos.get("studios_fr", []),
             studios_en=parsed_infos.get("studios_en", []),
@@ -300,6 +302,7 @@ def sync_from_source(
         source=source_label,
         site=site_meta,
         bio=bio,
+        iyengar=iyengar,
         classes=classes,
         contact=contact,
         legal=legal,
@@ -432,6 +435,7 @@ def sync_sample(
             portrait_image=portrait_image,
         ),
         bio=baseline.bio,
+        iyengar=baseline.iyengar,
         classes=baseline.classes,
         contact=baseline.contact,
         legal=baseline.legal,

@@ -234,3 +234,26 @@ Instagram: https://www.instagram.com/yoga.paris/?igsh=abc123&utm_source=ig
     assert parsed2["contact"].instagram_handle == "@paris.flow"
     assert parsed2["contact"].instagram_url == "https://instagram.com/paris.flow"
 
+
+def test_parse_infos_site_optional_iyengar_section_and_alias():
+    raw = """[YOGA_IYENGAR]
+Le Yoga Iyengar met l'accent sur la précision de l'alignement.
+L'utilisation de supports rend la pratique accessible à tous.
+
+=== EN ===
+[IYENGAR_YOGA]
+Iyengar Yoga emphasizes precision and alignment.
+"""
+    parsed = parse_infos_site(raw)
+    assert parsed["iyengar"].fr == [
+        "Le Yoga Iyengar met l'accent sur la précision de l'alignement.",
+        "L'utilisation de supports rend la pratique accessible à tous.",
+    ]
+    assert parsed["iyengar"].en == ["Iyengar Yoga emphasizes precision and alignment."]
+
+    raw_fr_only = "[IYENGAR]\nPratique progressive et précise.\n"
+    parsed_fr_only = parse_infos_site(raw_fr_only)
+    assert parsed_fr_only["iyengar"].fr == ["Pratique progressive et précise."]
+    assert parsed_fr_only["iyengar"].en == ["Pratique progressive et précise."]
+
+

@@ -11,11 +11,11 @@ from scripts.models import ImageVariant, LocalizedText, ProcessedImage
 
 TARGET_WIDTHS: tuple[int, ...] = (480, 960, 1600)
 WEBP_QUALITY: int = 82
-CANVAS_BG_RGB: tuple[int, int, int] = (247, 245, 240)  # #F7F5F0
-PLACEHOLDER_SURFACE_RGB: tuple[int, int, int] = (239, 236, 229)  # #EFECE5
-PLACEHOLDER_BORDER_RGB: tuple[int, int, int] = (213, 207, 196)  # #D5CFC4
-PLACEHOLDER_INK_RGB: tuple[int, int, int] = (31, 30, 28)  # #1F1E1C
-PLACEHOLDER_MUTED_RGB: tuple[int, int, int] = (92, 88, 82)  # #5C5852
+CANVAS_BG_RGB: tuple[int, int, int] = (252, 251, 248)  # #FCFBF8
+PLACEHOLDER_SURFACE_RGB: tuple[int, int, int] = (244, 241, 234)  # #F4F1EA
+PLACEHOLDER_BORDER_RGB: tuple[int, int, int] = (227, 222, 212)  # #E3DED4
+PLACEHOLDER_INK_RGB: tuple[int, int, int] = (30, 36, 34)  # #1E2422
+PLACEHOLDER_MUTED_RGB: tuple[int, int, int] = (82, 92, 88)  # #525C58
 
 _HEIF_REGISTERED: bool | None = None
 
@@ -175,7 +175,7 @@ def generate_placeholder_image(
 
     title_size = max(24, min(width, height) // 18)
     sub_size = max(16, min(width, height) // 36)
-    title_font = _load_font(title_size, serif=True)
+    title_font = _load_font(title_size, serif=False)
     sub_font = _load_font(sub_size, serif=False)
 
     cx = width // 2

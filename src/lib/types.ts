@@ -3,6 +3,7 @@ export type Lang = "fr" | "en";
 export type RouteKey =
   | "home"
   | "yoga"
+  | "iyengar"
   | "gallery"
   | "album"
   | "about"
@@ -86,6 +87,7 @@ export interface SiteContent {
   source: string;
   site: SiteMeta;
   bio: LocalizedList;
+  iyengar?: LocalizedList;
   classes: ClassesSection;
   contact: ContactInfo;
   legal: LocalizedList;

@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { getDefaultOgImage, getSiteContent } from "../lib/content";
+import { getDefaultOgImage, getSiteContent, hasIyengarPage } from "../lib/content";
 import type { Lang, ProcessedImage, RouteKey } from "../lib/types";
 import { getLocalizedPath, toAbsoluteUrl, withBase } from "../lib/urls";
 import { ui } from "../i18n/ui";
@@ -18,6 +18,7 @@ interface Props {
 
 const { lang, route, slug, pageTitle, description, ogImage } = Astro.props;
 const content = getSiteContent();
+const showIyengar = hasIyengarPage(content);
 const t = ui[lang];
 const siteTitle = content.site.title[lang];
 const fullTitle = route === "home" ? `${siteTitle} — ${content.site.tagline[lang]}` : `${pageTitle} — ${siteTitle}`;
@@ -45,7 +46,7 @@ const ogImageUrl = ogImageVariant
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F7F5F0" />
+    <meta name="theme-color" content="#FCFBF8" />
 
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="fr" href={frUrl} />
@@ -67,23 +68,23 @@ const ogImageUrl = ogImageVariant
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     />
   </head>
   <body>
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[var(--color-ink)] focus:text-[var(--color-bg)] focus:px-4 focus:py-2 focus:text-sm"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[var(--color-accent)] focus:text-[#fcfbf8] focus:px-4 focus:py-2 focus:text-sm focus:rounded-md"
     >
       {t.skipToContent}
     </a>
 
-    <Header lang={lang} route={route} slug={slug} siteTitle={siteTitle} />
+    <Header lang={lang} route={route} slug={slug} siteTitle={siteTitle} showIyengar={showIyengar} />
 
     <main id="main-content" class="flex-1">
       <slot />
     </main>
 
-    <Footer lang={lang} siteTitle={siteTitle} content={content} />
+    <Footer lang={lang} siteTitle={siteTitle} content={content} showIyengar={showIyengar} />
   </body>
 </html>
