@@ -41,7 +41,7 @@ const privateParagraphs = content.classes.private[lang];
 
     {
       studios.length > 0 ? (
-        <div class="divide-y hairline">
+        <div class="divide-y divide-[var(--color-border)]">
           {studios.map((cls) => (
             <div class="py-5 grid sm:grid-cols-12 gap-2 sm:gap-4 items-baseline text-sm sm:text-base">
               <div class="sm:col-span-2 font-medium text-[var(--color-ink)]">
@@ -79,23 +79,38 @@ const privateParagraphs = content.classes.private[lang];
 
   <!-- Zoom & Private Sessions -->
   <section class="editorial-container pb-12">
-    <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
-      <article class="surface-card p-8 sm:p-10">
-        <p class="eyebrow">Online</p>
-        <h2 class="text-2xl sm:text-3xl mt-2">{t.yoga.zoomHeading}</h2>
-        <div class="mt-5 space-y-4 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
-          {zoomParagraphs.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-      </article>
+    {
+      (zoomParagraphs.length > 0 || privateParagraphs.length > 0) && (
+        <div
+          class:list={[
+            "grid gap-8 lg:gap-12",
+            zoomParagraphs.length > 0 && privateParagraphs.length > 0
+              ? "md:grid-cols-2"
+              : "max-w-2xl",
+          ]}
+        >
+          {zoomParagraphs.length > 0 && (
+            <article class="surface-card p-8 sm:p-10">
+              <p class="eyebrow">{t.yoga.zoomEyebrow}</p>
+              <h2 class="text-2xl sm:text-3xl mt-2">{t.yoga.zoomHeading}</h2>
+              <div class="mt-5 space-y-4 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
+                {zoomParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+            </article>
+          )}
 
-      <article class="surface-card p-8 sm:p-10">
-        <p class="eyebrow">1-on-1 · Paris</p>
-        <h2 class="text-2xl sm:text-3xl mt-2">{t.yoga.privateHeading}</h2>
-        <div class="mt-5 space-y-4 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
-          {privateParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {privateParagraphs.length > 0 && (
+            <article class="surface-card p-8 sm:p-10">
+              <p class="eyebrow">{t.yoga.privateEyebrow}</p>
+              <h2 class="text-2xl sm:text-3xl mt-2">{t.yoga.privateHeading}</h2>
+              <div class="mt-5 space-y-4 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
+                {privateParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+            </article>
+          )}
         </div>
-      </article>
-    </div>
+      )
+    }
 
     <div class="mt-12">
       <a href={getLocalizedPath(lang, "contact")} class="btn-primary">

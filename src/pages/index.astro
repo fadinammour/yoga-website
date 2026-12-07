@@ -14,7 +14,7 @@ const enHome = getLocalizedPath("en", "home");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{content.site.title.fr}</title>
-    <meta http-equiv="refresh" content={`0;url=${frHome}`} />
+    <noscript><meta http-equiv="refresh" content={`0;url=${frHome}`} /></noscript>
     <link rel="alternate" hreflang="fr" href={frHome} />
     <link rel="alternate" hreflang="en" href={enHome} />
     <script is:inline define:vars={{ frHome, enHome }}>

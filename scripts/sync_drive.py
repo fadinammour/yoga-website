@@ -151,7 +151,15 @@ def sync_from_source(
         stem_lower = Path(item.name).stem.lower()
         if stem_lower not in {"hero", "portrait"}:
             continue
-        raw_desc = item.description or source.get_file_description(item.id)
+        if (stem_lower == "hero" and hero_image is not None) or (
+            stem_lower == "portrait" and portrait_image is not None
+        ):
+            continue
+        raw_desc = (
+            item.description
+            if item.description is not None
+            else source.get_file_description(item.id)
+        )
         try:
             processed = process_image(
                 raw_bytes=source.download_file(item.id),
@@ -162,9 +170,9 @@ def sync_from_source(
                 filename=item.name,
                 caption=parse_photo_caption(raw_desc),
             )
-            if stem_lower == "hero" and hero_image is None:
+            if stem_lower == "hero":
                 hero_image = processed
-            elif stem_lower == "portrait" and portrait_image is None:
+            elif stem_lower == "portrait":
                 portrait_image = processed
         except ImageProcessingError as exc:
             print(f"[sync_drive] Warning: skipping root image '{item.name}': {exc}", file=sys.stderr)
@@ -217,7 +225,11 @@ def sync_from_source(
                 if override is not None:
                     caption = override
                 else:
-                    raw_desc = img_item.description or source.get_file_description(img_item.id)
+                    raw_desc = (
+                        img_item.description
+                        if img_item.description is not None
+                        else source.get_file_description(img_item.id)
+                    )
                     caption = parse_photo_caption(raw_desc)
                 try:
                     processed = process_image(
@@ -260,21 +272,36 @@ def sync_from_source(
         hero_image=hero_image,
         portrait_image=portrait_image,
     )
-    classes = ClassesSection(
-        studios_fr=parsed_infos.get("studios_fr", baseline.classes.studios_fr),
-        studios_en=parsed_infos.get("studios_en", baseline.classes.studios_en),
-        zoom=parsed_infos.get("zoom", baseline.classes.zoom),
-        private=parsed_infos.get("private", baseline.classes.private),
-    )
+
+    if not parsed_infos:
+        # Infos_Site is completely empty -> fall back to full sample text
+        bio = baseline.bio
+        classes = baseline.classes
+        contact = baseline.contact
+        legal = baseline.legal
+    else:
+        # Infos_Site has real content -> never inject fake sample schedules or contact info
+        from scripts.models import ContactInfo
+
+        empty_list = LocalizedList(fr=[], en=[])
+        bio = parsed_infos.get("bio", empty_list)
+        classes = ClassesSection(
+            studios_fr=parsed_infos.get("studios_fr", []),
+            studios_en=parsed_infos.get("studios_en", []),
+            zoom=parsed_infos.get("zoom", empty_list),
+            private=parsed_infos.get("private", empty_list),
+        )
+        contact = parsed_infos.get("contact", ContactInfo())
+        legal = parsed_infos.get("legal", baseline.legal)
 
     content = SiteContent(
         generated_at=_utc_now_iso(),
         source=source_label,
         site=site_meta,
-        bio=parsed_infos.get("bio", baseline.bio),
+        bio=bio,
         classes=classes,
-        contact=parsed_infos.get("contact", baseline.contact),
-        legal=parsed_infos.get("legal", baseline.legal),
+        contact=contact,
+        legal=legal,
         albums=albums,
     )
     _write_manifest(content, out_data)

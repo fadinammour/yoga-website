@@ -63,6 +63,7 @@ const isGalleryActive = route === "gallery" || route === "album";
         href={alternateHref}
         hreflang={lang === "fr" ? "en" : "fr"}
         aria-label={t.langSwitchLabel}
+        onclick={`try{localStorage.setItem("preferredLang","${lang === "fr" ? "en" : "fr"}")}catch{}`}
         class="text-xs tracking-[0.14em] uppercase px-2.5 py-1 border hairline text-[var(--color-ink)] hover:border-[var(--color-ink)] hover:bg-[var(--color-surface)] transition-colors"
       >
         {t.langSwitchShort}
@@ -75,6 +76,7 @@ const isGalleryActive = route === "gallery" || route === "album";
         href={alternateHref}
         hreflang={lang === "fr" ? "en" : "fr"}
         aria-label={t.langSwitchLabel}
+        onclick={`try{localStorage.setItem("preferredLang","${lang === "fr" ? "en" : "fr"}")}catch{}`}
         class="text-xs tracking-[0.14em] uppercase px-2.5 py-1 border hairline text-[var(--color-ink)]"
       >
         {t.langSwitchShort}
@@ -87,7 +89,7 @@ const isGalleryActive = route === "gallery" || route === "album";
           {t.menuLabel}
         </summary>
         <nav
-          aria-label="Navigation mobile"
+          aria-label={t.mobileNavAria}
           class="absolute right-0 mt-2 w-52 bg-[var(--color-bg)] border hairline shadow-sm py-3 px-4 flex flex-col gap-3 text-sm z-40"
         >
           <a

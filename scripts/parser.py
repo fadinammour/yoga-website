@@ -92,19 +92,7 @@ def parse_photo_caption(raw: str | None) -> LocalizedText:
 
 
 def _split_paragraphs(block: str) -> list[str]:
-    paragraphs: list[str] = []
-    current: list[str] = []
-    for line in block.split("\n"):
-        stripped = line.strip()
-        if not stripped:
-            if current:
-                paragraphs.append(" ".join(current))
-                current = []
-        else:
-            current.append(stripped)
-    if current:
-        paragraphs.append(" ".join(current))
-    return paragraphs
+    return [line.strip() for line in block.split("\n") if line.strip()]
 
 
 def _extract_captions_block(text: str) -> tuple[str, dict[str, LocalizedText]]:
@@ -203,6 +191,27 @@ def _split_sections(block: str) -> dict[str, str]:
     return {key: "\n".join(lines).strip() for key, lines in sections.items()}
 
 
+def _normalize_http_url(value: str) -> str:
+    from urllib.parse import urlparse
+
+    cleaned = value.strip()
+    if not cleaned:
+        return ""
+    if "://" in cleaned:
+        parsed = urlparse(cleaned)
+        if parsed.scheme.lower() in {"http", "https"} and parsed.netloc:
+            return cleaned
+        return ""
+    if ":" in cleaned.split("/", 1)[0]:
+        # Reject non-http schemes like javascript:, data:, mailto:
+        return ""
+    candidate = f"https://{cleaned}"
+    parsed = urlparse(candidate)
+    if parsed.netloc and "." in parsed.netloc:
+        return candidate
+    return ""
+
+
 def _parse_studios(block: str) -> list[StudioClass]:
     classes: list[StudioClass] = []
     for raw_line in block.split("\n"):
@@ -217,7 +226,7 @@ def _parse_studios(block: str) -> list[StudioClass]:
                     time=parts[1],
                     studio=parts[2],
                     address=parts[3] if len(parts) >= 4 else "",
-                    url=parts[4] if len(parts) >= 5 else "",
+                    url=_normalize_http_url(parts[4]) if len(parts) >= 5 else "",
                 )
             )
         else:
@@ -226,14 +235,22 @@ def _parse_studios(block: str) -> list[StudioClass]:
 
 
 def _normalize_instagram(value: str) -> tuple[str, str]:
+    from urllib.parse import urlparse
+
     cleaned = value.strip()
     if not cleaned:
         return "", ""
-    if cleaned.startswith(("http://", "https://")):
-        handle = cleaned.rstrip("/").split("/")[-1].lstrip("@")
-        return (f"@{handle}" if handle else cleaned, cleaned)
-    handle = cleaned.lstrip("@")
-    return f"@{handle}", f"https://instagram.com/{handle}"
+    lower = cleaned.lower()
+    if lower.startswith(("http://", "https://")) or "instagram.com/" in lower:
+        url_str = cleaned if lower.startswith(("http://", "https://")) else f"https://{cleaned}"
+        parsed = urlparse(url_str)
+        segments = [seg for seg in parsed.path.split("/") if seg]
+        handle = segments[0].lstrip("@") if segments else ""
+        if handle:
+            return f"@{handle}", f"https://instagram.com/{handle}"
+        return cleaned, url_str
+    handle = cleaned.lstrip("@").split("?", 1)[0].strip("/")
+    return (f"@{handle}", f"https://instagram.com/{handle}") if handle else ("", "")
 
 
 def _digits_only(value: str) -> str:

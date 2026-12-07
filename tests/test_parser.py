@@ -197,3 +197,40 @@ Horaire spécial sur demande cet été
 
 def test_parse_infos_site_empty_returns_empty_dict():
     assert parse_infos_site("\ufeff\r\n   \n") == {}
+
+
+def test_parse_infos_site_preserves_google_docs_single_newline_paragraphs_and_bullets():
+    raw = """[COURS_ZOOM]
+- Dimanche 10h00 (heure de Paris)
+- Mercredi 19h00 (pratique douce)
+Écrivez-moi pour recevoir le lien.
+"""
+    parsed = parse_infos_site(raw)
+    assert parsed["zoom"].fr == [
+        "- Dimanche 10h00 (heure de Paris)",
+        "- Mercredi 19h00 (pratique douce)",
+        "Écrivez-moi pour recevoir le lien.",
+    ]
+
+
+def test_parse_infos_site_normalizes_studio_urls_and_mobile_instagram_links():
+    raw = """[COURS_STUDIOS]
+Lundi | 19h00 | Studio Bare | Paris 11e | www.studio-marais.fr
+Mardi | 18h00 | Studio Unsafe | Paris 3e | javascript:alert(1)
+Jeudi | 08h30 | Studio Secure | Paris 10e | https://studio-ok.fr/planning
+
+[CONTACT]
+Instagram: https://www.instagram.com/yoga.paris/?igsh=abc123&utm_source=ig
+"""
+    parsed = parse_infos_site(raw)
+    assert parsed["studios_fr"][0].url == "https://www.studio-marais.fr"
+    assert parsed["studios_fr"][1].url == ""
+    assert parsed["studios_fr"][2].url == "https://studio-ok.fr/planning"
+    assert parsed["contact"].instagram_handle == "@yoga.paris"
+    assert parsed["contact"].instagram_url == "https://instagram.com/yoga.paris"
+
+    raw_schemeless = "[CONTACT]\nInstagram: instagram.com/paris.flow/\n"
+    parsed2 = parse_infos_site(raw_schemeless)
+    assert parsed2["contact"].instagram_handle == "@paris.flow"
+    assert parsed2["contact"].instagram_url == "https://instagram.com/paris.flow"
+

@@ -44,7 +44,10 @@ const serializedPhotos = photos.map((photo, index) => {
     </button>
   </div>
 
-  <div class="flex-1 min-h-0 flex items-center justify-center relative px-4 sm:px-14 py-2">
+  <div
+    id="lightbox-stage"
+    class="flex-1 min-h-0 flex items-center justify-center relative px-4 sm:px-14 py-2"
+  >
     <button
       type="button"
       id="lightbox-prev"
@@ -57,7 +60,6 @@ const serializedPhotos = photos.map((photo, index) => {
     <figure class="max-h-full max-w-full flex flex-col items-center justify-center gap-3">
       <img
         id="lightbox-img"
-        src=""
         alt=""
         class="max-h-[76vh] max-w-[92vw] sm:max-w-[82vw] object-contain"
       />
@@ -102,6 +104,7 @@ const serializedPhotos = photos.map((photo, index) => {
     const photos = JSON.parse(dialog.dataset.photos || "[]");
     if (!photos.length) return;
 
+    const stage = document.getElementById("lightbox-stage");
     const img = document.getElementById("lightbox-img");
     const caption = document.getElementById("lightbox-caption");
     const counter = document.getElementById("lightbox-counter");
@@ -159,7 +162,7 @@ const serializedPhotos = photos.map((photo, index) => {
     nextBtns.forEach((b) => b?.addEventListener("click", () => render(current + 1)));
 
     dialog.addEventListener("click", (e) => {
-      if (e.target === dialog) close();
+      if (e.target === dialog || e.target === stage) close();
     });
 
     dialog.addEventListener("keydown", (e) => {

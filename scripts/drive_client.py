@@ -16,7 +16,7 @@ class DriveItem:
     id: str
     name: str
     mime_type: str
-    description: str = ""
+    description: str | None = None
 
 
 class DriveSource(Protocol):
@@ -45,7 +45,7 @@ class GoogleServiceAccountSource:
             cred_path = Path(raw)
             if not cred_path.is_file():
                 raise ValueError(
-                    f"GOOGLE_SERVICE_ACCOUNT_JSON is neither valid JSON nor an existing file path: {raw}"
+                    "GOOGLE_SERVICE_ACCOUNT_JSON is neither valid JSON nor an existing file path."
                 )
             creds = service_account.Credentials.from_service_account_file(
                 str(cred_path), scopes=self.SCOPES
@@ -143,7 +143,7 @@ class GDriveCLISource:
                 id=entry["id"],
                 name=entry["name"],
                 mime_type=entry.get("mimeType", ""),
-                description=entry.get("description", "") or "",
+                description=entry["description"] if "description" in entry else None,
             )
             for entry in entries
         ]

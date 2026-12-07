@@ -235,3 +235,115 @@ def test_cli_service_account_fails_loudly_without_credentials(monkeypatch, capsy
     captured = capsys.readouterr()
     assert code != 0
     assert "GOOGLE_SERVICE_ACCOUNT_JSON" in captured.err or "GOOGLE_DRIVE_ROOT_FOLDER_ID" in captured.err
+
+
+def test_service_account_error_does_not_leak_raw_secret():
+    import pytest
+    from scripts.drive_client import GoogleServiceAccountSource
+
+    fake_secret = "SUPER_SECRET_BASE64_KEY_MATERIAL_DO_NOT_LOG"
+    with pytest.raises(ValueError) as exc_info:
+        GoogleServiceAccountSource(fake_secret)
+    assert fake_secret not in str(exc_info.value)
+
+
+def test_partial_infos_site_does_not_leak_sample_schedules_or_contact(tmp_path: Path):
+    source = FakeDriveSource(
+        children={
+            "root": [
+                DriveItem("doc-infos", "Infos_Site", "application/vnd.google-apps.document"),
+            ],
+        },
+        docs={
+            "doc-infos": (
+                "[BIO]\nProfesseure de yoga à Paris.\n\n"
+                "[COURS_STUDIOS]\nLundi | 19h00 | Mon Vrai Studio | Paris 11e\n"
+            ),
+        },
+        files={},
+    )
+    result = sync_from_source(
+        source=source,
+        root_folder_id="root",
+        out_data=tmp_path / "site-content.json",
+        out_media=tmp_path / "media",
+        sample_fallback_path=Path("src/data/sample-content.json"),
+        source_label="service-account",
+        clean=True,
+    )
+    # Omitted core sections must NOT leak fake sample classes or fake email/phone
+    assert result.classes.zoom.fr == []
+    assert result.classes.private.fr == []
+    assert result.contact.email == ""
+    assert result.contact.whatsapp_url == ""
+    # Optional metadata (site title, tagline, legal) still falls back safely
+    assert result.site.title.fr
+    assert len(result.legal.fr) >= 1
+
+
+def test_sync_avoids_n_plus_1_description_calls_when_description_already_fetched(tmp_path: Path):
+    class CountingSource(FakeDriveSource):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.description_calls = 0
+
+        def get_file_description(self, file_id: str) -> str:
+            self.description_calls += 1
+            return super().get_file_description(file_id)
+
+    source = CountingSource(
+        children={
+            "root": [DriveItem("fld-albums", "Albums", "application/vnd.google-apps.folder")],
+            "fld-albums": [DriveItem("a1", "01_Test", "application/vnd.google-apps.folder")],
+            "a1": [
+                # description="" means list_children already fetched it and it's empty
+                DriveItem("p1", "1.jpg", "image/jpeg", description=""),
+                # description=None means list_children omitted it -> should fetch once
+                DriveItem("p2", "2.jpg", "image/jpeg", description=None),
+            ],
+        },
+        docs={},
+        files={"p1": _jpeg_bytes(), "p2": _jpeg_bytes()},
+    )
+    sync_from_source(
+        source=source,
+        root_folder_id="root",
+        out_data=tmp_path / "site-content.json",
+        out_media=tmp_path / "media",
+        sample_fallback_path=Path("src/data/sample-content.json"),
+        source_label="service-account",
+        clean=True,
+    )
+    assert source.description_calls == 1
+
+
+def test_duplicate_root_hero_does_not_overwrite_first_hero_webp(tmp_path: Path):
+    source = FakeDriveSource(
+        children={
+            "root": [
+                DriveItem("h1", "hero.jpg", "image/jpeg", description=""),
+                DriveItem("h2", "hero.png", "image/png", description=""),
+            ],
+        },
+        docs={},
+        files={
+            "h1": _jpeg_bytes(800, 600),
+            "h2": _jpeg_bytes(600, 1200),
+        },
+    )
+    out_media = tmp_path / "media"
+    result = sync_from_source(
+        source=source,
+        root_folder_id="root",
+        out_data=tmp_path / "site-content.json",
+        out_media=out_media,
+        sample_fallback_path=Path("src/data/sample-content.json"),
+        source_label="service-account",
+        clean=True,
+    )
+    assert result.site.hero_image is not None
+    assert result.site.hero_image.id == "h1"
+    # Verify on-disk hero-480w.webp matches h1's landscape aspect (480x360), not h2's portrait!
+    with Image.open(out_media / "site" / "hero-480w.webp") as im:
+        assert im.size == (480, 360)
+

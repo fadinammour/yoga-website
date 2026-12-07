@@ -3,6 +3,8 @@ import type { Lang } from "../lib/types";
 export interface UiStrings {
   skipToContent: string;
   menuLabel: string;
+  mobileNavAria: string;
+  footerNavAria: string;
   nav: {
     home: string;
     yoga: string;
@@ -38,7 +40,9 @@ export interface UiStrings {
     studioColStudio: string;
     studioColAddress: string;
     studioWebsite: string;
+    zoomEyebrow: string;
     zoomHeading: string;
+    privateEyebrow: string;
     privateHeading: string;
     bookCta: string;
     emptySchedule: string;
@@ -96,6 +100,8 @@ export const ui: Record<Lang, UiStrings> = {
   fr: {
     skipToContent: "Aller au contenu principal",
     menuLabel: "Menu",
+    mobileNavAria: "Navigation mobile",
+    footerNavAria: "Pied de page",
     nav: {
       home: "Accueil",
       yoga: "Yoga",
@@ -131,7 +137,9 @@ export const ui: Record<Lang, UiStrings> = {
       studioColStudio: "Studio",
       studioColAddress: "Lieu",
       studioWebsite: "Infos",
+      zoomEyebrow: "En ligne",
       zoomHeading: "Cours sur Zoom",
+      privateEyebrow: "Sur mesure · Paris",
       privateHeading: "Cours privés",
       bookCta: "Me contacter pour réserver ou recevoir le lien",
       emptySchedule: "Les horaires seront bientôt mis à jour.",
@@ -187,6 +195,8 @@ export const ui: Record<Lang, UiStrings> = {
   en: {
     skipToContent: "Skip to main content",
     menuLabel: "Menu",
+    mobileNavAria: "Mobile navigation",
+    footerNavAria: "Footer",
     nav: {
       home: "Home",
       yoga: "Yoga",
@@ -222,7 +232,9 @@ export const ui: Record<Lang, UiStrings> = {
       studioColStudio: "Studio",
       studioColAddress: "Location",
       studioWebsite: "Details",
+      zoomEyebrow: "Online",
       zoomHeading: "Zoom classes",
+      privateEyebrow: "1-on-1 · Paris",
       privateHeading: "Private sessions",
       bookCta: "Get in touch to book or request the Zoom link",
       emptySchedule: "Class schedule will be updated shortly.",

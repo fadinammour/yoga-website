@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
         </p>
       </div>
 
-      <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--color-muted)]">
+      <nav aria-label={t.footerNavAria} class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--color-muted)]">
         <a href={getLocalizedPath(lang, "yoga")} class="hover:text-[var(--color-ink)] transition-colors">
           {t.nav.yoga}
         </a>

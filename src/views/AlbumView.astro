@@ -51,12 +51,12 @@ const metaDesc = intro[0] || `${title} — ${t.gallery.metaTitle}`;
   <section class="editorial-container pb-12">
     {
       album.photos.length > 0 ? (
-        <div class="columns-1 sm:columns-2 gap-8 space-y-8">
+        <div class="columns-1 sm:columns-2 gap-8">
           {album.photos.map((photo, index) => {
             const caption = photo.caption[lang];
             const alt = caption || `${title} — ${t.album.photoLabel} ${index + 1}`;
             return (
-              <figure class="break-inside-avoid">
+              <figure class="break-inside-avoid mb-8">
                 <button
                   type="button"
                   data-lightbox-index={index}

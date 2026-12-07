@@ -92,3 +92,35 @@ def test_all_media_references_exist_in_dist():
                 )
                 checked += 1
     assert checked > 0, "Expected at least one /media/ reference in built HTML"
+
+
+def test_base_path_prefixed_and_deploy_workflow_cron_safe():
+    fr_home = (DIST / "fr/index.html").read_text(encoding="utf-8")
+    expected_prefix = f"{BASE_PATH}/fr/" if BASE_PATH else "/fr/"
+    assert f'href="{expected_prefix}"' in fr_home, (
+        f"Expected BASE_PATH prefix '{expected_prefix}' in dist/fr/index.html"
+    )
+    workflow = Path(".github/workflows/deploy.yml").read_text(encoding="utf-8")
+    assert "github.event.repository.name" not in workflow, (
+        "github.event.repository.name is undefined on schedule cron triggers; use GITHUB_REPOSITORY"
+    )
+
+
+def test_language_persistence_gateway_and_localized_yoga_eyebrows():
+    gateway = (DIST / "index.html").read_text(encoding="utf-8")
+    assert "<noscript><meta http-equiv=\"refresh\"" in gateway
+    fr_home = (DIST / "fr/index.html").read_text(encoding="utf-8")
+    assert "preferredLang" in fr_home
+    fr_yoga = (DIST / "fr/yoga/index.html").read_text(encoding="utf-8")
+    assert ">Online<" not in fr_yoga
+    assert ">1-on-1 · Paris<" not in fr_yoga
+
+
+def test_album_lightbox_and_columns_markup():
+    album_files = list((DIST / "fr/photographie").glob("*/index.html"))
+    assert album_files, "Expected at least one built album page"
+    html = album_files[0].read_text(encoding="utf-8")
+    assert 'id="lightbox-stage"' in html
+    assert 'id="lightbox-img" src=""' not in html
+    assert "columns-1 sm:columns-2 gap-8 space-y-8" not in html
+
