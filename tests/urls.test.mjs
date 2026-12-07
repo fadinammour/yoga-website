@@ -1,0 +1,60 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  withBase,
+  getLocalizedPath,
+  getAlternatePath,
+  buildSrcSet,
+} from "../src/lib/url-core.mjs";
+
+test("withBase handles repo subpath and root base without double slashes", () => {
+  assert.equal(withBase("/fr/yoga/", "/yoga-website"), "/yoga-website/fr/yoga/");
+  assert.equal(
+    withBase("media/a/1-480w.webp", "/yoga-website/"),
+    "/yoga-website/media/a/1-480w.webp"
+  );
+  assert.equal(withBase("/fr/yoga/", "/"), "/fr/yoga/");
+  assert.equal(withBase("media/a/1-480w.webp", "/"), "/media/a/1-480w.webp");
+  assert.equal(withBase("/", "/yoga-website"), "/yoga-website/");
+});
+
+test("getLocalizedPath and getAlternatePath map FR <-> EN routes including album slugs", () => {
+  assert.equal(
+    getLocalizedPath("fr", "gallery", undefined, "/yoga-website"),
+    "/yoga-website/fr/photographie/"
+  );
+  assert.equal(
+    getAlternatePath("fr", "gallery", undefined, "/yoga-website"),
+    "/yoga-website/en/photography/"
+  );
+  assert.equal(
+    getLocalizedPath("fr", "album", "statues-and-trees", "/"),
+    "/fr/photographie/statues-and-trees/"
+  );
+  assert.equal(
+    getAlternatePath("fr", "album", "statues-and-trees", "/"),
+    "/en/photography/statues-and-trees/"
+  );
+  assert.equal(
+    getAlternatePath("en", "legal", undefined, "/"),
+    "/fr/mentions-legales/"
+  );
+  assert.equal(
+    getAlternatePath("en", "about", undefined, "/yoga-website"),
+    "/yoga-website/fr/a-propos/"
+  );
+});
+
+test("buildSrcSet prefixes every variant with base path", () => {
+  const srcset = buildSrcSet(
+    [
+      { width: 480, height: 320, path: "media/a/1-480w.webp" },
+      { width: 960, height: 640, path: "media/a/1-960w.webp" },
+    ],
+    "/yoga-website"
+  );
+  assert.equal(
+    srcset,
+    "/yoga-website/media/a/1-480w.webp 480w, /yoga-website/media/a/1-960w.webp 960w"
+  );
+});

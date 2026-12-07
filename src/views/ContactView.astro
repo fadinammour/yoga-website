@@ -1,0 +1,156 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ui } from "../i18n/ui";
+import { getSiteContent } from "../lib/content";
+import type { Lang } from "../lib/types";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const content = getSiteContent();
+const t = ui[lang];
+const contact = content.contact;
+---
+
+<BaseLayout
+  lang={lang}
+  route="contact"
+  pageTitle={t.contact.metaTitle}
+  description={t.contact.metaDescription}
+>
+  <section class="editorial-container pt-14 sm:pt-20 pb-12">
+    <div class="max-w-2xl">
+      <p class="eyebrow">{contact.location[lang]}</p>
+      <h1 class="text-4xl sm:text-5xl mt-3">{t.contact.heading}</h1>
+      {
+        contact.note[lang].length > 0 && (
+          <div class="mt-5 space-y-3 text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
+            {contact.note[lang].map((line) => <p>{line}</p>)}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-7 divide-y divide-[var(--color-border)] border-t border-b hairline">
+        {
+          contact.email && (
+            <div class="py-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="eyebrow">{t.contact.emailLabel}</p>
+                <a
+                  href={`mailto:${contact.email}`}
+                  class="text-lg sm:text-xl font-editorial mt-1 inline-block hover:text-[var(--color-accent)] transition-colors"
+                >
+                  {contact.email}
+                </a>
+              </div>
+              <button
+                type="button"
+                id="copy-email-btn"
+                data-email={contact.email}
+                data-label-default={t.contact.copyEmail}
+                data-label-copied={t.contact.copiedEmail}
+                class="btn-secondary !py-2 !px-3.5 text-xs uppercase tracking-[0.12em] cursor-pointer"
+              >
+                {t.contact.copyEmail}
+              </button>
+            </div>
+          )
+        }
+
+        {
+          contact.instagramUrl && (
+            <div class="py-5">
+              <p class="eyebrow">{t.contact.instagramLabel}</p>
+              <a
+                href={contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-lg sm:text-xl font-editorial mt-1 inline-block hover:text-[var(--color-accent)] transition-colors"
+              >
+                {contact.instagramHandle || contact.instagramUrl} ↗
+              </a>
+            </div>
+          )
+        }
+
+        {
+          contact.whatsappUrl && (
+            <div class="py-5">
+              <p class="eyebrow">{t.contact.whatsappLabel}</p>
+              <a
+                href={contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-lg sm:text-xl font-editorial mt-1 inline-block hover:text-[var(--color-accent)] transition-colors"
+              >
+                {contact.whatsappDisplay || "WhatsApp"} ↗
+              </a>
+            </div>
+          )
+        }
+
+        {
+          contact.phoneHref && contact.phoneDisplay && (
+            <div class="py-5">
+              <p class="eyebrow">{t.contact.phoneLabel}</p>
+              <a
+                href={contact.phoneHref}
+                class="text-lg sm:text-xl font-editorial mt-1 inline-block hover:text-[var(--color-accent)] transition-colors"
+              >
+                {contact.phoneDisplay}
+              </a>
+            </div>
+          )
+        }
+
+        <div class="py-5">
+          <p class="eyebrow">{t.contact.locationLabel}</p>
+          <p class="text-lg sm:text-xl font-editorial mt-1">
+            {contact.location[lang]}
+          </p>
+        </div>
+      </div>
+
+      {
+        content.classes.zoom[lang].length > 0 && (
+          <aside class="md:col-span-5 surface-card p-8 self-start">
+            <p class="eyebrow">Zoom & Yoga</p>
+            <h2 class="text-2xl mt-2">{t.contact.zoomReminderHeading}</h2>
+            <div class="mt-4 space-y-3 text-sm text-[var(--color-muted)] leading-relaxed">
+              {content.classes.zoom[lang].map((line) => <p>{line}</p>)}
+            </div>
+          </aside>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    contact.email && (
+      <script is:inline>
+        (() => {
+          const btn = document.getElementById("copy-email-btn");
+          if (!btn || !navigator.clipboard) return;
+          btn.addEventListener("click", async () => {
+            const email = btn.getAttribute("data-email") || "";
+            const copied = btn.getAttribute("data-label-copied") || "Copied";
+            const original = btn.getAttribute("data-label-default") || "Copy";
+            try {
+              await navigator.clipboard.writeText(email);
+              btn.textContent = copied;
+              setTimeout(() => {
+                btn.textContent = original;
+              }, 2000);
+            } catch {
+              /* Clipboard unavailable — mailto link remains directly usable */
+            }
+          });
+        })();
+      </script>
+    )
+  }
+</BaseLayout>

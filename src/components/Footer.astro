@@ -1,0 +1,65 @@
+---
+import { ui } from "../i18n/ui";
+import type { Lang, SiteContent } from "../lib/types";
+import { getLocalizedPath } from "../lib/urls";
+
+interface Props {
+  lang: Lang;
+  siteTitle: string;
+  content: SiteContent;
+}
+
+const { lang, siteTitle, content } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t hairline mt-24 bg-[var(--color-bg)]">
+  <div class="editorial-container py-12 flex flex-col gap-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div>
+        <p class="font-editorial text-xl text-[var(--color-ink)]">{siteTitle}</p>
+        <p class="text-sm text-[var(--color-muted)] mt-1">
+          {content.contact.location[lang]}
+        </p>
+      </div>
+
+      <nav aria-label={t.footerNavAria} class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--color-muted)]">
+        <a href={getLocalizedPath(lang, "yoga")} class="hover:text-[var(--color-ink)] transition-colors">
+          {t.nav.yoga}
+        </a>
+        <a href={getLocalizedPath(lang, "gallery")} class="hover:text-[var(--color-ink)] transition-colors">
+          {t.nav.gallery}
+        </a>
+        <a href={getLocalizedPath(lang, "about")} class="hover:text-[var(--color-ink)] transition-colors">
+          {t.nav.about}
+        </a>
+        <a href={getLocalizedPath(lang, "contact")} class="hover:text-[var(--color-ink)] transition-colors">
+          {t.nav.contact}
+        </a>
+        {
+          content.contact.instagramUrl && (
+            <a
+              href={content.contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--color-ink)] transition-colors"
+            >
+              Instagram
+            </a>
+          )
+        }
+      </nav>
+    </div>
+
+    <div class="pt-6 border-t hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--color-muted)]">
+      <p>© {year} {siteTitle}. {t.footer.rights}</p>
+      <a
+        href={getLocalizedPath(lang, "legal")}
+        class="hover:text-[var(--color-ink)] underline-offset-4 hover:underline transition-colors"
+      >
+        {t.nav.legal}
+      </a>
+    </div>
+  </div>
+</footer>

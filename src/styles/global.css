@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  /* Sober Parisian Editorial Design Tokens — edit here to customize palette & typography */
+  --color-bg: #f7f5f0;
+  --color-surface: #efece5;
+  --color-ink: #1f1e1c;
+  --color-muted: #5c5852;
+  --color-border: #ddd8ce;
+  --color-accent: #4e5e50;
+  --color-accent-hover: #3d4b3f;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.28em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.hairline {
+  border-color: var(--color-border);
+}
+
+.surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Mobile details menu without JavaScript */
+details.mobile-nav > summary {
+  list-style: none;
+}
+details.mobile-nav > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Native HTML <dialog> Lightbox */
+dialog.lightbox-dialog {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: rgba(24, 23, 21, 0.96);
+  color: #f7f5f0;
+}
+
+dialog.lightbox-dialog::backdrop {
+  background-color: rgba(24, 23, 21, 0.92);
+}
+
+dialog.lightbox-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Subtle photo zoom on hover */
+.photo-frame img {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.018);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .photo-frame img,
+  .btn-primary,
+  .btn-secondary {
+    transition: none;
+  }
+  .photo-frame:hover img {
+    transform: none;
+  }
+}

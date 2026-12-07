@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
+import { ui } from "../i18n/ui";
+import { getAlbumCover, getSiteContent } from "../lib/content";
+import type { Lang } from "../lib/types";
+import { getLocalizedPath } from "../lib/urls";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const content = getSiteContent();
+const t = ui[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  route="gallery"
+  pageTitle={t.gallery.metaTitle}
+  description={t.gallery.metaDescription}
+>
+  <section class="editorial-container pt-14 sm:pt-20 pb-12">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Portfolio</p>
+      <h1 class="text-4xl sm:text-5xl mt-3">{t.gallery.heading}</h1>
+      <p class="text-base sm:text-lg text-[var(--color-muted)] mt-4 leading-relaxed">
+        {t.gallery.intro}
+      </p>
+    </div>
+  </section>
+
+  <section class="editorial-container pb-12">
+    {
+      content.albums.length > 0 ? (
+        <div class="grid sm:grid-cols-2 gap-10 lg:gap-12">
+          {content.albums.map((album, idx) => {
+            const cover = getAlbumCover(album);
+            const count = album.photos.length;
+            const countLabel =
+              count === 1 ? t.gallery.photoSingular : t.gallery.photoPlural;
+            return (
+              <article class="group">
+                <a
+                  href={getLocalizedPath(lang, "album", album.slug)}
+                  class="block"
+                >
+                  {cover ? (
+                    <div class="photo-frame overflow-hidden bg-[var(--color-surface)] border hairline aspect-[4/3]">
+                      <ResponsiveImage
+                        image={cover}
+                        alt={cover.caption[lang] || album.title[lang]}
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        eager={idx < 2}
+                        class="w-full h-full object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div class="aspect-[4/3] surface-card flex items-center justify-center text-sm text-[var(--color-muted)]">
+                      {album.title[lang]}
+                    </div>
+                  )}
+
+                  <div class="mt-4 flex items-baseline justify-between gap-4">
+                    <h2 class="text-2xl sm:text-3xl group-hover:text-[var(--color-accent)] transition-colors">
+                      {album.title[lang]}
+                    </h2>
+                    <span class="text-xs tracking-[0.08em] uppercase text-[var(--color-muted)] shrink-0">
+                      {count} {countLabel}
+                    </span>
+                  </div>
+
+                  {album.description[lang][0] && (
+                    <p class="text-sm text-[var(--color-muted)] mt-2.5 leading-relaxed">
+                      {album.description[lang][0]}
+                    </p>
+                  )}
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <p class="surface-card p-10 text-sm text-[var(--color-muted)]">
+          {t.gallery.emptyAlbums}
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>

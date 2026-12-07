@@ -1,0 +1,131 @@
+---
+import { ui } from "../i18n/ui";
+import type { Lang, RouteKey } from "../lib/types";
+import { getAlternatePath, getLocalizedPath } from "../lib/urls";
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+  slug?: string;
+  siteTitle: string;
+}
+
+const { lang, route, slug, siteTitle } = Astro.props;
+const t = ui[lang];
+
+const navItems: Array<{ key: RouteKey; label: string }> = [
+  { key: "yoga", label: t.nav.yoga },
+  { key: "gallery", label: t.nav.gallery },
+  { key: "about", label: t.nav.about },
+  { key: "contact", label: t.nav.contact },
+];
+
+const homeHref = getLocalizedPath(lang, "home");
+const alternateHref = getAlternatePath(lang, route, slug);
+const isGalleryActive = route === "gallery" || route === "album";
+---
+
+<header class="border-b hairline bg-[var(--color-bg)]/95 sticky top-0 z-30 backdrop-blur-xs">
+  <div class="editorial-container flex items-center justify-between py-5">
+    <a
+      href={homeHref}
+      class="font-editorial text-xl sm:text-2xl tracking-tight text-[var(--color-ink)] hover:opacity-75 transition-opacity"
+    >
+      {siteTitle}
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Navigation" class="hidden md:flex items-center gap-8 text-sm">
+      {
+        navItems.map((item) => {
+          const active =
+            item.key === "gallery" ? isGalleryActive : route === item.key;
+          return (
+            <a
+              href={getLocalizedPath(lang, item.key)}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "transition-colors py-1",
+                active
+                  ? "text-[var(--color-ink)] underline decoration-[var(--color-accent)] decoration-1"
+                  : "text-[var(--color-muted)] hover:text-[var(--color-ink)]",
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+
+      <span class="h-3.5 w-px bg-[var(--color-border)]" aria-hidden="true"></span>
+
+      <a
+        href={alternateHref}
+        hreflang={lang === "fr" ? "en" : "fr"}
+        aria-label={t.langSwitchLabel}
+        onclick={`try{localStorage.setItem("preferredLang","${lang === "fr" ? "en" : "fr"}")}catch{}`}
+        class="text-xs tracking-[0.14em] uppercase px-2.5 py-1 border hairline text-[var(--color-ink)] hover:border-[var(--color-ink)] hover:bg-[var(--color-surface)] transition-colors"
+      >
+        {t.langSwitchShort}
+      </a>
+    </nav>
+
+    <!-- Mobile Navigation (Zero-JS native <details>) -->
+    <div class="flex md:hidden items-center gap-3">
+      <a
+        href={alternateHref}
+        hreflang={lang === "fr" ? "en" : "fr"}
+        aria-label={t.langSwitchLabel}
+        onclick={`try{localStorage.setItem("preferredLang","${lang === "fr" ? "en" : "fr"}")}catch{}`}
+        class="text-xs tracking-[0.14em] uppercase px-2.5 py-1 border hairline text-[var(--color-ink)]"
+      >
+        {t.langSwitchShort}
+      </a>
+
+      <details class="mobile-nav relative">
+        <summary
+          class="cursor-pointer select-none px-3 py-1.5 text-xs tracking-[0.12em] uppercase border hairline text-[var(--color-ink)]"
+        >
+          {t.menuLabel}
+        </summary>
+        <nav
+          aria-label={t.mobileNavAria}
+          class="absolute right-0 mt-2 w-52 bg-[var(--color-bg)] border hairline shadow-sm py-3 px-4 flex flex-col gap-3 text-sm z-40"
+        >
+          <a
+            href={homeHref}
+            aria-current={route === "home" ? "page" : undefined}
+            class:list={[
+              "py-1",
+              route === "home"
+                ? "text-[var(--color-ink)] font-medium"
+                : "text-[var(--color-muted)]",
+            ]}
+          >
+            {t.nav.home}
+          </a>
+          {
+            navItems.map((item) => {
+              const active =
+                item.key === "gallery" ? isGalleryActive : route === item.key;
+              return (
+                <a
+                  href={getLocalizedPath(lang, item.key)}
+                  aria-current={active ? "page" : undefined}
+                  class:list={[
+                    "py-1",
+                    active
+                      ? "text-[var(--color-ink)] font-medium"
+                      : "text-[var(--color-muted)]",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
