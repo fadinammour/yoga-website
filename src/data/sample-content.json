@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "source": "sample",
+  "site": {
+    "title": {
+      "fr": "Atelier Souffle & Lumière",
+      "en": "Breath & Light Studio"
+    },
+    "tagline": {
+      "fr": "Yoga et photographie à Paris",
+      "en": "Yoga and photography in Paris"
+    },
+    "heroImage": null,
+    "portraitImage": null
+  },
+  "bio": {
+    "fr": [
+      "Professeure de yoga et photographe basée à Paris, j'explore le lien silencieux entre le mouvement, la respiration et la lumière naturelle.",
+      "Mes cours privilégient l'écoute du corps, la justesse du souffle et une pratique accessible à tous les niveaux, en studio parisien, en ligne ou en séance privée.",
+      "À travers la photographie, je recherche la même présence : des instants calmes, des textures organiques et des paysages intérieurs."
+    ],
+    "en": [
+      "A yoga teacher and photographer based in Paris, I explore the quiet thread connecting movement, breath, and natural light.",
+      "My classes focus on mindful alignment, steady breathing, and an approachable practice for every level—in Parisian studios, live online, or one-on-one.",
+      "Through photography, I seek that same stillness: unhurried moments, natural textures, and quiet compositions."
+    ]
+  },
+  "classes": {
+    "studios": {
+      "fr": [
+        {
+          "day": "Lundi",
+          "time": "19h00 – 20h15",
+          "studio": "Studio Lumière (exemple)",
+          "address": "Paris 11e",
+          "url": ""
+        },
+        {
+          "day": "Jeudi",
+          "time": "08h30 – 09h30",
+          "studio": "Atelier du Matin (exemple)",
+          "address": "Paris 3e",
+          "url": ""
+        }
+      ],
+      "en": [
+        {
+          "day": "Monday",
+          "time": "7:00 PM – 8:15 PM",
+          "studio": "Studio Lumière (sample)",
+          "address": "Paris 11th",
+          "url": ""
+        },
+        {
+          "day": "Thursday",
+          "time": "8:30 AM – 9:30 AM",
+          "studio": "Atelier du Matin (sample)",
+          "address": "Paris 3rd",
+          "url": ""
+        }
+      ]
+    },
+    "zoom": {
+      "fr": [
+        "Cours hebdomadaire en direct sur Zoom le dimanche matin de 10h00 à 11h00 (heure de Paris).",
+        "Écrivez-moi par e-mail ou WhatsApp pour recevoir le lien de connexion."
+      ],
+      "en": [
+        "Weekly live Zoom class every Sunday morning from 10:00 to 11:00 AM (Paris time).",
+        "Send a short message by email or WhatsApp to receive the Zoom link."
+      ]
+    },
+    "private": {
+      "fr": [
+        "Séances privées individuelles ou en petit groupe (2 à 4 personnes) à domicile ou en studio dans Paris.",
+        "Accompagnement sur mesure selon votre rythme, vos besoins et votre pratique."
+      ],
+      "en": [
+        "Private one-on-one or small-group sessions (2–4 people) at home or in studio across Paris.",
+        "Tailored sequences adapted to your pace, goals, and daily rhythm."
+      ]
+    }
+  },
+  "contact": {
+    "email": "bonjour@exemple-paris.fr",
+    "instagramHandle": "@yoga.photo.paris",
+    "instagramUrl": "https://instagram.com/yoga.photo.paris",
+    "whatsappDisplay": "+33 6 00 00 00 00",
+    "whatsappUrl": "https://wa.me/33600000000",
+    "phoneDisplay": "+33 6 00 00 00 00",
+    "phoneHref": "tel:+33600000000",
+    "location": {
+      "fr": "Paris, France",
+      "en": "Paris, France"
+    },
+    "note": {
+      "fr": [
+        "Pour réserver un cours privé, recevoir le lien Zoom ou discuter d'un projet photo, écrivez-moi directement."
+      ],
+      "en": [
+        "To book a private session, request the Zoom link, or discuss a photography commission, feel free to reach out directly."
+      ]
+    }
+  },
+  "legal": {
+    "fr": [
+      "Éditeur du site : portfolio indépendant basé à Paris, France. Modifiez la section [MENTIONS_LEGALES] du document Infos_Site dans Google Drive pour personnaliser ces informations.",
+      "Hébergement : GitHub Pages — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.",
+      "Propriété intellectuelle : l'ensemble des photographies et textes présents sur ce site sont protégés par le droit d'auteur. Toute reproduction sans autorisation préalable est interdite.",
+      "Données personnelles : ce site statique ne dépose aucun cookie publicitaire et ne collecte aucune donnée personnelle."
+    ],
+    "en": [
+      "Publisher: independent portfolio based in Paris, France. Edit the [MENTIONS_LEGALES] / [LEGAL] section in your Google Drive Infos_Site document to customize this notice.",
+      "Hosting: GitHub Pages — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA.",
+      "Intellectual property: all photographs and texts on this website are protected by copyright and may not be reproduced without prior permission.",
+      "Privacy: this static website uses no tracking cookies and collects no personal data."
+    ]
+  },
+  "albums": [
+    {
+      "id": "sample-album-1",
+      "folderName": "01_Lumiere_Matinale",
+      "slug": "lumiere-matinale",
+      "title": {
+        "fr": "Lumière Matinale",
+        "en": "Morning Light"
+      },
+      "description": {
+        "fr": [
+          "Une série d'exemple illustrant la mise en page des albums. Ajoutez vos dossiers dans Yoga_Site_CMS/Albums/ pour remplacer ces images."
+        ],
+        "en": [
+          "A sample series illustrating the album layout. Add folders inside Yoga_Site_CMS/Albums/ to replace these images."
+        ]
+      },
+      "coverPhotoId": "sample-photo-1",
+      "photos": []
+    }
+  ]
+}
