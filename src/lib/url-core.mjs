@@ -76,3 +76,14 @@ export function buildSrcSet(variants, base = "/") {
     .map((variant) => `${withBase(variant.path, base)} ${variant.width}w`)
     .join(", ");
 }
+
+/**
+ * Resolve a path against an optional site origin URL.
+ * @param {string} path
+ * @param {URL|string} [site]
+ * @returns {string}
+ */
+export function toAbsoluteUrl(path, site) {
+  if (!site) return path;
+  return new URL(path, site).toString();
+}

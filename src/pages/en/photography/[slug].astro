@@ -1,0 +1,21 @@
+---
+import AlbumView from "../../../views/AlbumView.astro";
+import { getSiteContent } from "../../../lib/content";
+import type { Album } from "../../../lib/types";
+
+export function getStaticPaths() {
+  const { albums } = getSiteContent();
+  return albums.map((album) => ({
+    params: { slug: album.slug },
+    props: { album },
+  }));
+}
+
+interface Props {
+  album: Album;
+}
+
+const { album } = Astro.props;
+---
+
+<AlbumView lang="en" album={album} />

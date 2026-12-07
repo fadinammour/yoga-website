@@ -5,7 +5,7 @@ import {
   getLocalizedPath,
   getAlternatePath,
   buildSrcSet,
-} from "../src/lib/urls.mjs";
+} from "../src/lib/url-core.mjs";
 
 test("withBase handles repo subpath and root base without double slashes", () => {
   assert.equal(withBase("/fr/yoga/", "/yoga-website"), "/yoga-website/fr/yoga/");

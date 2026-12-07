@@ -3,8 +3,9 @@ import {
   buildSrcSet as rawBuildSrcSet,
   getAlternatePath as rawGetAlternatePath,
   getLocalizedPath as rawGetLocalizedPath,
+  toAbsoluteUrl as rawToAbsoluteUrl,
   withBase as rawWithBase,
-} from "./urls.mjs";
+} from "./url-core.mjs";
 
 const DEFAULT_BASE = import.meta.env.BASE_URL || "/";
 
@@ -38,6 +39,5 @@ export function buildSrcSet(
 }
 
 export function toAbsoluteUrl(path: string, site?: URL | string): string {
-  if (!site) return path;
-  return new URL(path, site).toString();
+  return rawToAbsoluteUrl(path, site);
 }

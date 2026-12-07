@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
+import Lightbox from "../components/Lightbox.astro";
+import { ui } from "../i18n/ui";
+import { getAlbumCover } from "../lib/content";
+import type { Album, Lang } from "../lib/types";
+import { getLocalizedPath } from "../lib/urls";
+
+interface Props {
+  lang: Lang;
+  album: Album;
+}
+
+const { lang, album } = Astro.props;
+const t = ui[lang];
+const title = album.title[lang];
+const intro = album.description[lang];
+const cover = getAlbumCover(album);
+const metaDesc = intro[0] || `${title} — ${t.gallery.metaTitle}`;
+---
+
+<BaseLayout
+  lang={lang}
+  route="album"
+  slug={album.slug}
+  pageTitle={title}
+  description={metaDesc}
+  ogImage={cover}
+>
+  <section class="editorial-container pt-12 sm:pt-16 pb-10">
+    <a
+      href={getLocalizedPath(lang, "gallery")}
+      class="inline-flex items-center gap-2 text-xs tracking-[0.14em] uppercase text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors"
+    >
+      ← {t.album.backToGallery}
+    </a>
+
+    <div class="max-w-2xl mt-6">
+      <h1 class="text-4xl sm:text-5xl">{title}</h1>
+      {
+        intro.length > 0 && (
+          <div class="mt-5 space-y-3 text-base text-[var(--color-muted)] leading-relaxed">
+            {intro.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="editorial-container pb-12">
+    {
+      album.photos.length > 0 ? (
+        <div class="columns-1 sm:columns-2 gap-8 space-y-8">
+          {album.photos.map((photo, index) => {
+            const caption = photo.caption[lang];
+            const alt = caption || `${title} — ${t.album.photoLabel} ${index + 1}`;
+            return (
+              <figure class="break-inside-avoid">
+                <button
+                  type="button"
+                  data-lightbox-index={index}
+                  aria-label={`${t.album.openPhotoAria}: ${alt}`}
+                  class="photo-frame block w-full text-left overflow-hidden bg-[var(--color-surface)] border hairline cursor-zoom-in"
+                  style={`aspect-ratio: ${photo.aspectRatio};`}
+                >
+                  <ResponsiveImage
+                    image={photo}
+                    alt={alt}
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    eager={index < 2}
+                    class="w-full h-full object-cover block"
+                  />
+                </button>
+                {caption && (
+                  <figcaption class="text-xs sm:text-sm text-[var(--color-muted)] mt-2.5 leading-relaxed">
+                    {caption}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          })}
+        </div>
+      ) : (
+        <p class="surface-card p-10 text-sm text-[var(--color-muted)]">
+          {t.album.emptyPhotos}
+        </p>
+      )
+    }
+  </section>
+
+  {
+    album.photos.length > 0 && (
+      <Lightbox lang={lang} albumTitle={title} photos={album.photos} />
+    )
+  }
+</BaseLayout>

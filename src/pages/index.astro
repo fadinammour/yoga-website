@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+import { getSiteContent } from "../lib/content";
+import { getLocalizedPath } from "../lib/urls";
+
+const content = getSiteContent();
+const frHome = getLocalizedPath("fr", "home");
+const enHome = getLocalizedPath("en", "home");
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{content.site.title.fr}</title>
+    <meta http-equiv="refresh" content={`0;url=${frHome}`} />
+    <link rel="alternate" hreflang="fr" href={frHome} />
+    <link rel="alternate" hreflang="en" href={enHome} />
+    <script is:inline define:vars={{ frHome, enHome }}>
+      (() => {
+        try {
+          const saved = localStorage.getItem("preferredLang");
+          if (saved === "en") {
+            window.location.replace(enHome);
+            return;
+          }
+          if (saved === "fr") {
+            window.location.replace(frHome);
+            return;
+          }
+        } catch {}
+        const lang = (navigator.language || "fr").toLowerCase();
+        window.location.replace(lang.startsWith("en") ? enHome : frHome);
+      })();
+    </script>
+  </head>
+  <body class="items-center justify-center p-8 text-center">
+    <main class="max-w-md space-y-6">
+      <h1 class="text-4xl">{content.site.title.fr}</h1>
+      <p class="text-sm text-[var(--color-muted)]">
+        Choisissez votre langue · Choose your language
+      </p>
+      <div class="flex items-center justify-center gap-4">
+        <a href={frHome} class="btn-primary">Français</a>
+        <a href={enHome} class="btn-secondary">English</a>
+      </div>
+    </main>
+  </body>
+</html>
