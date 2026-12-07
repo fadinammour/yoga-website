@@ -25,7 +25,8 @@ Automates testing, Google Drive CMS synchronization, Pillow image optimization, 
 1. **Python setup & unit tests:** Installs Python 3.12 + `scripts/requirements.txt` & `scripts/requirements-dev.txt` (with pip cache) and runs `pytest -v`.
 2. **Node setup & routing tests:** Installs Node.js 22 + `npm ci` (with npm cache) and runs `npm run test:js`.
 3. **Google Drive CMS sync:**
-   - If both `secrets.GOOGLE_SERVICE_ACCOUNT_JSON` and `secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID` are set → runs `python -m scripts.sync_drive --mode service-account --clean`.
+   - If `secrets.GOOGLE_APPS_SCRIPT_URL`, `secrets.GOOGLE_APPS_SCRIPT_TOKEN`, and `secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID` are set → runs `python -m scripts.sync_drive --mode apps-script --clean` (zero-GCP path).
+   - Else if `secrets.GOOGLE_SERVICE_ACCOUNT_JSON` and `secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID` are set → runs `python -m scripts.sync_drive --mode service-account --clean`.
    - Else if repository variable `vars.ALLOW_SAMPLE_BUILD == 'true'` → runs `python -m scripts.sync_drive --mode sample --clean` for initial preview deployments.
    - Else → fails explicitly with an actionable `::error::` annotation.
 4. **Static build & post-build audit:**
@@ -40,8 +41,10 @@ Automates testing, Google Drive CMS synchronization, Pillow image optimization, 
 
 | Name | Kind | Required | Purpose |
 |---|---|---|---|
-| `GOOGLE_SERVICE_ACCOUNT_JSON` | Secret | Yes (production) | Full JSON key for read-only Google Cloud Service Account |
 | `GOOGLE_DRIVE_ROOT_FOLDER_ID` | Secret | Yes (production) | Folder ID of `Yoga_Site_CMS/` |
-| `ALLOW_SAMPLE_BUILD` | Variable | No | Set to `true` to deploy sample content before configuring Google Cloud |
+| `GOOGLE_APPS_SCRIPT_URL` | Secret | Option A (zero-GCP) | Deployed Google Apps Script Web App URL (`scripts/google-apps-script/Code.gs`) |
+| `GOOGLE_APPS_SCRIPT_TOKEN` | Secret | Option A (zero-GCP) | Shared secret matching `API_TOKEN` in `Code.gs` |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | Secret | Option B (GCP) | Full JSON key for read-only Google Cloud Service Account |
+| `ALLOW_SAMPLE_BUILD` | Variable | No | Set to `true` to deploy sample content before configuring Drive auth |
 | `SITE_URL` | Variable | No | Custom origin (e.g., `https://yourdomain.com`) |
 | `BASE_PATH` | Variable | No | Custom base path (e.g., `/` for custom domain; defaults to `/<repo-name>`) |

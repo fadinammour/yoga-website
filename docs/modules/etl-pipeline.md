@@ -19,7 +19,8 @@ Synchronizes website text and photography from the read-only `Yoga_Site_CMS/` Go
 | `scripts/models.py` | Frozen dataclasses (`LocalizedText`, `LocalizedList`, `ImageVariant`, `ProcessedImage`, `StudioClass`, `ClassesSection`, `ContactInfo`, `Album`, `SiteMeta`, `SiteContent`) with camelCase JSON `to_dict()` / `from_dict()`. |
 | `scripts/parser.py` | Pure-Python, side-effect-free bilingual parsers for `Infos_Site`, album `description` Docs, photo captions, album slugs, studio URLs, and contact links. |
 | `scripts/image_processor.py` | Pillow + optional `pillow-heif` pipeline: EXIF auto-orientation, RGBA compositing, downscale-only WebP encoding (`480w`, `960w`, `1600w`, quality `82`), and editorial text-filler placeholder generation. |
-| `scripts/drive_client.py` | `DriveSource` protocol with two implementations: `GoogleServiceAccountSource` (Drive API v3, production CI) and `GDriveCLISource` (`gdrive readonly` CLI, local/Antigravity dev). |
+| `scripts/drive_client.py` | `DriveSource` protocol with three implementations: `AppsScriptDriveSource` (zero-GCP Web App bridge), `GoogleServiceAccountSource` (Drive API v3), and `GDriveCLISource` (`gdrive readonly` CLI, local/Antigravity dev). |
+| `scripts/google-apps-script/Code.gs` | Ready-to-deploy read-only Google Apps Script Web App jailed to `ROOT_FOLDER_ID` (`isInsideRoot_`) with POST-body token verification (`tokensEqual_`). |
 | `scripts/sync_drive.py` | Orchestrator (`sync_from_source`, `sync_sample`) and CLI entry point (`python -m scripts.sync_drive`). |
 
 ---
@@ -48,8 +49,8 @@ Synchronizes website text and photography from the read-only `Yoga_Site_CMS/` Go
 - **Empty `Infos_Site`:** Falls back to full `src/data/sample-content.json` text while keeping real Drive albums and root images.
 - **Populated `Infos_Site`:** Never leaks fake sample schedules or placeholder contact info into omitted sections; only optional metadata (`site_title`, `tagline`, `legal`) falls back to defaults.
 - **Root images (`hero.*`, `portrait.*`):** First matching file (sorted alphabetically) wins; subsequent duplicates are skipped before download/processing to prevent disk overwrites.
-- **N+1 API prevention:** `DriveItem.description` is `str | None = None`; `GoogleServiceAccountSource.list_children` populates `""` when empty, so `get_file_description()` is only invoked when `description is None`.
-- **Secret hygiene:** `GoogleServiceAccountSource` never interpolates raw credential strings into exception messages.
+- **N+1 API prevention:** `DriveItem.description` is `str | None = None`; both `AppsScriptDriveSource.list_children` and `GoogleServiceAccountSource.list_children` populate `""` when empty, so `get_file_description()` is only invoked when `description is None`.
+- **Secret hygiene:** Neither `GoogleServiceAccountSource` nor `AppsScriptDriveSource` echoes raw credential/token strings in exception messages.
 
 ---
 
@@ -59,11 +60,17 @@ Synchronizes website text and photography from the read-only `Yoga_Site_CMS/` Go
 # Offline preview with editorial text-filler placeholders
 .venv/bin/python -m scripts.sync_drive --mode sample --clean
 
+# Zero-GCP live Drive sync via deployed Google Apps Script Web App
+GOOGLE_APPS_SCRIPT_URL=https://script.google.com/macros/s/.../exec \
+GOOGLE_APPS_SCRIPT_TOKEN=<secret-token> \
+GOOGLE_DRIVE_ROOT_FOLDER_ID=<folder_id> \
+  .venv/bin/python -m scripts.sync_drive --mode apps-script --clean
+
 # Local live Drive sync via authenticated gdrive CLI
 GOOGLE_DRIVE_ROOT_FOLDER_ID=<folder_id> \
   .venv/bin/python -m scripts.sync_drive --mode gdrive-cli --clean
 
-# Production Service Account sync (mirrors GitHub Actions)
+# Production Service Account sync (optional GCP alternative)
 GOOGLE_SERVICE_ACCOUNT_JSON=/path/to/key.json \
 GOOGLE_DRIVE_ROOT_FOLDER_ID=<folder_id> \
   .venv/bin/python -m scripts.sync_drive --mode service-account --clean

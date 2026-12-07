@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from scripts.drive_client import (
+    AppsScriptDriveSource,
     DriveItem,
     DriveSource,
     GDriveCLISource,
@@ -446,7 +447,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--mode",
-        choices=("service-account", "gdrive-cli", "sample"),
+        choices=("service-account", "apps-script", "gdrive-cli", "sample"),
         default="service-account",
         help="Content source mode (default: service-account).",
     )
@@ -510,6 +511,17 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 1
         source: DriveSource = GoogleServiceAccountSource(creds_raw)
+    elif args.mode == "apps-script":
+        script_url = os.environ.get("GOOGLE_APPS_SCRIPT_URL", "").strip()
+        script_token = os.environ.get("GOOGLE_APPS_SCRIPT_TOKEN", "").strip()
+        if not script_url or not script_token:
+            print(
+                "[sync_drive] Error: GOOGLE_APPS_SCRIPT_URL and GOOGLE_APPS_SCRIPT_TOKEN "
+                "environment variables are required for --mode apps-script.",
+                file=sys.stderr,
+            )
+            return 1
+        source = AppsScriptDriveSource(endpoint_url=script_url, token=script_token)
     else:
         source = GDriveCLISource()
 

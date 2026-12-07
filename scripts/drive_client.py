@@ -167,3 +167,89 @@ class GDriveCLISource:
             return str(data.get("description", "") or "")
         except (subprocess.CalledProcessError, json.JSONDecodeError):
             return ""
+
+
+class AppsScriptDriveSource:
+    """Zero-GCP read-only Drive adapter talking to a deployed Google Apps Script Web App."""
+
+    def __init__(
+        self,
+        endpoint_url: str,
+        token: str,
+        timeout: int = 60,
+        opener=None,
+    ) -> None:
+        self._endpoint_url = endpoint_url.strip()
+        self._token = token.strip()
+        self._timeout = timeout
+        if opener is None:
+            import urllib.request
+
+            self._opener = urllib.request.urlopen
+        else:
+            self._opener = opener
+
+    def _call(self, action: str, item_id: str) -> dict:
+        import urllib.error
+        import urllib.request
+
+        body = json.dumps(
+            {"token": self._token, "action": action, "id": item_id}
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            self._endpoint_url,
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with self._opener(req, timeout=self._timeout) as resp:
+                raw = resp.read().decode("utf-8", errors="replace")
+        except urllib.error.URLError as exc:
+            raise RuntimeError(
+                f"Apps Script request failed for action '{action}' (network/HTTP error)."
+            ) from exc
+
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(
+                f"Apps Script returned non-JSON response for action '{action}'. "
+                "Verify the Web App is deployed with 'Who has access: Anyone'."
+            ) from exc
+
+        if not isinstance(data, dict):
+            raise RuntimeError(f"Unexpected Apps Script payload for action '{action}'.")
+        if "error" in data and data["error"]:
+            msg = str(data["error"])
+            if self._token:
+                msg = msg.replace(self._token, "[REDACTED]")
+            raise RuntimeError(f"Apps Script error ({action}): {msg}")
+        return data
+
+    def list_children(self, folder_id: str) -> list[DriveItem]:
+        data = self._call("list", folder_id)
+        return [
+            DriveItem(
+                id=entry["id"],
+                name=entry["name"],
+                mime_type=entry.get("mimeType", ""),
+                description=entry.get("description", "") or "",
+            )
+            for entry in data.get("items", [])
+        ]
+
+    def export_doc_text(self, file_id: str) -> str:
+        data = self._call("export", file_id)
+        return str(data.get("text", ""))
+
+    def download_file(self, file_id: str) -> bytes:
+        import base64
+
+        data = self._call("download", file_id)
+        return base64.b64decode(str(data.get("base64", "")))
+
+    def get_file_description(self, file_id: str) -> str:
+        data = self._call("info", file_id)
+        return str(data.get("description", "") or "")
+

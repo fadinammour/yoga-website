@@ -146,21 +146,32 @@ The site rebuilds automatically every night at **03:00 UTC**. To publish right a
 
 ---
 
-## GitHub Pages & Google Cloud Setup (One-Time)
+## GitHub Pages & Google Drive Setup (One-Time)
 
-1. **Google Cloud Service Account (Read-Only):**
-   - In [Google Cloud Console](https://console.cloud.google.com/), create a project and enable the **Google Drive API**.
-   - Create a **Service Account** (no broad IAM roles needed) and generate a JSON key.
-   - In Google Drive, right-click `Yoga_Site_CMS/` → **Share** → share as **Viewer** with the service account's email address (`...@...iam.gserviceaccount.com`).
-2. **GitHub Repository Secrets** (*Settings → Secrets and variables → Actions → Secrets*):
-   - `GOOGLE_SERVICE_ACCOUNT_JSON`: Full contents of the service account JSON key.
-   - `GOOGLE_DRIVE_ROOT_FOLDER_ID`: The folder ID from the `Yoga_Site_CMS/` URL (e.g. `1guk5alG2cakZMabGf7g_d-eowaV8cq3g`).
-3. **Enable GitHub Pages** (*Settings → Pages*):
-   - Under **Build and deployment → Source**, select **GitHub Actions**.
-4. *(Optional)* **Preview before setting up Google Cloud:**
-   - Add repository variable `ALLOW_SAMPLE_BUILD = true` under *Settings → Secrets and variables → Actions → Variables*.
-5. *(Optional)* **Custom Domain:**
-   - Set repository variables `SITE_URL = https://yourdomain.com` and `BASE_PATH = /`.
+Choose **either** Option A (recommended — **no Google Cloud account/project needed**) or Option B (Google Cloud Service Account):
+
+### Option A — Zero-GCP Google Apps Script *(Recommended)*
+1. Open [script.google.com](https://script.google.com/) signed in with your Google account → click **New project**.
+2. Paste the contents of [`scripts/google-apps-script/Code.gs`](./scripts/google-apps-script/Code.gs).
+3. Replace `REPLACE_WITH_LONG_RANDOM_SECRET_TOKEN` with a long random secret string (e.g., 32+ random characters) and confirm `ROOT_FOLDER_ID` matches your `Yoga_Site_CMS/` folder ID (`1guk5alG2cakZMabGf7g_d-eowaV8cq3g`).
+4. Click **Deploy → New deployment** → gear icon → **Web app**:
+   - **Execute as:** Me
+   - **Who has access:** Anyone
+   - Click **Deploy** and authorize Drive/Docs read-only access on the consent screen. Copy the generated **Web app URL** (`https://script.google.com/macros/s/.../exec`).
+5. In GitHub (*Settings → Secrets and variables → Actions → Secrets*), add 3 secrets:
+   - `GOOGLE_DRIVE_ROOT_FOLDER_ID`: `1guk5alG2cakZMabGf7g_d-eowaV8cq3g`
+   - `GOOGLE_APPS_SCRIPT_URL`: the deployed Web app URL
+   - `GOOGLE_APPS_SCRIPT_TOKEN`: the exact secret token you set in `Code.gs`
+
+### Option B — Google Cloud Service Account *(Alternative)*
+1. In [Google Cloud Console](https://console.cloud.google.com/), pick an existing project (or create one) and enable the **Google Drive API**.
+2. Create a **Service Account** (no IAM roles needed), generate a JSON key, and share `Yoga_Site_CMS/` as **Viewer** with its email (`...@...iam.gserviceaccount.com`).
+3. In GitHub Secrets, add `GOOGLE_DRIVE_ROOT_FOLDER_ID` and `GOOGLE_SERVICE_ACCOUNT_JSON`.
+
+### Enable GitHub Pages
+- Open *Settings → Pages* → under **Build and deployment → Source**, select **GitHub Actions**.
+- *(Optional preview before connecting Drive)*: Add repository variable `ALLOW_SAMPLE_BUILD = true`.
+- *(Optional custom domain)*: Set repository variables `SITE_URL = https://yourdomain.com` and `BASE_PATH = /`.
 
 ---
 
