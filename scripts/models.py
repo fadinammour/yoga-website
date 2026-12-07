@@ -273,6 +273,7 @@ class SiteContent:
     contact: ContactInfo
     legal: LocalizedList
     albums: list[Album] = field(default_factory=list)
+    iyengar: LocalizedList = field(default_factory=lambda: LocalizedList(fr=[], en=[]))
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -280,6 +281,7 @@ class SiteContent:
             "source": self.source,
             "site": self.site.to_dict(),
             "bio": self.bio.to_dict(),
+            "iyengar": self.iyengar.to_dict(),
             "classes": self.classes.to_dict(),
             "contact": self.contact.to_dict(),
             "legal": self.legal.to_dict(),
@@ -293,6 +295,7 @@ class SiteContent:
             source=str(data.get("source", "sample")),
             site=SiteMeta.from_dict(data.get("site", {})),
             bio=LocalizedList.from_dict(data.get("bio", {})),
+            iyengar=LocalizedList.from_dict(data.get("iyengar", {})),
             classes=ClassesSection.from_dict(data.get("classes", {})),
             contact=ContactInfo.from_dict(data.get("contact", {})),
             legal=LocalizedList.from_dict(data.get("legal", {})),

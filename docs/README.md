@@ -12,6 +12,12 @@ Up-to-date technical documentation for the Parisian Yoga & Photography Portfolio
 | **Testing & Build Verification** | `pyproject.toml`, `tests/*` | [docs/modules/testing-verification.md](./modules/testing-verification.md) |
 | **Antigravity Context & Rules** | `AGENTS.md`, `.agents/*` | [docs/modules/antigravity-context.md](./modules/antigravity-context.md) |
 
+## Guides
+
+| Guide | Audience | Document |
+|---|---|---|
+| **Connexion Google Drive sans Google Cloud (2 minutes)** | Mise en place initiale (avec diagrammes Mermaid) | [docs/guides/apps-script-setup.md](./guides/apps-script-setup.md) |
+
 ## Architecture Decision Records (ADRs)
 
 See [docs/adr/README.md](./adr/README.md) for the index of all recorded architectural decisions and trade-offs.

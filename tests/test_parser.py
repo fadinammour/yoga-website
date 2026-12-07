@@ -78,6 +78,26 @@ def test_parse_album_description_falls_back_when_en_missing():
     assert captions == {}
 
 
+def test_parse_album_description_numbered_legendes():
+    raw = """Statues et arbres
+
+Promenades d'automne à Paris.
+
+[LEGENDES]
+1 : La Liberté en automne | Liberty in autumn
+3 : Souvenir d'automne | Autumn memory
+
+=== EN ===
+Statues and Trees
+
+Autumn walks in Paris.
+"""
+    title, desc, captions = parse_album_description(raw, "Fallback")
+    assert title == LocalizedText(fr="Statues et arbres", en="Statues and Trees")
+    assert captions["1"] == LocalizedText(fr="La Liberté en automne", en="Liberty in autumn")
+    assert captions["3"] == LocalizedText(fr="Souvenir d'automne", en="Autumn memory")
+
+
 def test_parse_infos_site_full_bilingual_with_bom_and_crlf():
     raw = """\ufeff[SITE_TITLE]\r
 Atelier Souffle & Lumière\r
@@ -233,4 +253,27 @@ Instagram: https://www.instagram.com/yoga.paris/?igsh=abc123&utm_source=ig
     parsed2 = parse_infos_site(raw_schemeless)
     assert parsed2["contact"].instagram_handle == "@paris.flow"
     assert parsed2["contact"].instagram_url == "https://instagram.com/paris.flow"
+
+
+def test_parse_infos_site_optional_iyengar_section_and_alias():
+    raw = """[YOGA_IYENGAR]
+Le Yoga Iyengar met l'accent sur la précision de l'alignement.
+L'utilisation de supports rend la pratique accessible à tous.
+
+=== EN ===
+[IYENGAR_YOGA]
+Iyengar Yoga emphasizes precision and alignment.
+"""
+    parsed = parse_infos_site(raw)
+    assert parsed["iyengar"].fr == [
+        "Le Yoga Iyengar met l'accent sur la précision de l'alignement.",
+        "L'utilisation de supports rend la pratique accessible à tous.",
+    ]
+    assert parsed["iyengar"].en == ["Iyengar Yoga emphasizes precision and alignment."]
+
+    raw_fr_only = "[IYENGAR]\nPratique progressive et précise.\n"
+    parsed_fr_only = parse_infos_site(raw_fr_only)
+    assert parsed_fr_only["iyengar"].fr == ["Pratique progressive et précise."]
+    assert parsed_fr_only["iyengar"].en == ["Pratique progressive et précise."]
+
 

@@ -124,3 +124,25 @@ def test_album_lightbox_and_columns_markup():
     assert 'id="lightbox-img" src=""' not in html
     assert "columns-1 sm:columns-2 gap-8 space-y-8" not in html
 
+
+def test_optional_iyengar_page_matches_manifest_and_modern_sans_serif():
+    manifest = _load_manifest()
+    iyengar = manifest.get("iyengar", {})
+    has_iyengar = bool(iyengar.get("fr") or iyengar.get("en"))
+    fr_iyengar = DIST / "fr/yoga-iyengar/index.html"
+    en_iyengar = DIST / "en/iyengar-yoga/index.html"
+
+    if has_iyengar:
+        assert fr_iyengar.is_file(), "Expected dist/fr/yoga-iyengar/index.html when iyengar content is present"
+        assert en_iyengar.is_file(), "Expected dist/en/iyengar-yoga/index.html when iyengar content is present"
+        assert "<script" not in fr_iyengar.read_text(encoding="utf-8")
+        assert "<script" not in en_iyengar.read_text(encoding="utf-8")
+    else:
+        assert not fr_iyengar.exists(), "Unexpected fr/yoga-iyengar page when iyengar content is empty"
+        assert not en_iyengar.exists(), "Unexpected en/iyengar-yoga page when iyengar content is empty"
+
+    fr_home = (DIST / "fr/index.html").read_text(encoding="utf-8")
+    assert "Cormorant+Garamond" not in fr_home, "Serif font Cormorant Garamond should be replaced by modern sans-serif"
+    assert "Plus+Jakarta+Sans" in fr_home
+
+

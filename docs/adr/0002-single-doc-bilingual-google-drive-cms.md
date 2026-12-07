@@ -1,6 +1,6 @@
 # ADR-0002: Single-Doc Bilingual Google Drive CMS with Optional Root Media & Mobile Captions
 
-**Status:** Accepted  
+**Status:** Accepted *(caption source superseded by [ADR-0007](./0007-single-mobile-first-album-captions-doc.md))*  
 **Date:** 2026-12-07
 
 ## Context

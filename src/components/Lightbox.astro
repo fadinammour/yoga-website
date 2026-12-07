@@ -1,5 +1,6 @@
 ---
 import { ui } from "../i18n/ui";
+import { getLargestVariant, getPhotoAlt } from "../lib/content";
 import type { Lang, ProcessedImage } from "../lib/types";
 import { buildSrcSet, withBase } from "../lib/urls";
 
@@ -13,13 +14,12 @@ const { lang, albumTitle, photos } = Astro.props;
 const t = ui[lang];
 
 const serializedPhotos = photos.map((photo, index) => {
-  const largest = photo.variants[photo.variants.length - 1] ?? photo.variants[0];
+  const largest = getLargestVariant(photo);
   const caption = photo.caption[lang];
-  const alt = caption || `${albumTitle} — ${t.album.photoLabel} ${index + 1}`;
   return {
     src: largest ? withBase(largest.path) : "",
     srcset: buildSrcSet(photo.variants),
-    alt,
+    alt: getPhotoAlt(photo, lang, albumTitle, index, t.album.photoLabel),
     caption,
     width: photo.width,
     height: photo.height,

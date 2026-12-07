@@ -25,11 +25,15 @@ const paragraphs = content.bio[lang];
   ogImage={portrait}
 >
   <section class="editorial-container pt-14 sm:pt-20 pb-12">
-    {
-      portrait ? (
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div
+      class:list={[
+        portrait ? "grid lg:grid-cols-12 gap-12 lg:gap-16 items-start" : "max-w-2xl mx-auto",
+      ]}
+    >
+      {
+        portrait && (
           <div class="lg:col-span-5">
-            <figure class="overflow-hidden bg-[var(--color-surface)] border hairline">
+            <figure class="photo-frame overflow-hidden bg-[var(--color-surface)] border hairline">
               <ResponsiveImage
                 image={portrait}
                 alt={portrait.caption[lang] || content.site.title[lang]}
@@ -44,40 +48,24 @@ const paragraphs = content.bio[lang];
               </p>
             )}
           </div>
+        )
+      }
 
-          <div class="lg:col-span-7">
-            <p class="eyebrow">{content.contact.location[lang]}</p>
-            <h1 class="text-4xl sm:text-5xl mt-3">{t.about.heading}</h1>
-            <div class="mt-8 space-y-5 text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
-              {paragraphs.map((p) => <p>{p}</p>)}
-            </div>
-            <div class="flex flex-wrap gap-3 mt-10">
-              <a href={getLocalizedPath(lang, "yoga")} class="btn-primary">
-                {t.about.ctaYoga}
-              </a>
-              <a href={getLocalizedPath(lang, "contact")} class="btn-secondary">
-                {t.about.ctaContact}
-              </a>
-            </div>
-          </div>
+      <div class={portrait ? "lg:col-span-7" : ""}>
+        <p class="eyebrow">{content.contact.location[lang]}</p>
+        <h1 class="text-4xl sm:text-5xl font-semibold mt-3">{t.about.heading}</h1>
+        <div class="mt-8 space-y-5 text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
+          {paragraphs.map((p) => <p>{p}</p>)}
         </div>
-      ) : (
-        <div class="max-w-2xl mx-auto">
-          <p class="eyebrow">{content.contact.location[lang]}</p>
-          <h1 class="text-4xl sm:text-5xl mt-3">{t.about.heading}</h1>
-          <div class="mt-8 space-y-5 text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
-            {paragraphs.map((p) => <p>{p}</p>)}
-          </div>
-          <div class="flex flex-wrap gap-3 mt-10">
-            <a href={getLocalizedPath(lang, "yoga")} class="btn-primary">
-              {t.about.ctaYoga}
-            </a>
-            <a href={getLocalizedPath(lang, "contact")} class="btn-secondary">
-              {t.about.ctaContact}
-            </a>
-          </div>
+        <div class="flex flex-wrap gap-3 mt-10">
+          <a href={getLocalizedPath(lang, "yoga")} class="btn-primary">
+            {t.about.ctaYoga}
+          </a>
+          <a href={getLocalizedPath(lang, "contact")} class="btn-secondary">
+            {t.about.ctaContact}
+          </a>
         </div>
-      )
-    }
+      </div>
+    </div>
   </section>
 </BaseLayout>

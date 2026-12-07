@@ -1,0 +1,13 @@
+---
+import IyengarView from "../../views/IyengarView.astro";
+import { getSiteContent, hasIyengarPage } from "../../lib/content";
+
+export function getStaticPaths() {
+  if (!hasIyengarPage(getSiteContent())) {
+    return [];
+  }
+  return [{ params: { iyengar: "yoga-iyengar" } }];
+}
+---
+
+<IyengarView lang="fr" />

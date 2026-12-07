@@ -1,4 +1,4 @@
-import type { Lang } from "../lib/types";
+import type { Lang, RouteKey } from "../lib/types";
 
 export interface UiStrings {
   skipToContent: string;
@@ -8,6 +8,7 @@ export interface UiStrings {
   nav: {
     home: string;
     yoga: string;
+    iyengar: string;
     gallery: string;
     about: string;
     contact: string;
@@ -19,26 +20,30 @@ export interface UiStrings {
     metaTitle: string;
     metaDescription: string;
     ctaYoga: string;
-    ctaGallery: string;
-    featuredPhotosHeading: string;
-    viewAllAlbums: string;
-    yogaTeaserLabel: string;
-    yogaTeaserHeading: string;
-    yogaTeaserLink: string;
+    ctaIyengar: string;
+    ctaAbout: string;
+    yogaSectionEyebrow: string;
+    yogaSectionHeading: string;
+    yogaSectionLink: string;
+    iyengarCardEyebrow: string;
+    iyengarCardHeading: string;
+    iyengarCardLink: string;
     aboutTeaserLabel: string;
     aboutTeaserHeading: string;
     aboutTeaserLink: string;
+    featuredPhotosEyebrow: string;
+    featuredPhotosHeading: string;
+    viewAllAlbums: string;
   };
   yoga: {
     metaTitle: string;
     metaDescription: string;
     heading: string;
     intro: string;
+    iyengarBannerEyebrow: string;
+    iyengarBannerText: string;
+    iyengarBannerLink: string;
     studiosHeading: string;
-    studioColDay: string;
-    studioColTime: string;
-    studioColStudio: string;
-    studioColAddress: string;
     studioWebsite: string;
     zoomEyebrow: string;
     zoomHeading: string;
@@ -46,6 +51,17 @@ export interface UiStrings {
     privateHeading: string;
     bookCta: string;
     emptySchedule: string;
+  };
+  iyengar: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    pillarsHeading: string;
+    pillars: Array<{ title: string; detail: string }>;
+    ctaClasses: string;
+    ctaContact: string;
   };
   gallery: {
     metaTitle: string;
@@ -104,7 +120,8 @@ export const ui: Record<Lang, UiStrings> = {
     footerNavAria: "Pied de page",
     nav: {
       home: "Accueil",
-      yoga: "Yoga",
+      yoga: "Cours de yoga",
+      iyengar: "Yoga Iyengar",
       gallery: "Photographie",
       about: "À propos",
       contact: "Contact",
@@ -114,41 +131,69 @@ export const ui: Record<Lang, UiStrings> = {
     langSwitchShort: "EN",
     home: {
       metaTitle: "Accueil",
-      metaDescription: "Cours de yoga à Paris (studios, Zoom, privés) et portfolio photographique.",
-      ctaYoga: "Découvrir les cours",
-      ctaGallery: "Voir les photographies",
-      featuredPhotosHeading: "Séries photographiques",
-      viewAllAlbums: "Tous les albums",
-      yogaTeaserLabel: "Pratique",
-      yogaTeaserHeading: "Cours à Paris, sur Zoom & séances privées",
-      yogaTeaserLink: "Horaires & infos",
-      aboutTeaserLabel: "Démarche",
-      aboutTeaserHeading: "Souffle, mouvement et lumière naturelle",
+      metaDescription: "Enseignement du yoga à Paris (en salle, sur Zoom, séances privées et stages) et carnet photographique.",
+      ctaYoga: "Voir les cours de yoga",
+      ctaIyengar: "Découvrir le Yoga Iyengar",
+      ctaAbout: "Mon parcours",
+      yogaSectionEyebrow: "Enseignement",
+      yogaSectionHeading: "Cours de yoga à Paris, en ligne & privés",
+      yogaSectionLink: "Tous les horaires & infos",
+      iyengarCardEyebrow: "Méthode",
+      iyengarCardHeading: "Qu'est-ce que le Yoga Iyengar ?",
+      iyengarCardLink: "Lire la présentation",
+      aboutTeaserLabel: "Parcours",
+      aboutTeaserHeading: "Une pédagogie claire, vivante et accessible",
       aboutTeaserLink: "En savoir plus",
+      featuredPhotosEyebrow: "Carnet visuel",
+      featuredPhotosHeading: "Photographie",
+      viewAllAlbums: "Voir tous les albums",
     },
     yoga: {
       metaTitle: "Cours de Yoga",
-      metaDescription: "Horaires des cours de yoga en studios parisiens, séances Zoom et cours privés.",
+      metaDescription: "Horaires des cours de yoga en salle à Paris, séances en direct sur Zoom et cours privés.",
       heading: "Cours de yoga",
-      intro: "Une pratique attentive au souffle et au mouvement, en studio à Paris, en ligne ou sur mesure.",
-      studiosHeading: "En studios à Paris",
-      studioColDay: "Jour",
-      studioColTime: "Horaire",
-      studioColStudio: "Studio",
-      studioColAddress: "Lieu",
+      intro: "Des cours pensés pour chaque corps et chaque niveau — en salle à Paris, en direct sur Zoom ou en séance individuelle.",
+      iyengarBannerEyebrow: "La méthode",
+      iyengarBannerText: "Envie d'en savoir plus sur la précision, les supports et l'esprit du Yoga Iyengar ?",
+      iyengarBannerLink: "Découvrir le Yoga Iyengar",
+      studiosHeading: "Cours collectifs en salle",
       studioWebsite: "Infos",
       zoomEyebrow: "En ligne",
       zoomHeading: "Cours sur Zoom",
       privateEyebrow: "Sur mesure · Paris",
       privateHeading: "Cours privés",
-      bookCta: "Me contacter pour réserver ou recevoir le lien",
+      bookCta: "Me contacter pour rejoindre un cours ou recevoir le lien Zoom",
       emptySchedule: "Les horaires seront bientôt mis à jour.",
+    },
+    iyengar: {
+      metaTitle: "Le Yoga Iyengar",
+      metaDescription: "Découvrir le Yoga Iyengar : précision de l'alignement, supports adaptés, progression et vitalité.",
+      eyebrow: "Méthode & Pratique",
+      heading: "Le Yoga Iyengar",
+      intro: "Un yoga précis, progressif et joyeux, accessible à tous les âges et à toutes les morphologies.",
+      pillarsHeading: "Les principes essentiels",
+      pillars: [
+        {
+          title: "Précision & alignement",
+          detail: "Chaque posture est guidée avec clarté pour équilibrer force, stabilité et souplesse sans forcer.",
+        },
+        {
+          title: "Supports adaptés",
+          detail: "Briques, sangles, couvertures et chaises permettent à chacun d'accéder aux bienfaits de la posture en sécurité.",
+        },
+        {
+          title: "Progression & sérénité",
+          detail: "Un séquençage réfléchi des postures et du souffle qui cultive énergie, clarté mentale et plénitude.",
+        },
+      ],
+      ctaClasses: "Voir les horaires des cours",
+      ctaContact: "Poser une question",
     },
     gallery: {
       metaTitle: "Photographie",
-      metaDescription: "Albums et séries photographiques — Paris et ailleurs.",
+      metaDescription: "Carnet photographique et séries personnelles — Paris et voyages.",
       heading: "Photographie",
-      intro: "Séries choisies, lumière naturelle et instants silencieux.",
+      intro: "Un carnet visuel en marge de l'enseignement : lumière naturelle, lieux calmes et instants choisis.",
       photoSingular: "photographie",
       photoPlural: "photographies",
       emptyAlbums: "De nouvelles séries seront bientôt publiées.",
@@ -165,14 +210,14 @@ export const ui: Record<Lang, UiStrings> = {
     },
     about: {
       metaTitle: "À propos",
-      metaDescription: "Parcours et démarche entre yoga et photographie à Paris.",
+      metaDescription: "Parcours d'enseignement du yoga et regard photographique à Paris.",
       heading: "À propos",
       ctaYoga: "Voir les cours de yoga",
       ctaContact: "Prendre contact",
     },
     contact: {
       metaTitle: "Contact",
-      metaDescription: "Contacter par e-mail, WhatsApp ou Instagram pour les cours de yoga et la photographie.",
+      metaDescription: "Contacter par e-mail, WhatsApp ou Instagram pour les cours de yoga, stages et projets photo.",
       heading: "Contact",
       emailLabel: "E-mail",
       copyEmail: "Copier",
@@ -181,7 +226,7 @@ export const ui: Record<Lang, UiStrings> = {
       whatsappLabel: "WhatsApp",
       phoneLabel: "Téléphone",
       locationLabel: "Localisation",
-      zoomReminderHeading: "Cours en ligne & demandes",
+      zoomReminderHeading: "Cours Zoom & informations",
     },
     legal: {
       metaTitle: "Mentions légales",
@@ -199,7 +244,8 @@ export const ui: Record<Lang, UiStrings> = {
     footerNavAria: "Footer",
     nav: {
       home: "Home",
-      yoga: "Yoga",
+      yoga: "Yoga Classes",
+      iyengar: "Iyengar Yoga",
       gallery: "Photography",
       about: "About",
       contact: "Contact",
@@ -209,41 +255,69 @@ export const ui: Record<Lang, UiStrings> = {
     langSwitchShort: "FR",
     home: {
       metaTitle: "Home",
-      metaDescription: "Yoga classes in Paris (studios, Zoom, private) and photography portfolio.",
-      ctaYoga: "Explore classes",
-      ctaGallery: "View photography",
-      featuredPhotosHeading: "Photography series",
-      viewAllAlbums: "All albums",
-      yogaTeaserLabel: "Practice",
-      yogaTeaserHeading: "Paris studios, live Zoom & private sessions",
-      yogaTeaserLink: "Schedule & details",
-      aboutTeaserLabel: "Approach",
-      aboutTeaserHeading: "Breath, movement, and natural light",
+      metaDescription: "Yoga teaching in Paris (in-person classes, Zoom, private sessions, workshops) and photography journal.",
+      ctaYoga: "Explore yoga classes",
+      ctaIyengar: "Discover Iyengar Yoga",
+      ctaAbout: "My background",
+      yogaSectionEyebrow: "Teaching",
+      yogaSectionHeading: "Yoga classes in Paris, online & one-on-one",
+      yogaSectionLink: "Full schedule & details",
+      iyengarCardEyebrow: "Method",
+      iyengarCardHeading: "What is Iyengar Yoga?",
+      iyengarCardLink: "Read the introduction",
+      aboutTeaserLabel: "Background",
+      aboutTeaserHeading: "Clear, joyful, and approachable teaching",
       aboutTeaserLink: "Read more",
+      featuredPhotosEyebrow: "Visual journal",
+      featuredPhotosHeading: "Photography",
+      viewAllAlbums: "View all albums",
     },
     yoga: {
       metaTitle: "Yoga Classes",
-      metaDescription: "Paris studio yoga schedule, live Zoom classes, and private one-on-one sessions.",
+      metaDescription: "Paris in-person yoga schedule, live Zoom classes, and private sessions.",
       heading: "Yoga classes",
-      intro: "A calm, breath-led practice taught across Parisian studios, live online, and privately.",
-      studiosHeading: "Paris studios",
-      studioColDay: "Day",
-      studioColTime: "Time",
-      studioColStudio: "Studio",
-      studioColAddress: "Location",
+      intro: "Classes designed for every body and experience level—in person in Paris, live on Zoom, or one-on-one.",
+      iyengarBannerEyebrow: "The method",
+      iyengarBannerText: "Curious about alignment, props, and the spirit of Iyengar Yoga?",
+      iyengarBannerLink: "Discover Iyengar Yoga",
+      studiosHeading: "In-person classes",
       studioWebsite: "Details",
       zoomEyebrow: "Online",
       zoomHeading: "Zoom classes",
       privateEyebrow: "1-on-1 · Paris",
       privateHeading: "Private sessions",
-      bookCta: "Get in touch to book or request the Zoom link",
+      bookCta: "Get in touch to join a class or request the Zoom link",
       emptySchedule: "Class schedule will be updated shortly.",
+    },
+    iyengar: {
+      metaTitle: "Iyengar Yoga",
+      metaDescription: "Discover Iyengar Yoga: precise alignment, supportive props, progressive sequencing, and vitality.",
+      eyebrow: "Method & Practice",
+      heading: "Iyengar Yoga",
+      intro: "A clear, progressive, and joyful practice open to every age and body type.",
+      pillarsHeading: "Core principles",
+      pillars: [
+        {
+          title: "Precision & alignment",
+          detail: "Clear guidance in every posture to cultivate strength, stability, and mobility without strain.",
+        },
+        {
+          title: "Supportive props",
+          detail: "Blocks, belts, blankets, and chairs tailor each posture safely so everyone experiences its full benefits.",
+        },
+        {
+          title: "Progression & clarity",
+          detail: "Thoughtful sequencing of postures and breathwork to nurture calm energy and mental clarity.",
+        },
+      ],
+      ctaClasses: "View class schedule",
+      ctaContact: "Ask a question",
     },
     gallery: {
       metaTitle: "Photography",
-      metaDescription: "Selected photography albums and quiet visual essays.",
+      metaDescription: "Personal photography journal and selected series from Paris and travels.",
       heading: "Photography",
-      intro: "Selected series, natural light, and quiet moments.",
+      intro: "A visual journal alongside teaching: natural light, quiet places, and unhurried moments.",
       photoSingular: "photograph",
       photoPlural: "photographs",
       emptyAlbums: "New photography series coming soon.",
@@ -260,14 +334,14 @@ export const ui: Record<Lang, UiStrings> = {
     },
     about: {
       metaTitle: "About",
-      metaDescription: "Background and practice in yoga and photography in Paris.",
+      metaDescription: "Yoga teaching background and photography practice in Paris.",
       heading: "About",
       ctaYoga: "View yoga classes",
       ctaContact: "Get in touch",
     },
     contact: {
       metaTitle: "Contact",
-      metaDescription: "Reach out by email, WhatsApp, or Instagram for yoga classes and photography.",
+      metaDescription: "Reach out by email, WhatsApp, or Instagram for yoga classes, workshops, and photography.",
       heading: "Contact",
       emailLabel: "Email",
       copyEmail: "Copy",
@@ -276,7 +350,7 @@ export const ui: Record<Lang, UiStrings> = {
       whatsappLabel: "WhatsApp",
       phoneLabel: "Phone",
       locationLabel: "Location",
-      zoomReminderHeading: "Online classes & inquiries",
+      zoomReminderHeading: "Zoom classes & inquiries",
     },
     legal: {
       metaTitle: "Legal Notice",
@@ -288,3 +362,19 @@ export const ui: Record<Lang, UiStrings> = {
     },
   },
 };
+
+export interface PrimaryNavItem {
+  key: RouteKey;
+  label: string;
+}
+
+export function getPrimaryNavItems(lang: Lang, showIyengar: boolean): PrimaryNavItem[] {
+  const nav = ui[lang].nav;
+  return [
+    { key: "yoga", label: nav.yoga },
+    ...(showIyengar ? [{ key: "iyengar" as RouteKey, label: nav.iyengar }] : []),
+    { key: "about", label: nav.about },
+    { key: "gallery", label: nav.gallery },
+    { key: "contact", label: nav.contact },
+  ];
+}

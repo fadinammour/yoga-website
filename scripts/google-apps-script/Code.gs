@@ -67,6 +67,63 @@ function getAuthorizedFile_(fileId) {
   return file;
 }
 
+function handleList_(folderId) {
+  const folder = getAuthorizedFolder_(folderId);
+  const items = [];
+
+  const subFolders = folder.getFolders();
+  while (subFolders.hasNext()) {
+    const sub = subFolders.next();
+    if (sub.isTrashed()) continue;
+    items.push({
+      id: sub.getId(),
+      name: sub.getName(),
+      mimeType: "application/vnd.google-apps.folder",
+      description: sub.getDescription() || "",
+    });
+  }
+
+  const files = folder.getFiles();
+  while (files.hasNext()) {
+    const file = files.next();
+    if (file.isTrashed()) continue;
+    items.push({
+      id: file.getId(),
+      name: file.getName(),
+      mimeType: file.getMimeType(),
+      description: file.getDescription() || "",
+    });
+  }
+
+  return { items: items };
+}
+
+function handleExport_(fileId) {
+  const file = getAuthorizedFile_(fileId);
+  const text =
+    file.getMimeType() === MimeType.GOOGLE_DOCS
+      ? DocumentApp.openById(fileId).getBody().getText()
+      : file.getBlob().getDataAsString("UTF-8");
+  return { text: text };
+}
+
+function handleDownload_(fileId) {
+  const file = getAuthorizedFile_(fileId);
+  return { base64: Utilities.base64Encode(file.getBlob().getBytes()) };
+}
+
+function handleInfo_(fileId) {
+  const file = getAuthorizedFile_(fileId);
+  return { description: file.getDescription() || "" };
+}
+
+const ACTION_HANDLERS_ = {
+  list: handleList_,
+  export: handleExport_,
+  download: handleDownload_,
+  info: handleInfo_,
+};
+
 function doPost(e) {
   try {
     if (!e || !e.postData || !e.postData.contents) {
@@ -80,67 +137,16 @@ function doPost(e) {
       return jsonResponse_({ error: "Unauthorized" });
     }
 
-    const action = req.action;
     const id = String(req.id || "").trim();
     if (!id) {
       return jsonResponse_({ error: "Missing id" });
     }
 
-    if (action === "list") {
-      const folder = getAuthorizedFolder_(id);
-      const items = [];
-
-      const subFolders = folder.getFolders();
-      while (subFolders.hasNext()) {
-        const sub = subFolders.next();
-        if (sub.isTrashed()) continue;
-        items.push({
-          id: sub.getId(),
-          name: sub.getName(),
-          mimeType: "application/vnd.google-apps.folder",
-          description: sub.getDescription() || "",
-        });
-      }
-
-      const files = folder.getFiles();
-      while (files.hasNext()) {
-        const file = files.next();
-        if (file.isTrashed()) continue;
-        items.push({
-          id: file.getId(),
-          name: file.getName(),
-          mimeType: file.getMimeType(),
-          description: file.getDescription() || "",
-        });
-      }
-
-      return jsonResponse_({ items: items });
+    const handler = ACTION_HANDLERS_[req.action];
+    if (!handler) {
+      return jsonResponse_({ error: "Unsupported action" });
     }
-
-    if (action === "export") {
-      const file = getAuthorizedFile_(id);
-      const mime = file.getMimeType();
-      let text = "";
-      if (mime === MimeType.GOOGLE_DOCS) {
-        text = DocumentApp.openById(id).getBody().getText();
-      } else {
-        text = file.getBlob().getDataAsString("UTF-8");
-      }
-      return jsonResponse_({ text: text });
-    }
-
-    if (action === "download") {
-      const file = getAuthorizedFile_(id);
-      const bytes = file.getBlob().getBytes();
-      return jsonResponse_({ base64: Utilities.base64Encode(bytes) });
-    }
-
-    if (action === "info") {
-      const file = getAuthorizedFile_(id);
-      return jsonResponse_({ description: file.getDescription() || "" });
-    }
-
-    return jsonResponse_({ error: "Unsupported action" });
+    return jsonResponse_(handler(id));
   } catch (err) {
     return jsonResponse_({ error: String(err && err.message ? err.message : err) });
   }

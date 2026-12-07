@@ -1,0 +1,89 @@
+---
+import ResponsiveImage from "./ResponsiveImage.astro";
+import { ui } from "../i18n/ui";
+import { getAlbumCover } from "../lib/content";
+import type { Album, Lang } from "../lib/types";
+import { getLocalizedPath } from "../lib/urls";
+
+interface Props {
+  album: Album;
+  lang: Lang;
+  headingLevel?: "h2" | "h3";
+  showExcerpt?: boolean;
+  eager?: boolean;
+  sizes?: string;
+}
+
+const {
+  album,
+  lang,
+  headingLevel = "h2",
+  showExcerpt = false,
+  eager = false,
+  sizes = "(max-width: 640px) 100vw, 50vw",
+} = Astro.props;
+
+const t = ui[lang];
+const cover = getAlbumCover(album);
+const count = album.photos.length;
+const countLabel = count === 1 ? t.gallery.photoSingular : t.gallery.photoPlural;
+const excerpt = album.description[lang][0] || "";
+const isLarge = headingLevel === "h2";
+---
+
+<article class="group">
+  <a href={getLocalizedPath(lang, "album", album.slug)} class="block">
+    {
+      cover ? (
+        <div class="photo-frame overflow-hidden bg-[var(--color-surface)] border hairline aspect-[4/3]">
+          <ResponsiveImage
+            image={cover}
+            alt={cover.caption[lang] || album.title[lang]}
+            sizes={sizes}
+            eager={eager}
+            class="w-full h-full object-cover"
+          />
+        </div>
+      ) : (
+        <div class="aspect-[4/3] surface-card flex items-center justify-center text-sm text-[var(--color-muted)]">
+          {album.title[lang]}
+        </div>
+      )
+    }
+
+    <div
+      class:list={[
+        "flex items-baseline justify-between",
+        isLarge ? "mt-4 gap-4" : "mt-3.5 gap-3",
+      ]}
+    >
+      {
+        isLarge ? (
+          <h2 class="text-2xl sm:text-3xl group-hover:text-[var(--color-accent)] transition-colors">
+            {album.title[lang]}
+          </h2>
+        ) : (
+          <h3 class="text-lg font-medium group-hover:text-[var(--color-accent)] transition-colors">
+            {album.title[lang]}
+          </h3>
+        )
+      }
+      <span
+        class:list={[
+          "text-xs text-[var(--color-muted)] shrink-0",
+          isLarge && "tracking-[0.08em] uppercase",
+        ]}
+      >
+        {count} {countLabel}
+      </span>
+    </div>
+
+    {
+      showExcerpt && excerpt && (
+        <p class="text-sm text-[var(--color-muted)] mt-2.5 leading-relaxed">
+          {excerpt}
+        </p>
+      )
+    }
+  </a>
+</article>

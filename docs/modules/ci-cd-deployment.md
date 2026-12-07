@@ -1,6 +1,7 @@
 # Module: CI/CD & GitHub Pages Deployment
 
-**Workflow file:** `.github/workflows/deploy.yml`
+**Workflow file:** `.github/workflows/deploy.yml`  
+**Zero-GCP setup guide:** [docs/guides/apps-script-setup.md](../guides/apps-script-setup.md)
 
 ---
 

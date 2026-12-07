@@ -55,21 +55,26 @@ Votre Nom — Yoga & Photographie
 Yoga et photographie à Paris
 
 [BIO]
-Premier paragraphe de présentation (yoga et photographie à Paris).
+Premier paragraphe de présentation (parcours de professeure de yoga à Paris).
 
-Deuxième paragraphe sur votre approche et votre parcours.
+Deuxième paragraphe sur votre approche pédagogique et votre regard photographique.
+
+[YOGA_IYENGAR]
+# Section optionnelle : si présente, active automatiquement la page /fr/yoga-iyengar/ (et /en/iyengar-yoga/).
+# Supprimez cette section pour masquer la page.
+Présentation du Yoga Iyengar, de l'alignement, des supports et de ses bienfaits.
 
 [COURS_STUDIOS]
-# Format : Jour | Horaire | Nom du Studio | Arrondissement ou Adresse | Lien (optionnel)
+# Format : Jour | Horaire | Lieu / Studio | Arrondissement ou Adresse | Lien (optionnel)
 Lundi | 19h00 – 20h15 | Studio Exemple | Paris 11e, 10 rue de la Folie-Méricourt | https://studio-exemple.fr
-Jeudi | 08h30 – 09h30 | Maison du Souffle | Paris 3e
+Jeudi | 08h30 – 09h30 | Salle Exemple | Paris 3e
 
 [COURS_ZOOM]
 Cours en direct sur Zoom tous les dimanches de 10h00 à 11h00 (heure de Paris).
 Écrivez-moi par e-mail ou WhatsApp pour recevoir le lien de connexion.
 
 [COURS_PRIVES]
-Cours particuliers et petits groupes à domicile ou en studio dans Paris.
+Cours particuliers et petits groupes à domicile ou en salle dans Paris.
 Pratique adaptée à votre rythme et à vos objectifs.
 
 [CONTACT]
@@ -90,12 +95,15 @@ Hébergement : GitHub Pages — GitHub, Inc.
 Your Name — Yoga & Photography
 
 [TAGLINE]
-Yoga and photography in Paris
+Yoga Teacher & Photographer in Paris
 
 [BIO]
-First introductory paragraph about your yoga teaching and photography in Paris.
+First introductory paragraph about your yoga teaching in Paris.
 
-Second paragraph about your background and approach.
+Second paragraph about your background, pedagogy, and photography.
+
+[IYENGAR_YOGA]
+Introduction to Iyengar Yoga, alignment, props, and benefits (optional page).
 
 [STUDIO_CLASSES]
 Monday | 7:00 PM – 8:15 PM | Studio Exemple | Paris 11th, 10 rue de la Folie-Méricourt | https://studio-exemple.fr
@@ -116,28 +124,30 @@ Publisher: Your Name, Paris, France.
 Hosting: GitHub Pages — GitHub, Inc.
 ```
 
-### 2. Optional `description` Doc Inside Each Album Folder
+### 2. Ajouter un titre, une intro et des légendes à un album (une seule méthode simple)
 
-Create a Google Doc named `description` (or `description.txt`) inside an album folder to set a custom title, intro text, and mobile-editable photo captions:
+Dans n'importe quel dossier d'album (`Albums/01_.../`) créez un seul **Google Doc nommé `description`** (directement depuis l'application Google Docs sur votre téléphone) :
 
 ```text
-Statues & Arbres
+Statues et arbres
 
-Une série réalisée au fil des promenades matinales à Paris.
+Promenades d'automne dans les jardins de Paris, entre feuillages dorés et sculptures silencieuses.
 
-[CAPTIONS]
-PHOTO-2026-11-24-15-57-20.jpg: Lumière d'automne | Autumn light
-PHOTO-2026-11-24-15-58-37.jpg: Silence de pierre | Quiet stone
+[LEGENDES]
+1 : La Liberté sous les feuilles d'automne | Liberty beneath autumn leaves
+2 : Arbre d'or au jardin | Golden tree in the garden
+5 : Statue et Grande Roue | Statue and Ferris wheel
 
 === EN ===
 
-Statues & Trees
+Statues and Trees
 
-A quiet series captured during morning walks across Paris.
+Autumn walks through Parisian gardens, between golden foliage and quiet sculptures.
 ```
 
-- **Cover photo:** Name a file `00_cover.jpg` (or `cover.jpg`) to pin it as the album cover; otherwise the first photo alphabetically is used.
-- **Captions:** Works both via `[CAPTIONS]` in the album's `description` Doc (easiest on a smartphone) and via Google Drive's native file `description` field (`FR | EN` or `FR // EN`).
+- **Numéros de photos (`1 : ...`, `2 : ...`) :** correspondent simplement à l'ordre d'affichage des photos dans l'album. Laissez de côté les photos qui n'ont pas besoin de légende.
+- **Bilingue optionnel :** écrivez `Français | English` pour traduire une légende, ou juste une phrase si vous voulez le même texte dans les deux langues.
+- **Photo de couverture :** renommez une image `00_cover.jpg` (ou `cover.jpg`) pour la choisir comme couverture ; sinon la première photo de l'album est utilisée automatiquement.
 
 ### 3. Publishing Immediately After Editing Drive
 The site rebuilds automatically every night at **03:00 UTC**. To publish right away after editing Drive:
@@ -150,18 +160,14 @@ The site rebuilds automatically every night at **03:00 UTC**. To publish right a
 
 Choose **either** Option A (recommended — **no Google Cloud account/project needed**) or Option B (Google Cloud Service Account):
 
-### Option A — Zero-GCP Google Apps Script *(Recommended)*
+### Option A — Zero-GCP Google Apps Script *(Recommended — ~2 minutes)*
+
+> 📘 **Guide détaillé illustré (avec diagrammes Mermaid & dépannage) :** [docs/guides/apps-script-setup.md](./docs/guides/apps-script-setup.md)
+
 1. Open [script.google.com](https://script.google.com/) signed in with your Google account → click **New project**.
-2. Paste the contents of [`scripts/google-apps-script/Code.gs`](./scripts/google-apps-script/Code.gs).
-3. Replace `REPLACE_WITH_LONG_RANDOM_SECRET_TOKEN` with a long random secret string (e.g., 32+ random characters) and confirm `ROOT_FOLDER_ID` matches your `Yoga_Site_CMS/` folder ID (`1guk5alG2cakZMabGf7g_d-eowaV8cq3g`).
-4. Click **Deploy → New deployment** → gear icon → **Web app**:
-   - **Execute as:** Me
-   - **Who has access:** Anyone
-   - Click **Deploy** and authorize Drive/Docs read-only access on the consent screen. Copy the generated **Web app URL** (`https://script.google.com/macros/s/.../exec`).
-5. In GitHub (*Settings → Secrets and variables → Actions → Secrets*), add 3 secrets:
-   - `GOOGLE_DRIVE_ROOT_FOLDER_ID`: `1guk5alG2cakZMabGf7g_d-eowaV8cq3g`
-   - `GOOGLE_APPS_SCRIPT_URL`: the deployed Web app URL
-   - `GOOGLE_APPS_SCRIPT_TOKEN`: the exact secret token you set in `Code.gs`
+2. Paste the contents of [`scripts/google-apps-script/Code.gs`](./scripts/google-apps-script/Code.gs), set `API_TOKEN` to a long random secret, and verify `ROOT_FOLDER_ID`.
+3. Click **Deploy → New deployment** → **Web app** (*Execute as: Me*, *Who has access: Anyone*) → authorize and copy the Web app URL.
+4. In GitHub (*Settings → Secrets and variables → Actions → **Repository secrets***), add `GOOGLE_DRIVE_ROOT_FOLDER_ID`, `GOOGLE_APPS_SCRIPT_URL`, and `GOOGLE_APPS_SCRIPT_TOKEN`.
 
 ### Option B — Google Cloud Service Account *(Alternative)*
 1. In [Google Cloud Console](https://console.cloud.google.com/), pick an existing project (or create one) and enable the **Google Drive API**.

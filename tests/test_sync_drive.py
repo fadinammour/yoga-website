@@ -74,7 +74,7 @@ def test_sync_from_source_full_drive_with_hero_portrait_and_albums(tmp_path: Pat
             ),
             "desc-1": (
                 "Lumière Matinale\n\nDouceur d'automne.\n\n"
-                "[CAPTIONS]\n00_cover.jpg: Couverture doc | Doc cover\n\n"
+                "[LEGENDES]\n1 : Couverture doc | Doc cover\nIMG_002 : Seconde photo | Second photo\n\n"
                 "=== EN ===\nMorning Light\n\nAutumn softness.\n"
             ),
         },
@@ -105,11 +105,15 @@ def test_sync_from_source_full_drive_with_hero_portrait_and_albums(tmp_path: Pat
     assert result.site.portrait_image is not None
     assert [a.slug for a in result.albums] == ["lumiere-matinale", "retraite-normandie"]
     assert result.albums[0].cover_photo_id == "p-1"
-    # Mobile [CAPTIONS] overrides Drive metadata
+    # Numbered legend (1) from description Doc
     assert result.albums[0].photos[0].caption.fr == "Couverture doc"
     assert result.albums[0].photos[0].caption.en == "Doc cover"
-    # Second photo keeps Drive metadata
-    assert result.albums[0].photos[1].caption.fr == "Drive fallback caption"
+    # Filename stem legend (IMG_002) from description Doc
+    assert result.albums[0].photos[1].caption.fr == "Seconde photo"
+    assert result.albums[0].photos[1].caption.en == "Second photo"
+    # Album without description Doc ignores Drive file metadata (single caption method)
+    assert result.albums[1].photos[0].caption.fr == ""
+    assert result.albums[1].photos[0].caption.en == ""
 
 
 def test_sync_from_source_empty_infos_site_merges_sample_text_with_real_albums(tmp_path: Path):
@@ -314,7 +318,7 @@ def test_sync_avoids_n_plus_1_description_calls_when_description_already_fetched
         source_label="service-account",
         clean=True,
     )
-    assert source.description_calls == 1
+    assert source.description_calls == 0
 
 
 def test_duplicate_root_hero_does_not_overwrite_first_hero_webp(tmp_path: Path):
@@ -346,4 +350,53 @@ def test_duplicate_root_hero_does_not_overwrite_first_hero_webp(tmp_path: Path):
     # Verify on-disk hero-480w.webp matches h1's landscape aspect (480x360), not h2's portrait!
     with Image.open(out_media / "site" / "hero-480w.webp") as im:
         assert im.size == (480, 360)
+
+
+def test_sync_optional_iyengar_section_enabled_only_when_present(tmp_path: Path):
+    source_with = FakeDriveSource(
+        children={
+            "root": [
+                DriveItem("doc-infos", "Infos_Site", "application/vnd.google-apps.document"),
+            ],
+        },
+        docs={
+            "doc-infos": (
+                "[BIO]\nProfesseure de yoga à Paris.\n\n"
+                "[YOGA_IYENGAR]\nAlignement, précision et supports.\n"
+            ),
+        },
+        files={},
+    )
+    res_with = sync_from_source(
+        source=source_with,
+        root_folder_id="root",
+        out_data=tmp_path / "with-iyengar.json",
+        out_media=tmp_path / "media1",
+        sample_fallback_path=Path("src/data/sample-content.json"),
+        source_label="service-account",
+        clean=True,
+    )
+    assert res_with.iyengar.fr == ["Alignement, précision et supports."]
+
+    source_without = FakeDriveSource(
+        children={
+            "root": [
+                DriveItem("doc-infos", "Infos_Site", "application/vnd.google-apps.document"),
+            ],
+        },
+        docs={"doc-infos": "[BIO]\nProfesseure de yoga à Paris.\n"},
+        files={},
+    )
+    res_without = sync_from_source(
+        source=source_without,
+        root_folder_id="root",
+        out_data=tmp_path / "without-iyengar.json",
+        out_media=tmp_path / "media2",
+        sample_fallback_path=Path("src/data/sample-content.json"),
+        source_label="service-account",
+        clean=True,
+    )
+    assert res_without.iyengar.fr == []
+    assert res_without.iyengar.en == []
+
 
