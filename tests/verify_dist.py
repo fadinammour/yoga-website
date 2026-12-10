@@ -146,3 +146,81 @@ def test_optional_iyengar_page_matches_manifest_and_modern_sans_serif():
     assert "Plus+Jakarta+Sans" in fr_home
 
 
+def test_contact_pages_have_private_form_and_zero_direct_coords():
+    forbidden_schemes = ("mailto:", "tel:", "wa.me", "instagram.com")
+    for html_file in DIST.rglob("*.html"):
+        html = html_file.read_text(encoding="utf-8")
+        for scheme in forbidden_schemes:
+            assert scheme not in html, f"Forbidden personal contact link '{scheme}' found in {html_file}"
+
+    manifest = _load_manifest()
+    contact = manifest.get("contact", {})
+    private_values = [
+        contact.get("email", ""),
+        contact.get("phoneDisplay", ""),
+        contact.get("whatsappDisplay", ""),
+        contact.get("instagramHandle", ""),
+        contact.get("instagramUrl", ""),
+    ]
+    checked_pages = [
+        DIST / "fr/contact/index.html",
+        DIST / "en/contact/index.html",
+        DIST / "fr/index.html",
+        DIST / "en/index.html",
+    ]
+    for page in checked_pages:
+        html = page.read_text(encoding="utf-8")
+        for val in private_values:
+            if val:
+                assert val not in html, f"Private contact value '{val}' leaked into {page}"
+
+    fr_contact = (DIST / "fr/contact/index.html").read_text(encoding="utf-8")
+    en_contact = (DIST / "en/contact/index.html").read_text(encoding="utf-8")
+
+    for label, html in (("fr", fr_contact), ("en", en_contact)):
+        assert 'id="contact-form"' in html, f"Missing #contact-form in {label}"
+        assert "novalidate" in html, f"Missing novalidate on form in {label}"
+        assert 'id="copy-email-btn"' not in html, f"Legacy copy-email-btn still present in {label}"
+        assert "<noscript>" in html, f"Missing <noscript> fallback in {label}"
+
+        for theme_id in (
+            "studio_classes",
+            "zoom_classes",
+            "private_classes",
+            "workshops",
+            "photography",
+            "other",
+        ):
+            assert f'value="{theme_id}"' in html, f"Missing theme option {theme_id} in {label}"
+
+        for level_id in ("beginner", "intermediate", "advanced", "unsure"):
+            assert f'value="{level_id}"' in html, f"Missing level option {level_id} in {label}"
+        assert 'value="senior"' not in html, f"Removed senior level option still present in {label}"
+
+        assert 'name="email"' in html and 'type="email"' in html
+        assert 'name="phone"' in html and 'type="tel"' in html
+        assert 'name="website"' in html and 'tabindex="-1"' in html
+
+        phone_input_match = re.search(r'<input\b[^>]*name="phone"[^>]*>', html)
+        assert phone_input_match is not None, f"Missing phone input tag in {label}"
+        assert "required" not in phone_input_match.group(0), f"Phone input must be optional in {label}"
+
+        email_input_match = re.search(r'<input\b[^>]*name="email"[^>]*>', html)
+        assert email_input_match is not None, f"Missing email input tag in {label}"
+        assert "required" in email_input_match.group(0), f"Email input must be required in {label}"
+
+    assert re.search(
+        r'<option\b[^>]*value="unsure"[^>]*>\s*Je ne sais pas\s*</option>',
+        fr_contact,
+    )
+    assert "Je ne sais pas encore" not in fr_contact
+    assert "contraintes médicales" in fr_contact
+    assert re.search(
+        r'<option\b[^>]*value="unsure"[^>]*>\s*Not sure\s*</option>',
+        en_contact,
+    )
+    assert "Not sure yet" not in en_contact
+    assert "medical constraints" in en_contact
+
+
+

@@ -76,6 +76,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
           CUSTOM_BASE_PATH: ${{ vars.BASE_PATH }}
+          PUBLIC_CONTACT_FORM_URL: ${{ vars.CONTACT_FORM_URL }}
         run: |
           export BASE_PATH="${CUSTOM_BASE_PATH:-/${GITHUB_REPOSITORY#*/}}"
           npm run build

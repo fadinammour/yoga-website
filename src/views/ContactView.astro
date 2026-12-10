@@ -2,7 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { ui } from "../i18n/ui";
 import { getSiteContent } from "../lib/content";
+import { CONTACT_LEVELS, CONTACT_LIMITS, CONTACT_THEMES } from "../lib/contact-form-core.mjs";
 import type { Lang } from "../lib/types";
+import { getLocalizedPath } from "../lib/urls";
 
 interface Props {
   lang: Lang;
@@ -11,7 +13,27 @@ interface Props {
 const { lang } = Astro.props;
 const content = getSiteContent();
 const t = ui[lang];
+const f = t.contact.form;
 const contact = content.contact;
+const legalPath = getLocalizedPath(lang, "legal");
+
+const formEndpoint = (
+  import.meta.env.PUBLIC_CONTACT_FORM_URL ||
+  process.env.CONTACT_FORM_URL ||
+  ""
+).trim();
+
+const clientI18n = JSON.stringify({
+  submitLabel: f.submitLabel,
+  submittingLabel: f.submittingLabel,
+  successTitle: f.successTitle,
+  successBody: f.successBody,
+  errorGeneric: f.errorGeneric,
+  errorRateLimited: f.errorRateLimited,
+  errorTooFast: f.errorTooFast,
+  errorUnavailable: f.errorUnavailable,
+  errors: f.errors,
+}).replace(/</g, "\\u003c");
 ---
 
 <BaseLayout
@@ -20,137 +42,539 @@ const contact = content.contact;
   pageTitle={t.contact.metaTitle}
   description={t.contact.metaDescription}
 >
-  <section class="editorial-container pt-14 sm:pt-20 pb-12">
-    <div class="max-w-2xl">
+  <section class="editorial-container pt-14 sm:pt-20 pb-16">
+    <div class="max-w-2xl mx-auto">
       <p class="eyebrow">{contact.location[lang]}</p>
-      <h1 class="text-4xl sm:text-5xl mt-3">{t.contact.heading}</h1>
+      <h1 class="text-4xl sm:text-5xl font-semibold mt-3">{t.contact.heading}</h1>
       {
         contact.note[lang].length > 0 && (
-          <div class="mt-5 space-y-3 text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
+          <div class="mt-4 space-y-3 text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
             {contact.note[lang].map((line) => <p>{line}</p>)}
           </div>
         )
       }
-    </div>
 
-    <div class="mt-12 grid md:grid-cols-12 gap-10">
-      <div class="md:col-span-7 divide-y divide-[var(--color-border)] border-t border-b hairline">
-        {
-          contact.email && (
-            <div class="py-5 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p class="eyebrow">{t.contact.emailLabel}</p>
-                <a
-                  href={`mailto:${contact.email}`}
-                  class="text-lg sm:text-xl font-editorial mt-1 inline-block hover:text-[var(--color-accent)] transition-colors"
-                >
-                  {contact.email}
-                </a>
-              </div>
-              <button
-                type="button"
-                id="copy-email-btn"
-                data-email={contact.email}
-                data-label-default={t.contact.copyEmail}
-                data-label-copied={t.contact.copiedEmail}
-                class="btn-secondary !py-2 !px-3.5 text-xs uppercase tracking-[0.12em] cursor-pointer"
+      <div class="mt-10 form-card p-6 sm:p-10">
+        <form
+          id="contact-form"
+          data-endpoint={formEndpoint}
+          data-lang={lang}
+          novalidate
+          class="space-y-6"
+        >
+          <!-- Anti-spam honeypot (hidden from human visitors and assistive tech) -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+              value=""
+            />
+          </div>
+
+          <!-- Name -->
+          <div>
+            <label for="contact-name" class="form-label">
+              <span>{f.nameLabel}</span>
+              <span class="text-[var(--color-warm)]" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              minlength={CONTACT_LIMITS.nameMin}
+              maxlength={CONTACT_LIMITS.nameMax}
+              placeholder={f.namePlaceholder}
+              aria-describedby="contact-name-error"
+              class="form-input mt-2"
+            />
+            <p id="contact-name-error" role="alert" class="form-error mt-1.5 hidden"></p>
+          </div>
+
+          <!-- Theme & Conditional Level -->
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="contact-theme" class="form-label">
+                <span>{f.themeLabel}</span>
+                <span class="text-[var(--color-warm)]" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="contact-theme"
+                name="theme"
+                required
+                aria-describedby="contact-theme-error"
+                class="form-input mt-2"
               >
-                {t.contact.copyEmail}
-              </button>
+                <option value="">{f.themePlaceholder}</option>
+                {
+                  CONTACT_THEMES.map((item) => (
+                    <option value={item.id}>
+                      {f.themes[item.id as keyof typeof f.themes]}
+                    </option>
+                  ))
+                }
+              </select>
+              <p id="contact-theme-error" role="alert" class="form-error mt-1.5 hidden"></p>
             </div>
-          )
-        }
 
-        {
-          contact.instagramUrl && (
-            <div class="py-5">
-              <p class="eyebrow">{t.contact.instagramLabel}</p>
+            <div id="contact-level-field" class="hidden">
+              <label for="contact-level" class="form-label">
+                <span>{f.levelLabel}</span>
+                <span class="text-[var(--color-warm)]" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="contact-level"
+                name="level"
+                disabled
+                aria-describedby="contact-level-error"
+                class="form-input mt-2"
+              >
+                <option value="">{f.levelPlaceholder}</option>
+                {
+                  CONTACT_LEVELS.map((item) => (
+                    <option value={item.id}>
+                      {f.levels[item.id as keyof typeof f.levels]}
+                    </option>
+                  ))
+                }
+              </select>
+              <p id="contact-level-error" role="alert" class="form-error mt-1.5 hidden"></p>
+            </div>
+          </div>
+
+          <!-- Subject -->
+          <div>
+            <label for="contact-subject" class="form-label">
+              <span>{f.subjectLabel}</span>
+              <span class="text-[var(--color-warm)]" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="contact-subject"
+              name="subject"
+              type="text"
+              required
+              minlength={CONTACT_LIMITS.subjectMin}
+              maxlength={CONTACT_LIMITS.subjectMax}
+              placeholder={f.subjectPlaceholder}
+              aria-describedby="contact-subject-error"
+              class="form-input mt-2"
+            />
+            <p id="contact-subject-error" role="alert" class="form-error mt-1.5 hidden"></p>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="contact-message" class="form-label">
+              <span>{f.messageLabel}</span>
+              <span class="text-[var(--color-warm)]" aria-hidden="true">*</span>
+            </label>
+            <p id="contact-message-hint" class="form-hint mt-1.5">
+              {f.messageHint}
+            </p>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="6"
+              required
+              minlength={CONTACT_LIMITS.messageMin}
+              maxlength={CONTACT_LIMITS.messageMax}
+              placeholder={f.messagePlaceholder}
+              aria-describedby="contact-message-hint contact-message-error"
+              class="form-input mt-2 resize-y"
+            ></textarea>
+            <p id="contact-message-error" role="alert" class="form-error mt-1.5 hidden"></p>
+          </div>
+
+          <!-- Email & Optional Phone -->
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="contact-email" class="form-label">
+                <span>{f.emailLabel}</span>
+                <span class="text-[var(--color-warm)]" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                required
+                maxlength={CONTACT_LIMITS.emailMax}
+                placeholder={f.emailPlaceholder}
+                aria-describedby="contact-email-error"
+                class="form-input mt-2"
+              />
+              <p id="contact-email-error" role="alert" class="form-error mt-1.5 hidden"></p>
+            </div>
+
+            <div>
+              <label for="contact-phone" class="form-label">
+                <span>{f.phoneLabel}</span>
+                <span class="text-xs font-normal text-[var(--color-muted)]">
+                  ({f.phoneOptionalTag})
+                </span>
+              </label>
+              <input
+                id="contact-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength={CONTACT_LIMITS.phoneMaxLen}
+                placeholder={f.phonePlaceholder}
+                aria-describedby="contact-phone-error"
+                class="form-input mt-2"
+              />
+              <p id="contact-phone-error" role="alert" class="form-error mt-1.5 hidden"></p>
+            </div>
+          </div>
+
+          <!-- Status Banner -->
+          <div
+            id="contact-status"
+            role="status"
+            aria-live="polite"
+            class="hidden p-4 rounded-lg text-sm leading-relaxed"
+          ></div>
+
+          <!-- Submit & Privacy Note -->
+          <div class="pt-2 space-y-4">
+            <button
+              type="submit"
+              id="contact-submit"
+              class="btn-primary w-full sm:w-auto cursor-pointer"
+            >
+              {f.submitLabel}
+            </button>
+            <p class="form-hint">
+              {f.privacyNotice}{" "}
               <a
-                href={contact.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-lg sm:text-xl font-editorial mt-1 inline-block hover:text-[var(--color-accent)] transition-colors"
+                href={legalPath}
+                class="underline underline-offset-4 hover:text-[var(--color-accent)] transition-colors"
               >
-                {contact.instagramHandle || contact.instagramUrl} ↗
-              </a>
-            </div>
-          )
-        }
+                {f.privacyLinkLabel}
+              </a>.
+            </p>
+          </div>
+        </form>
 
-        {
-          contact.whatsappUrl && (
-            <div class="py-5">
-              <p class="eyebrow">{t.contact.whatsappLabel}</p>
-              <a
-                href={contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-lg sm:text-xl font-editorial mt-1 inline-block hover:text-[var(--color-accent)] transition-colors"
-              >
-                {contact.whatsappDisplay || "WhatsApp"} ↗
-              </a>
-            </div>
-          )
-        }
-
-        {
-          contact.phoneHref && contact.phoneDisplay && (
-            <div class="py-5">
-              <p class="eyebrow">{t.contact.phoneLabel}</p>
-              <a
-                href={contact.phoneHref}
-                class="text-lg sm:text-xl font-editorial mt-1 inline-block hover:text-[var(--color-accent)] transition-colors"
-              >
-                {contact.phoneDisplay}
-              </a>
-            </div>
-          )
-        }
-
-        <div class="py-5">
-          <p class="eyebrow">{t.contact.locationLabel}</p>
-          <p class="text-lg sm:text-xl font-editorial mt-1">
-            {contact.location[lang]}
+        <noscript>
+          <p class="mt-6 surface-warm p-4 text-sm text-[var(--color-ink)]">
+            {f.noscriptNotice}
           </p>
-        </div>
+        </noscript>
       </div>
-
-      {
-        content.classes.zoom[lang].length > 0 && (
-          <aside class="md:col-span-5 surface-accent p-8 self-start">
-            <p class="eyebrow">Zoom & Yoga</p>
-            <h2 class="text-2xl font-semibold mt-2">{t.contact.zoomReminderHeading}</h2>
-            <div class="mt-4 space-y-3 text-sm text-[var(--color-muted)] leading-relaxed">
-              {content.classes.zoom[lang].map((line) => <p>{line}</p>)}
-            </div>
-          </aside>
-        )
-      }
     </div>
   </section>
 
-  {
-    contact.email && (
-      <script is:inline>
-        (() => {
-          const btn = document.getElementById("copy-email-btn");
-          if (!btn || !navigator.clipboard) return;
-          btn.addEventListener("click", async () => {
-            const email = btn.getAttribute("data-email") || "";
-            const copied = btn.getAttribute("data-label-copied") || "Copied";
-            const original = btn.getAttribute("data-label-default") || "Copy";
-            try {
-              await navigator.clipboard.writeText(email);
-              btn.textContent = copied;
-              setTimeout(() => {
-                btn.textContent = original;
-              }, 2000);
-            } catch {
-              /* Clipboard unavailable — mailto link remains directly usable */
-            }
+  <script type="application/json" id="contact-i18n" set:html={clientI18n}></script>
+
+  <script>
+    import {
+      CONTACT_LIMITS,
+      buildSubmissionPayload,
+      isYogaTheme,
+      validateContactForm,
+    } from "../lib/contact-form-core.mjs";
+
+    (() => {
+      const form = document.getElementById("contact-form") as HTMLFormElement | null;
+      const i18nEl = document.getElementById("contact-i18n");
+      if (!form || !i18nEl) return;
+
+      const copy = JSON.parse(i18nEl.textContent || "{}");
+      const endpoint = (form.dataset.endpoint || "").trim();
+      const lang = form.dataset.lang === "en" ? "en" : "fr";
+      const loadedAt = Date.now();
+
+      const nameEl = document.getElementById("contact-name") as HTMLInputElement | null;
+      const themeEl = document.getElementById("contact-theme") as HTMLSelectElement | null;
+      const levelWrapper = document.getElementById("contact-level-field");
+      const levelEl = document.getElementById("contact-level") as HTMLSelectElement | null;
+      const subjectEl = document.getElementById("contact-subject") as HTMLInputElement | null;
+      const messageEl = document.getElementById("contact-message") as HTMLTextAreaElement | null;
+      const emailEl = document.getElementById("contact-email") as HTMLInputElement | null;
+      const phoneEl = document.getElementById("contact-phone") as HTMLInputElement | null;
+      const websiteEl = document.getElementById("contact-website") as HTMLInputElement | null;
+      const submitBtn = document.getElementById("contact-submit") as HTMLButtonElement | null;
+      const statusBox = document.getElementById("contact-status");
+
+      if (
+        !nameEl ||
+        !themeEl ||
+        !levelWrapper ||
+        !levelEl ||
+        !subjectEl ||
+        !messageEl ||
+        !emailEl ||
+        !phoneEl ||
+        !websiteEl ||
+        !submitBtn ||
+        !statusBox
+      ) {
+        return;
+      }
+
+      type FieldName = "name" | "theme" | "level" | "subject" | "message" | "email" | "phone";
+
+      const fieldElements: Record<
+        FieldName,
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      > = {
+        name: nameEl,
+        theme: themeEl,
+        level: levelEl,
+        subject: subjectEl,
+        message: messageEl,
+        email: emailEl,
+        phone: phoneEl,
+      };
+
+      const fieldNames: FieldName[] = [
+        "name",
+        "theme",
+        "level",
+        "subject",
+        "message",
+        "email",
+        "phone",
+      ];
+
+      const touched = new Set<FieldName>();
+
+      function errorMessageFor(field: FieldName, code: string): string {
+        const map: Record<FieldName, Record<string, string>> = {
+          name: {
+            required: copy.errors.nameRequired,
+            too_short: copy.errors.nameTooShort,
+            too_long: copy.errors.nameTooLong,
+          },
+          theme: {
+            required: copy.errors.themeRequired,
+            invalid: copy.errors.themeRequired,
+          },
+          level: {
+            required: copy.errors.levelRequired,
+            invalid: copy.errors.levelRequired,
+          },
+          subject: {
+            required: copy.errors.subjectRequired,
+            too_short: copy.errors.subjectTooShort,
+            too_long: copy.errors.subjectTooLong,
+          },
+          message: {
+            required: copy.errors.messageRequired,
+            too_short: copy.errors.messageTooShort,
+            too_long: copy.errors.messageTooLong,
+          },
+          email: {
+            required: copy.errors.emailRequired,
+            invalid: copy.errors.emailInvalid,
+            too_long: copy.errors.emailInvalid,
+          },
+          phone: {
+            invalid: copy.errors.phoneInvalid,
+          },
+        };
+        return map[field]?.[code] || copy.errorGeneric;
+      }
+
+      function readFormValues() {
+        return {
+          name: nameEl!.value,
+          theme: themeEl!.value,
+          level: levelEl!.value,
+          subject: subjectEl!.value,
+          message: messageEl!.value,
+          email: emailEl!.value,
+          phone: phoneEl!.value,
+          website: websiteEl!.value,
+        };
+      }
+
+      function setFieldError(field: FieldName, message: string) {
+        const el = fieldElements[field];
+        const errEl = document.getElementById(`contact-${field}-error`);
+        if (!el || !errEl) return;
+
+        if (message) {
+          el.setAttribute("aria-invalid", "true");
+          errEl.textContent = message;
+          errEl.classList.remove("hidden");
+        } else {
+          el.removeAttribute("aria-invalid");
+          errEl.textContent = "";
+          errEl.classList.add("hidden");
+        }
+      }
+
+      function clearStatus() {
+        statusBox!.className = "hidden p-4 rounded-lg text-sm leading-relaxed";
+        statusBox!.textContent = "";
+      }
+
+      function showStatus(kind: "success" | "error", title: string, detail?: string) {
+        statusBox!.className =
+          kind === "success"
+            ? "surface-accent p-4 text-sm leading-relaxed text-[var(--color-ink)]"
+            : "surface-warm p-4 text-sm leading-relaxed text-[var(--color-ink)]";
+        statusBox!.textContent = "";
+
+        if (detail) {
+          const strong = document.createElement("p");
+          strong.className = "font-editorial font-semibold text-base text-[var(--color-ink)]";
+          strong.textContent = title;
+          const body = document.createElement("p");
+          body.className = "mt-1 text-[var(--color-muted)]";
+          body.textContent = detail;
+          statusBox!.append(strong, body);
+        } else {
+          const body = document.createElement("p");
+          body.textContent = title;
+          statusBox!.append(body);
+        }
+      }
+
+      function syncLevelVisibility() {
+        const showLevel = isYogaTheme(themeEl!.value);
+        if (showLevel) {
+          levelWrapper!.classList.remove("hidden");
+          levelEl!.disabled = false;
+          levelEl!.required = true;
+        } else {
+          levelWrapper!.classList.add("hidden");
+          levelEl!.disabled = true;
+          levelEl!.required = false;
+          levelEl!.value = "";
+          touched.delete("level");
+          setFieldError("level", "");
+        }
+      }
+
+      function renderValidationErrors(
+        errors: Partial<Record<FieldName, string>>,
+        onlyTouched: boolean
+      ): FieldName | null {
+        let firstInvalid: FieldName | null = null;
+        for (const field of fieldNames) {
+          if (onlyTouched && !touched.has(field)) continue;
+          const code = errors[field];
+          if (code) {
+            setFieldError(field, errorMessageFor(field, code));
+            if (!firstInvalid) firstInvalid = field;
+          } else {
+            setFieldError(field, "");
+          }
+        }
+        return firstInvalid;
+      }
+
+      themeEl.addEventListener("change", () => {
+        touched.add("theme");
+        syncLevelVisibility();
+        const { errors } = validateContactForm(readFormValues());
+        renderValidationErrors(errors, true);
+      });
+
+      for (const field of fieldNames) {
+        const el = fieldElements[field];
+        el.addEventListener("blur", () => {
+          touched.add(field);
+          const { errors } = validateContactForm(readFormValues());
+          renderValidationErrors(errors, true);
+        });
+        el.addEventListener("input", () => {
+          if (!touched.has(field)) return;
+          const { errors } = validateContactForm(readFormValues());
+          renderValidationErrors(errors, true);
+        });
+      }
+
+      syncLevelVisibility();
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        clearStatus();
+
+        const values = readFormValues();
+        const { valid, errors } = validateContactForm(values);
+
+        for (const field of fieldNames) {
+          touched.add(field);
+        }
+
+        const firstInvalid = renderValidationErrors(errors, false);
+        if (!valid) {
+          if (firstInvalid && fieldElements[firstInvalid]) {
+            fieldElements[firstInvalid].focus();
+          }
+          return;
+        }
+
+        if (!endpoint) {
+          showStatus("error", copy.errorUnavailable);
+          return;
+        }
+
+        const elapsedMs = Date.now() - loadedAt;
+        if (elapsedMs < CONTACT_LIMITS.minElapsedMs) {
+          showStatus("error", copy.errorTooFast);
+          return;
+        }
+
+        const payload = buildSubmissionPayload(values, { lang, elapsedMs });
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = copy.submittingLabel;
+
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            redirect: "follow",
           });
-        })();
-      </script>
-    )
-  }
+
+          let data: { ok?: boolean; code?: string; fields?: Partial<Record<FieldName, string>> } =
+            {};
+          try {
+            data = await response.json();
+          } catch {
+            data = {};
+          }
+
+          if (response.ok && data.ok === true) {
+            form.reset();
+            touched.clear();
+            for (const field of fieldNames) {
+              setFieldError(field, "");
+            }
+            syncLevelVisibility();
+            showStatus("success", copy.successTitle, copy.successBody);
+          } else if (data.code === "validation_error" && data.fields) {
+            const serverFirstInvalid = renderValidationErrors(data.fields, false);
+            if (serverFirstInvalid && fieldElements[serverFirstInvalid]) {
+              fieldElements[serverFirstInvalid].focus();
+            }
+          } else if (data.code === "rate_limited") {
+            showStatus("error", copy.errorRateLimited);
+          } else if (data.code === "too_fast") {
+            showStatus("error", copy.errorTooFast);
+          } else {
+            showStatus("error", copy.errorGeneric);
+          }
+        } catch {
+          showStatus("error", copy.errorGeneric);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = copy.submitLabel;
+        }
+      });
+    })();
+  </script>
 </BaseLayout>

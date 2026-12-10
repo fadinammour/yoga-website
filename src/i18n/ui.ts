@@ -93,15 +93,6 @@ export interface UiStrings {
     metaTitle: string;
     metaDescription: string;
     heading: string;
-    /** @deprecated Removed once ContactView switches to private form in Task 4 */
-    emailLabel: string;
-    copyEmail: string;
-    copiedEmail: string;
-    instagramLabel: string;
-    whatsappLabel: string;
-    phoneLabel: string;
-    locationLabel: string;
-    zoomReminderHeading: string;
     form: {
       nameLabel: string;
       namePlaceholder: string;
@@ -270,14 +261,6 @@ export const ui: Record<Lang, UiStrings> = {
       metaTitle: "Contact",
       metaDescription: "Formulaire de contact pour les cours de yoga à Paris, les cours sur Zoom, les stages et les projets photographiques.",
       heading: "Contact",
-      emailLabel: "E-mail",
-      copyEmail: "Copier",
-      copiedEmail: "Copié",
-      instagramLabel: "Instagram",
-      whatsappLabel: "WhatsApp",
-      phoneLabel: "Téléphone",
-      locationLabel: "Localisation",
-      zoomReminderHeading: "Cours Zoom & informations",
       form: {
         nameLabel: "Nom",
         namePlaceholder: "Votre prénom et nom",
@@ -460,14 +443,6 @@ export const ui: Record<Lang, UiStrings> = {
       metaTitle: "Contact",
       metaDescription: "Contact form for Paris yoga classes, live Zoom sessions, workshops, and photography inquiries.",
       heading: "Contact",
-      emailLabel: "Email",
-      copyEmail: "Copy",
-      copiedEmail: "Copied",
-      instagramLabel: "Instagram",
-      whatsappLabel: "WhatsApp",
-      phoneLabel: "Phone",
-      locationLabel: "Location",
-      zoomReminderHeading: "Zoom classes & inquiries",
       form: {
         nameLabel: "Name",
         namePlaceholder: "Your full name",
