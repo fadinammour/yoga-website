@@ -19,16 +19,17 @@ Renders a zero-bloat, WCAG AA accessible, bilingual (**FR / EN**) static portfol
 | `astro.config.mjs` | Static SSG config (`output: "static"`, `trailingSlash: "always"`), `@tailwindcss/vite`, env-driven `SITE_URL` and `BASE_PATH`. |
 | `src/lib/types.ts` | TypeScript interfaces mirroring `scripts/models.py` manifest schema. |
 | `src/lib/url-core.mjs` & `src/lib/urls.ts` | Pure URL joining (`withBase`), localized route mapping (`getLocalizedPath`, `getAlternatePath`), `buildSrcSet`, and `toAbsoluteUrl`. Split into `.mjs` core + `.ts` wrapper so Node's native test runner tests routing logic directly without a TS bundler. |
+| `src/lib/contact-form-core.mjs` | Pure contact form canonical dropdowns (6 themes, 4 yoga levels), strict email/optional-phone/length validation, CRLF sanitization, and submission payload builder shared by `ContactView.astro` and Node unit tests. |
 | `src/lib/content.ts` | Build-time loader and image/content helpers (`getSiteContent`, `getAlbumCover`, `getHeroOrFallbackImage`, `getDefaultOgImage`, `getLargestVariant`, `getPhotoAlt`, `hasIyengarPage`, `getIyengarParagraphs`). |
-| `src/i18n/ui.ts` | All static UI copy, navigation labels, `getPrimaryNavItems()` shared navigation ordering, page titles, meta descriptions, and accessibility `aria-label` strings for `fr` and `en`. |
-| `src/styles/global.css` | Tailwind CSS v4 + `@tailwindcss/typography` + modern sans-serif design tokens (`Plus Jakarta Sans` + `Inter`, luminous ivory `#FCFBF8`, sand `#F4F1EA`, eucalyptus `#2F6F5E` / `#EBF2EE`, warm terracotta `#B85D3B` / `#F9EFE6`). |
+| `src/i18n/ui.ts` | All static UI copy, navigation labels, `getPrimaryNavItems()` shared navigation ordering, bilingual contact form labels/validation/status copy, page titles, meta descriptions, and accessibility `aria-label` strings for `fr` and `en`. |
+| `src/styles/global.css` | Tailwind CSS v4 + `@tailwindcss/typography` + modern sans-serif design tokens (`Plus Jakarta Sans` + `Inter`, luminous ivory `#FCFBF8`, sand `#F4F1EA`, eucalyptus `#2F6F5E` / `#EBF2EE`, warm terracotta `#B85D3B` / `#F9EFE6`) and accessible `.form-*` classes. |
 | `src/layouts/BaseLayout.astro` | HTML document shell: `<html lang>`, Google Fonts (`Plus Jakarta Sans`, `Inter`), canonical + `hreflang` (`fr`, `en`, `x-default`), Open Graph / Twitter metadata, skip-to-content link, `Header`, `Footer`. |
 | `src/components/Header.astro` | Minimal sticky nav (yoga-first ordering via `getPrimaryNavItems`), zero-JS `<details>` mobile menu, and route-preserving FR/EN toggle that stores `preferredLang` in `localStorage`. |
-| `src/components/Footer.astro` | Sober footer with localized nav (via `getPrimaryNavItems`), Instagram link, copyright, and legal notice link. |
+| `src/components/Footer.astro` | Sober, privacy-preserving footer with localized nav (via `getPrimaryNavItems`), generic location, copyright, and legal notice link (zero personal social or contact links). |
 | `src/components/AlbumCard.astro` | Reusable album cover card (responsive cover or title fallback, configurable `h2`/`h3` heading, photo count, optional excerpt) shared by `HomeView` and `GalleryView`. |
 | `src/components/ResponsiveImage.astro` | Emits `<img srcset sizes width height loading decoding fetchpriority>` using Pillow WebP variants for zero CLS. |
 | `src/components/Lightbox.astro` | Native HTML `<dialog>` lightbox for album pages with keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`), click-outside-to-close (`#lightbox-stage`), touch swipe, captions, and focus restoration. |
-| `src/views/*.astro` | 8 shared bilingual views (`HomeView`, `YogaView`, `IyengarView`, `GalleryView`, `AlbumView`, `AboutView`, `ContactView`, `LegalView`). |
+| `src/views/*.astro` | 8 shared bilingual views (`HomeView`, `YogaView`, `IyengarView`, `GalleryView`, `AlbumView`, `AboutView`, `ContactView`, `LegalView`). `ContactView` renders the private bilingual form posting via CORS-safe `text/plain` JSON to `PUBLIC_CONTACT_FORM_URL` with zero direct personal coordinates. |
 | `src/pages/**` | Thin FR/EN route wrappers, conditional `[...iyengar].astro` routes, dynamic `[slug].astro` album generators, `/` browser-language gateway, and bilingual `404.astro`. |
 
 ---
@@ -44,7 +45,7 @@ Renders a zero-bloat, WCAG AA accessible, bilingual (**FR / EN**) static portfol
 | `gallery` | `/fr/photographie/` | `/en/photography/` | None |
 | `album` | `/fr/photographie/[slug]/` | `/en/photography/[slug]/` | Native `<dialog>` lightbox |
 | `about` | `/fr/a-propos/` | `/en/about/` | None |
-| `contact` | `/fr/contact/` | `/en/contact/` | ~15-line copy-email snippet |
+| `contact` | `/fr/contact/` | `/en/contact/` | Bundled vanilla validation & `fetch` form handler (`PUBLIC_CONTACT_FORM_URL`) |
 | `legal` | `/fr/mentions-legales/` | `/en/legal/` | None |
 | 404 | `/404.html` (bilingual) | — | None |
 
