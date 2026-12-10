@@ -36,12 +36,20 @@ export const CONTACT_LIMITS = Object.freeze({
 const THEME_MAP = new Map(CONTACT_THEMES.map((item) => [item.id, item]));
 const LEVEL_SET = new Set(CONTACT_LEVELS.map((item) => item.id));
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const LOCAL_PART_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/;
+const DOMAIN_LABEL_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
+const TLD_RE = /^(?:[A-Za-z]{2,}|xn--[A-Za-z0-9-]{2,})$/;
 const PHONE_CHARS_RE = /^[+\d\s().-]+$/;
 
 export function isYogaTheme(theme) {
   const entry = THEME_MAP.get(String(theme ?? "").trim());
   return Boolean(entry && entry.yoga);
+}
+
+export function getVisibleFieldNames(theme) {
+  return isYogaTheme(theme)
+    ? ["name", "theme", "level", "subject", "message", "email", "phone"]
+    : ["name", "theme", "subject", "message", "email", "phone"];
 }
 
 export function sanitizeSingleLine(value) {
@@ -56,7 +64,22 @@ export function isValidEmail(email) {
   if (/[\r\n]/.test(raw)) return false;
   const trimmed = raw.trim();
   if (!trimmed || trimmed.length > CONTACT_LIMITS.emailMax) return false;
-  return EMAIL_RE.test(trimmed);
+
+  const atIndex = trimmed.indexOf("@");
+  if (atIndex <= 0 || atIndex !== trimmed.lastIndexOf("@")) return false;
+
+  const local = trimmed.slice(0, atIndex);
+  const domain = trimmed.slice(atIndex + 1);
+  if (!local || local.length > 64 || !domain || domain.length > 253) return false;
+  if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return false;
+  if (!LOCAL_PART_RE.test(local)) return false;
+
+  const labels = domain.split(".");
+  if (labels.length < 2) return false;
+  for (const label of labels) {
+    if (!DOMAIN_LABEL_RE.test(label)) return false;
+  }
+  return TLD_RE.test(labels[labels.length - 1]);
 }
 
 export function isValidOptionalPhone(phone) {

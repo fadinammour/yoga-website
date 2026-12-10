@@ -5,6 +5,7 @@ import {
   CONTACT_LEVELS,
   CONTACT_LIMITS,
   isYogaTheme,
+  getVisibleFieldNames,
   sanitizeSingleLine,
   isValidEmail,
   isValidOptionalPhone,
@@ -198,4 +199,26 @@ test("buildSubmissionPayload preserves honeypot, normalizes lang and elapsedMs",
   assert.equal(payload.lang, "fr");
   assert.equal(payload.elapsedMs, 0);
   assert.equal(CONTACT_LIMITS.minElapsedMs, 2500);
+});
+
+test("isValidEmail rejects trailing punctuation, double dots, and malformed domain labels", () => {
+  assert.equal(isValidEmail("user@xn--bcher-kva.example"), true);
+
+  assert.equal(isValidEmail("alice@gmail.com,"), false);
+  assert.equal(isValidEmail("alice@gmail..com"), false);
+  assert.equal(isValidEmail("alice@example.com;foo"), false);
+  assert.equal(isValidEmail(".alice@example.com"), false);
+  assert.equal(isValidEmail("alice.@example.com"), false);
+  assert.equal(isValidEmail("alice..bob@example.com"), false);
+  assert.equal(isValidEmail("alice@-example.com"), false);
+  assert.equal(isValidEmail("alice@example-.com"), false);
+  assert.equal(isValidEmail("alice@example.123"), false);
+});
+
+test("getVisibleFieldNames omits level unless a yoga theme is selected", () => {
+  assert.equal(getVisibleFieldNames("").includes("level"), false);
+  assert.equal(getVisibleFieldNames("photography").includes("level"), false);
+  assert.equal(getVisibleFieldNames("other").includes("level"), false);
+  assert.equal(getVisibleFieldNames("zoom_classes").includes("level"), true);
+  assert.equal(getVisibleFieldNames("studio_classes").includes("level"), true);
 });

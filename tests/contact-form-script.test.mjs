@@ -28,7 +28,18 @@ function loadContactFormScript(options = {}) {
     },
   };
 
+  const OrigDate = Date;
+  const FakeDate = function (...args) {
+    if (args.length === 0) return new OrigDate(nowSec * 1000);
+    return new OrigDate(...args);
+  };
+  FakeDate.now = () => nowSec * 1000;
+  FakeDate.UTC = OrigDate.UTC;
+  FakeDate.parse = OrigDate.parse;
+  FakeDate.prototype = OrigDate.prototype;
+
   const sandbox = {
+    Date: FakeDate,
     MailApp: {
       sendEmail(opts) {
         sentEmails.push(opts);
@@ -238,4 +249,29 @@ test("doPost returns server_error if owner recipient email cannot be resolved", 
   assert.equal(res.ok, false);
   assert.equal(res.code, "server_error");
   assert.equal(sentEmails.length, 0);
+});
+
+test("doPost rejects malformed email punctuation and double dots as validation_error", () => {
+  const { post, sentEmails } = loadContactFormScript();
+  for (const bad of ["alice@gmail.com,", "alice@gmail..com", "alice@example.com;foo"]) {
+    const res = post({ ...VALID_YOGA_PAYLOAD, email: bad });
+    assert.equal(res.ok, false, `Expected failure for ${bad}`);
+    assert.equal(res.code, "validation_error", `Expected validation_error for ${bad}`);
+    assert.equal(res.fields.email, "invalid", `Expected email=invalid for ${bad}`);
+  }
+  assert.equal(sentEmails.length, 0);
+});
+
+test("doPost uses fixed-hour buckets so steady low-frequency traffic never hits sliding TTL lockout", () => {
+  const { post, sentEmails, advanceSeconds } = loadContactFormScript({
+    nowSec: 1_700_002_800,
+  });
+
+  // 16 legitimate inquiries spaced 45 minutes apart (>11 hours total, <=2 per clock hour)
+  for (let i = 1; i <= 16; i += 1) {
+    const res = post({ ...VALID_YOGA_PAYLOAD, email: `steady${i}@example.fr` });
+    assert.deepEqual(res, { ok: true }, `Inquiry #${i} should not be rate-limited across hours`);
+    advanceSeconds(45 * 60);
+  }
+  assert.equal(sentEmails.length, 16);
 });

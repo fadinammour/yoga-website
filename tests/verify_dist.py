@@ -209,6 +209,24 @@ def test_contact_pages_have_private_form_and_zero_direct_coords():
         assert email_input_match is not None, f"Missing email input tag in {label}"
         assert "required" in email_input_match.group(0), f"Email input must be required in {label}"
 
+        honeypot_match = re.search(r'<input\b[^>]*name="website"[^>]*>', html)
+        assert honeypot_match is not None, f"Missing honeypot input tag in {label}"
+        hp_tag = honeypot_match.group(0)
+        assert 'autocomplete="one-time-code"' in hp_tag, f"Honeypot must resist browser autofill in {label}"
+        assert 'data-1p-ignore="true"' in hp_tag, f"Honeypot missing data-1p-ignore in {label}"
+        assert 'data-lpignore="true"' in hp_tag, f"Honeypot missing data-lpignore in {label}"
+        assert ">Website</label>" not in html, f"Honeypot should not use autofill-attracting Website label in {label}"
+
+    global_css = Path("src/styles/global.css").read_text(encoding="utf-8")
+    form_input_block = re.search(r"\.form-input\s*\{[^}]*\}", global_css)
+    assert form_input_block is not None, "Missing .form-input rule in src/styles/global.css"
+    assert "var(--color-border)" not in form_input_block.group(0), (
+        ".form-input resting border must meet WCAG AA 3:1 non-text contrast (not #e3ded4)"
+    )
+    assert "#77827d" not in global_css, (
+        ".form-input::placeholder must meet WCAG AA 4.5:1 contrast (not #77827d)"
+    )
+
     assert re.search(
         r'<option\b[^>]*value="unsure"[^>]*>\s*Je ne sais pas\s*</option>',
         fr_contact,

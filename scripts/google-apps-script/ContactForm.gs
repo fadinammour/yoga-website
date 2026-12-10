@@ -79,7 +79,9 @@ const LEVEL_CONFIG_ = {
   unsure: { fr: "Je ne sais pas", en: "Not sure" },
 };
 
-const EMAIL_RE_ = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const LOCAL_PART_RE_ = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/;
+const DOMAIN_LABEL_RE_ = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
+const TLD_RE_ = /^(?:[A-Za-z]{2,}|xn--[A-Za-z0-9-]{2,})$/;
 const PHONE_CHARS_RE_ = /^[+\d\s().-]+$/;
 
 function jsonResponse_(obj) {
@@ -100,7 +102,22 @@ function isValidEmail_(value) {
   if (/[\r\n]/.test(raw)) return false;
   const trimmed = raw.trim();
   if (!trimmed || trimmed.length > LIMITS_.emailMax) return false;
-  return EMAIL_RE_.test(trimmed);
+
+  const atIndex = trimmed.indexOf("@");
+  if (atIndex <= 0 || atIndex !== trimmed.lastIndexOf("@")) return false;
+
+  const local = trimmed.slice(0, atIndex);
+  const domain = trimmed.slice(atIndex + 1);
+  if (!local || local.length > 64 || !domain || domain.length > 253) return false;
+  if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return false;
+  if (!LOCAL_PART_RE_.test(local)) return false;
+
+  const labels = domain.split(".");
+  if (labels.length < 2) return false;
+  for (let i = 0; i < labels.length; i += 1) {
+    if (!DOMAIN_LABEL_RE_.test(labels[i])) return false;
+  }
+  return TLD_RE_.test(labels[labels.length - 1]);
 }
 
 function isValidOptionalPhone_(value) {
@@ -205,6 +222,10 @@ function hashEmail_(email) {
   return Utilities.base64EncodeWebSafe(bytes).slice(0, 24);
 }
 
+function hourBucketKey_() {
+  return "cf_hour_" + Math.floor(Date.now() / 3600000);
+}
+
 function checkRateLimit_(email) {
   const cache = CacheService.getScriptCache();
   const emailKey = "cf_email_" + hashEmail_(email);
@@ -212,7 +233,7 @@ function checkRateLimit_(email) {
     return false;
   }
 
-  const hourCount = parseInt(cache.get("cf_hour_count") || "0", 10);
+  const hourCount = parseInt(cache.get(hourBucketKey_()) || "0", 10);
   if (hourCount >= MAX_PER_HOUR) {
     return false;
   }
@@ -225,8 +246,9 @@ function recordRateLimit_(email) {
   const emailKey = "cf_email_" + hashEmail_(email);
   cache.put(emailKey, "1", EMAIL_COOLDOWN_SECONDS);
 
-  const hourCount = parseInt(cache.get("cf_hour_count") || "0", 10);
-  cache.put("cf_hour_count", String(hourCount + 1), 3600);
+  const hourKey = hourBucketKey_();
+  const hourCount = parseInt(cache.get(hourKey) || "0", 10);
+  cache.put(hourKey, String(hourCount + 1), 3700);
 }
 
 function formatEmailBody_(clean) {

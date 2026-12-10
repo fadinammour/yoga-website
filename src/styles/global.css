@@ -204,7 +204,7 @@ dialog.lightbox-dialog[open] {
   min-height: 2.85rem;
   padding: 0.65rem 0.9rem;
   border-radius: 0.5rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid #8c877e;
   background-color: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -214,11 +214,11 @@ dialog.lightbox-dialog[open] {
 }
 
 .form-input::placeholder {
-  color: #77827d;
+  color: #5c6662;
 }
 
 .form-input:hover {
-  border-color: #cfc8bc;
+  border-color: #6b665e;
 }
 
 .form-input:focus {

@@ -62,15 +62,18 @@ const clientI18n = JSON.stringify({
           novalidate
           class="space-y-6"
         >
-          <!-- Anti-spam honeypot (hidden from human visitors and assistive tech) -->
+          <!-- Anti-spam honeypot (hidden from human visitors, assistive tech, and autofill) -->
           <div class="sr-only" aria-hidden="true">
-            <label for="contact-website">Website</label>
             <input
-              id="contact-website"
+              id="contact-hp"
               name="website"
               type="text"
               tabindex="-1"
-              autocomplete="off"
+              autocomplete="one-time-code"
+              data-1p-ignore="true"
+              data-lpignore="true"
+              data-bwignore="true"
+              aria-label="Leave this field blank"
               value=""
             />
           </div>
@@ -278,6 +281,7 @@ const clientI18n = JSON.stringify({
     import {
       CONTACT_LIMITS,
       buildSubmissionPayload,
+      getVisibleFieldNames,
       isYogaTheme,
       validateContactForm,
     } from "../lib/contact-form-core.mjs";
@@ -300,7 +304,7 @@ const clientI18n = JSON.stringify({
       const messageEl = document.getElementById("contact-message") as HTMLTextAreaElement | null;
       const emailEl = document.getElementById("contact-email") as HTMLInputElement | null;
       const phoneEl = document.getElementById("contact-phone") as HTMLInputElement | null;
-      const websiteEl = document.getElementById("contact-website") as HTMLInputElement | null;
+      const websiteEl = document.getElementById("contact-hp") as HTMLInputElement | null;
       const submitBtn = document.getElementById("contact-submit") as HTMLButtonElement | null;
       const statusBox = document.getElementById("contact-status");
 
@@ -441,11 +445,16 @@ const clientI18n = JSON.stringify({
       }
 
       function syncLevelVisibility() {
+        const wasHidden = levelWrapper!.classList.contains("hidden");
         const showLevel = isYogaTheme(themeEl!.value);
         if (showLevel) {
           levelWrapper!.classList.remove("hidden");
           levelEl!.disabled = false;
           levelEl!.required = true;
+          if (wasHidden) {
+            touched.delete("level");
+            setFieldError("level", "");
+          }
         } else {
           levelWrapper!.classList.add("hidden");
           levelEl!.disabled = true;
@@ -504,7 +513,7 @@ const clientI18n = JSON.stringify({
         const values = readFormValues();
         const { valid, errors } = validateContactForm(values);
 
-        for (const field of fieldNames) {
+        for (const field of getVisibleFieldNames(values.theme) as FieldName[]) {
           touched.add(field);
         }
 
