@@ -75,11 +75,11 @@
     "zoom": {
       "fr": [
         "Cours hebdomadaire en direct sur Zoom le dimanche matin de 10h00 à 11h00 (heure de Paris).",
-        "Écrivez-moi par e-mail ou WhatsApp pour recevoir le lien de connexion."
+        "Écrivez-moi via le formulaire de contact pour recevoir le lien de connexion."
       ],
       "en": [
         "Weekly live Zoom class every Sunday morning from 10:00 to 11:00 AM (Paris time).",
-        "Send a short message by email or WhatsApp to receive the Zoom link."
+        "Send a short message via the contact form to receive the Zoom link."
       ]
     },
     "private": {
@@ -107,10 +107,10 @@
     },
     "note": {
       "fr": [
-        "Pour rejoindre un cours, recevoir le lien Zoom, organiser une séance privée ou échanger autour d'un projet photo, écrivez-moi directement."
+        "Pour rejoindre un cours, recevoir le lien Zoom, organiser une séance privée ou échanger autour d'un projet photo, écrivez-moi via le formulaire ci-dessous."
       ],
       "en": [
-        "To join a class, request the Zoom link, book a private session, or discuss photography, feel free to reach out directly."
+        "To join a class, request the Zoom link, book a private session, or discuss photography, please write to me using the form below."
       ]
     }
   },
@@ -119,13 +119,13 @@
       "Éditeur du site : professeure de yoga indépendante basée à Paris, France. Modifiez la section [MENTIONS_LEGALES] du document Infos_Site dans Google Drive pour personnaliser ces informations.",
       "Hébergement : GitHub Pages — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.",
       "Propriété intellectuelle : l'ensemble des photographies et textes présents sur ce site sont protégés par le droit d'auteur. Toute reproduction sans autorisation préalable est interdite.",
-      "Données personnelles : ce site statique ne dépose aucun cookie publicitaire et ne collecte aucune donnée personnelle."
+      "Données personnelles : ce site statique ne dépose aucun cookie publicitaire ni traceur. Les informations saisies dans le formulaire de contact sont transmises directement à la messagerie de l'éditrice uniquement afin de répondre à votre demande et ne sont ni partagées ni revendues."
     ],
     "en": [
       "Publisher: independent yoga teacher based in Paris, France. Edit the [MENTIONS_LEGALES] / [LEGAL] section in your Google Drive Infos_Site document to customize this notice.",
       "Hosting: GitHub Pages — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA.",
       "Intellectual property: all photographs and texts on this website are protected by copyright and may not be reproduced without prior permission.",
-      "Privacy: this static website uses no tracking cookies and collects no personal data."
+      "Privacy: this static website uses no advertising or tracking cookies. Information submitted via the contact form is sent directly to the publisher's inbox solely to reply to your inquiry and is never shared or sold."
     ]
   },
   "albums": [
