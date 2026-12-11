@@ -1,5 +1,7 @@
 # Guide d'activation du formulaire de contact privé (3 minutes)
 
+> **Statut sur ce dépôt :** les 3 étapes ci-dessous sont déjà en place en production (`ContactForm.gs` déployé, variable GitHub `CONTACT_FORM_URL` configurée et texte `Infos_Site` harmonisé). Ce guide reste conservé comme référence en cas de réinstallation ou de migration de compte Google.
+
 Le formulaire de contact envoie les messages directement vers votre boîte Gmail **sans jamais exposer votre adresse e-mail, téléphone, WhatsApp ou Instagram** dans le code du site, et **sans passer par aucun service tiers**.
 
 Il utilise un petit Google Apps Script indépendant (`scripts/google-apps-script/ContactForm.gs`), complètement séparé du pont Google Drive (`Code.gs`) et sans aucun accès à votre Drive.

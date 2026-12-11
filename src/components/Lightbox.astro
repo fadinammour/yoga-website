@@ -38,7 +38,7 @@ const serializedPhotos = photos.map((photo, index) => {
     <button
       type="button"
       id="lightbox-close"
-      class="px-3 py-1.5 border border-white/25 hover:border-white text-[#f7f5f0] cursor-pointer transition-colors"
+      class="px-3 py-1.5 rounded-md border border-white/25 hover:border-white focus-visible:outline-white text-[#f7f5f0] cursor-pointer transition-colors"
     >
       {t.album.lightboxClose}
     </button>
@@ -52,7 +52,7 @@ const serializedPhotos = photos.map((photo, index) => {
       type="button"
       id="lightbox-prev"
       aria-label={t.album.lightboxPrev}
-      class="hidden sm:flex items-center justify-center w-11 h-11 border border-white/20 hover:border-white text-xl text-[#f7f5f0] absolute left-4 cursor-pointer transition-colors"
+      class="hidden sm:flex items-center justify-center w-11 h-11 rounded-md border border-white/20 hover:border-white focus-visible:outline-white text-xl text-[#f7f5f0] absolute left-4 cursor-pointer transition-colors"
     >
       ‹
     </button>
@@ -73,7 +73,7 @@ const serializedPhotos = photos.map((photo, index) => {
       type="button"
       id="lightbox-next"
       aria-label={t.album.lightboxNext}
-      class="hidden sm:flex items-center justify-center w-11 h-11 border border-white/20 hover:border-white text-xl text-[#f7f5f0] absolute right-4 cursor-pointer transition-colors"
+      class="hidden sm:flex items-center justify-center w-11 h-11 rounded-md border border-white/20 hover:border-white focus-visible:outline-white text-xl text-[#f7f5f0] absolute right-4 cursor-pointer transition-colors"
     >
       ›
     </button>
@@ -83,14 +83,14 @@ const serializedPhotos = photos.map((photo, index) => {
     <button
       type="button"
       id="lightbox-prev-mobile"
-      class="px-4 py-2 border border-white/25 text-[#f7f5f0]"
+      class="px-4 py-2 rounded-md border border-white/25 focus-visible:outline-white text-[#f7f5f0]"
     >
       ← {t.album.lightboxPrev}
     </button>
     <button
       type="button"
       id="lightbox-next-mobile"
-      class="px-4 py-2 border border-white/25 text-[#f7f5f0]"
+      class="px-4 py-2 rounded-md border border-white/25 focus-visible:outline-white text-[#f7f5f0]"
     >
       {t.album.lightboxNext} →
     </button>

@@ -33,20 +33,22 @@ const paragraphs = content.bio[lang];
       {
         portrait && (
           <div class="lg:col-span-5">
-            <figure class="photo-frame overflow-hidden bg-[var(--color-surface)] border hairline">
-              <ResponsiveImage
-                image={portrait}
-                alt={portrait.caption[lang] || content.site.title[lang]}
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                eager={true}
-                class="w-full h-auto block object-cover"
-              />
+            <figure>
+              <div class="photo-frame overflow-hidden bg-[var(--color-surface)] border hairline">
+                <ResponsiveImage
+                  image={portrait}
+                  alt={portrait.caption[lang] || content.site.title[lang]}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  eager={true}
+                  class="w-full h-auto block object-cover"
+                />
+              </div>
+              {portrait.caption[lang] && (
+                <figcaption class="text-xs text-[var(--color-muted)] mt-2.5">
+                  {portrait.caption[lang]}
+                </figcaption>
+              )}
             </figure>
-            {portrait.caption[lang] && (
-              <p class="text-xs text-[var(--color-muted)] mt-2.5">
-                {portrait.caption[lang]}
-              </p>
-            )}
           </div>
         )
       }
