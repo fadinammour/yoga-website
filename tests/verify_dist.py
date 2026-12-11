@@ -247,4 +247,34 @@ def test_contact_pages_have_private_form_and_zero_direct_coords():
     assert "medical constraints" in en_contact
 
 
+def test_header_has_hamburger_icon_and_language_dropdown():
+    fr_home = (DIST / "fr/index.html").read_text(encoding="utf-8")
+    en_home = (DIST / "en/index.html").read_text(encoding="utf-8")
+
+    for label, html, expected_lang_box in (
+        ("fr", fr_home, "Langues"),
+        ("en", en_home, "Languages"),
+    ):
+        assert 'class="lang-dropdown' in html, f"Missing .lang-dropdown in {label}"
+        assert re.search(
+            rf"<summary\b[^>]*>.*?{expected_lang_box}.*?</summary>",
+            html,
+            re.DOTALL,
+        ), f"Missing '{expected_lang_box}' dropdown trigger in {label}"
+        assert 'hreflang="fr"' in html and "Français" in html
+        assert 'hreflang="en"' in html and "English" in html
+
+        mobile_menu = re.search(
+            r'<details\b[^>]*class="mobile-nav[^"]*"[^>]*>\s*<summary\b[^>]*>(.*?)</summary>',
+            html,
+            re.DOTALL,
+        )
+        assert mobile_menu is not None, f"Missing mobile-nav summary in {label}"
+        summary_html = mobile_menu.group(1)
+        assert "<svg" in summary_html, f"Mobile menu trigger must render an SVG icon in {label}"
+        bar_count = len(re.findall(r"<line\b", summary_html))
+        assert bar_count == 3, f"Expected 3 hamburger bars in mobile menu SVG ({label}), found {bar_count}"
+
+
+
 

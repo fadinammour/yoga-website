@@ -1,0 +1,77 @@
+---
+import { ui } from "../i18n/ui";
+import type { Lang, RouteKey } from "../lib/types";
+import { getLocalizedPath } from "../lib/urls";
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+  slug?: string;
+}
+
+const { lang, route, slug } = Astro.props;
+const t = ui[lang];
+
+const languages: Array<{ code: Lang; label: string; href: string; active: boolean }> = [
+  {
+    code: "fr",
+    label: "Français",
+    href: getLocalizedPath("fr", route, slug),
+    active: lang === "fr",
+  },
+  {
+    code: "en",
+    label: "English",
+    href: getLocalizedPath("en", route, slug),
+    active: lang === "en",
+  },
+];
+---
+
+<details class="lang-dropdown relative">
+  <summary
+    aria-label={t.langMenuAria}
+    class="cursor-pointer select-none inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium tracking-[0.06em] rounded-md border hairline text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
+  >
+    <span>{t.langMenuLabel}</span>
+    <svg
+      class="lang-chevron w-3.5 h-3.5 text-[var(--color-muted)]"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 6l4 4 4-4" />
+    </svg>
+  </summary>
+
+  <ul
+    aria-label={t.langMenuAria}
+    class="absolute right-0 mt-2 w-36 bg-[var(--color-bg)] border hairline rounded-lg shadow-sm py-1.5 z-40"
+  >
+    {
+      languages.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            hreflang={item.code}
+            aria-current={item.active ? "true" : undefined}
+            onclick={`try{localStorage.setItem("preferredLang","${item.code}")}catch{}`}
+            class:list={[
+              "flex items-center justify-between px-3 py-1.5 text-sm transition-colors",
+              item.active
+                ? "text-[var(--color-accent)] font-medium bg-[var(--color-accent-soft)]/60"
+                : "text-[var(--color-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface)]",
+            ]}
+          >
+            <span>{item.label}</span>
+            {item.active && <span aria-hidden="true" class="text-xs">✓</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
