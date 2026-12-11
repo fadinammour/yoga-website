@@ -193,12 +193,14 @@ def test_contact_pages_have_private_form_and_zero_direct_coords():
             "studio_classes",
             "zoom_classes",
             "private_classes",
-            "workshops",
             "other",
         ):
             assert f'value="{theme_id}"' in html, f"Missing theme option {theme_id} in {label}"
         assert 'value="photography"' not in html, (
             f"Removed commercial photography theme option still present in {label}"
+        )
+        assert 'value="workshops"' not in html, (
+            f"Removed workshops theme option still present in {label}"
         )
 
         for level_id in ("beginner", "intermediate", "advanced", "unsure"):
@@ -276,6 +278,38 @@ def test_header_has_hamburger_icon_and_language_dropdown():
         assert "<svg" in summary_html, f"Mobile menu trigger must render an SVG icon in {label}"
         bar_count = len(re.findall(r"<line\b", summary_html))
         assert bar_count == 3, f"Expected 3 hamburger bars in mobile menu SVG ({label}), found {bar_count}"
+
+
+def test_yoga_and_home_pages_render_studio_links():
+    manifest = _load_manifest()
+    studios_by_lang = manifest.get("classes", {}).get("studios", {})
+    for lang in ("fr", "en"):
+        studios = studios_by_lang.get(lang, [])
+        yoga_html = (DIST / f"{lang}/yoga/index.html").read_text(encoding="utf-8")
+        home_html = (DIST / f"{lang}/index.html").read_text(encoding="utf-8")
+        has_timetable = any(item.get("day") or item.get("time") for item in studios)
+
+        if studios and not has_timetable:
+            assert 'class="studio-card' in yoga_html, (
+                f"Expected studio-card directory layout in {lang}/yoga/index.html"
+            )
+            assert ">—<" not in yoga_html, (
+                f"Directory studio cards should not display empty timetable dashes in {lang}/yoga/index.html"
+            )
+
+        for item in studios:
+            url = item.get("url", "")
+            if url:
+                assert f'href="{url}"' in yoga_html, (
+                    f"Missing studio link {url} in {lang}/yoga/index.html"
+                )
+        for item in studios[:3]:
+            url = item.get("url", "")
+            if url:
+                assert f'href="{url}"' in home_html, (
+                    f"Missing studio link {url} in {lang}/index.html"
+                )
+
 
 
 

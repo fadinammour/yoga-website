@@ -115,17 +115,64 @@ const zoomPreview = content.classes.zoom[lang][0] || "";
           </h2>
           {
             studiosPreview.length > 0 && (
-              <ul class="mt-6 space-y-2.5 text-sm text-[var(--color-muted)]">
+              <ul class="mt-6 space-y-3 text-sm text-[var(--color-muted)]">
                 {studiosPreview.map((item) => (
-                  <li class="flex flex-wrap gap-x-2 border-b border-[var(--color-accent-border)] pb-2.5 last:border-b-0">
-                    {item.day && (
-                      <span class="text-[var(--color-ink)] font-medium">
-                        {item.day}
-                      </span>
+                  <li class="border-b border-[var(--color-accent-border)] pb-3 last:border-b-0">
+                    {item.day || item.time ? (
+                      <div class="flex flex-wrap gap-x-2">
+                        {item.day && (
+                          <span class="text-[var(--color-ink)] font-medium">
+                            {item.day}
+                          </span>
+                        )}
+                        {item.time && <span>· {item.time}</span>}
+                        {item.url ? (
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-[var(--color-ink)] font-medium hover:text-[var(--color-accent)] hover:underline"
+                          >
+                            · {item.studio} <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          <span class="text-[var(--color-ink)]">· {item.studio}</span>
+                        )}
+                        {item.address && <span>({item.address})</span>}
+                      </div>
+                    ) : item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-0.5"
+                      >
+                        <span>
+                          <span class="text-[var(--color-ink)] font-medium group-hover:text-[var(--color-accent)] group-hover:underline transition-colors">
+                            {item.studio}
+                          </span>
+                          {item.address && (
+                            <span class="block text-xs sm:text-sm text-[var(--color-muted)] mt-0.5">
+                              {item.address}
+                            </span>
+                          )}
+                        </span>
+                        <span class="text-xs font-medium text-[var(--color-accent)] shrink-0">
+                          {t.yoga.studioWebsite} <span aria-hidden="true">↗</span>
+                        </span>
+                      </a>
+                    ) : (
+                      <div>
+                        <span class="text-[var(--color-ink)] font-medium">
+                          {item.studio}
+                        </span>
+                        {item.address && (
+                          <span class="block text-xs sm:text-sm text-[var(--color-muted)] mt-0.5">
+                            {item.address}
+                          </span>
+                        )}
+                      </div>
                     )}
-                    {item.time && <span>· {item.time}</span>}
-                    <span class="text-[var(--color-ink)]">· {item.studio}</span>
-                    {item.address && <span>({item.address})</span>}
                   </li>
                 ))}
               </ul>

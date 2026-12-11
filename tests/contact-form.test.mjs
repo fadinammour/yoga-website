@@ -25,14 +25,13 @@ const VALID_YOGA_INPUT = {
   website: "",
 };
 
-test("CONTACT_THEMES, CONTACT_LEVELS, and isYogaTheme define canonical options without senior or photography", () => {
+test("CONTACT_THEMES, CONTACT_LEVELS, and isYogaTheme define canonical options without senior, photography, or workshops", () => {
   assert.deepEqual(
     CONTACT_THEMES.map((t) => t.id),
     [
       "studio_classes",
       "zoom_classes",
       "private_classes",
-      "workshops",
       "other",
     ]
   );
@@ -44,7 +43,7 @@ test("CONTACT_THEMES, CONTACT_LEVELS, and isYogaTheme define canonical options w
   assert.equal(isYogaTheme("studio_classes"), true);
   assert.equal(isYogaTheme("zoom_classes"), true);
   assert.equal(isYogaTheme("private_classes"), true);
-  assert.equal(isYogaTheme("workshops"), true);
+  assert.equal(isYogaTheme("workshops"), false);
   assert.equal(isYogaTheme("other"), false);
   assert.equal(isYogaTheme("photography"), false);
   assert.equal(isYogaTheme(""), false);
@@ -71,6 +70,14 @@ test("validateContactForm accepts valid yoga submission and requires valid level
   });
   assert.equal(removedPhotoTheme.valid, false);
   assert.equal(removedPhotoTheme.errors.theme, "invalid");
+
+  const removedWorkshopsTheme = validateContactForm({
+    ...VALID_YOGA_INPUT,
+    theme: "workshops",
+    level: "beginner",
+  });
+  assert.equal(removedWorkshopsTheme.valid, false);
+  assert.equal(removedWorkshopsTheme.errors.theme, "invalid");
 });
 
 test("non-yoga themes do not require level and buildSubmissionPayload strips stale level", () => {

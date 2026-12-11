@@ -12,7 +12,7 @@ Production-grade, zero-cost, bilingual (**FR / EN**) static portfolio and digita
 ## Google Drive CMS Contract (`Yoga_Site_CMS/`)
 - `Infos_Site` (single Google Doc, FR on top, optional `=== EN ===` divider below):
   - Optional `[SITE_TITLE]`, `[TAGLINE]`, `[YOGA_IYENGAR]` (aliases `[IYENGAR]`, `[IYENGAR_YOGA]` — when present, automatically generates and links `/fr/yoga-iyengar/` ↔ `/en/iyengar-yoga/`; omit to hide), `[MENTIONS_LEGALES]` (aliases `[LEGAL]`).
-  - Core sections: `[BIO]`, `[COURS_STUDIOS]` (`Day | Time | Studio | Paris Address | Optional URL`), `[COURS_ZOOM]`, `[COURS_PRIVES]`, `[CONTACT]` (`Location:` and `Note:` are displayed publicly above the private contact form; legacy `Email:`/`Instagram:`/`WhatsApp:`/`Phone:` keys remain parsed for backward compatibility only and are **never** rendered into `dist/`).
+  - Core sections: `[BIO]`, `[COURS_STUDIOS]` (`Studio | Paris Address | URL` for low-maintenance studio directory cards, or `Day | Time | Studio | Paris Address | Optional URL` for timetable rows), `[COURS_ZOOM]`, `[COURS_PRIVES]`, `[CONTACT]` (`Location:` and `Note:` are displayed publicly above the private contact form; legacy `Email:`/`Instagram:`/`WhatsApp:`/`Phone:` keys remain parsed for backward compatibility only and are **never** rendered into `dist/`).
   - English aliases accepted (`[IYENGAR_YOGA]`, `[STUDIO_CLASSES]`, `[ZOOM_CLASSES]`, `[PRIVATE_CLASSES]`, `[LEGAL]`). Missing EN sections fall back to FR. Empty doc falls back to `src/data/sample-content.json`.
 - Optional root images: `hero.*` (Home hero + OG preview) and `portrait.*` (About page portrait).
 - `Albums/<NN_Name>/`: Sorted lexicographically by folder name.

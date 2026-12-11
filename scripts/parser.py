@@ -215,7 +215,7 @@ def _split_sections(block: str) -> dict[str, str]:
 
 def _normalize_http_url(value: str) -> str:
     cleaned = value.strip()
-    if not cleaned:
+    if not cleaned or any(ch.isspace() for ch in cleaned):
         return ""
     if "://" in cleaned:
         parsed = urlparse(cleaned)
@@ -239,7 +239,27 @@ def _parse_studios(block: str) -> list[StudioClass]:
         if not line or line.startswith("#"):
             continue
         parts = [p.strip() for p in line.split("|")]
-        if len(parts) >= 3:
+        if len(parts) == 2 and _normalize_http_url(parts[1]):
+            classes.append(
+                StudioClass(
+                    day="",
+                    time="",
+                    studio=parts[0],
+                    address="",
+                    url=_normalize_http_url(parts[1]),
+                )
+            )
+        elif len(parts) == 3 and _normalize_http_url(parts[2]):
+            classes.append(
+                StudioClass(
+                    day="",
+                    time="",
+                    studio=parts[0],
+                    address=parts[1],
+                    url=_normalize_http_url(parts[2]),
+                )
+            )
+        elif len(parts) >= 3:
             classes.append(
                 StudioClass(
                     day=parts[0],

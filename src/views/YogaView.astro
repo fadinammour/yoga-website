@@ -16,6 +16,7 @@ const t = ui[lang];
 const studios = content.classes.studios[lang];
 const zoomParagraphs = content.classes.zoom[lang];
 const privateParagraphs = content.classes.private[lang];
+const hasTimetable = studios.some((cls) => Boolean(cls.day || cls.time));
 ---
 
 <BaseLayout
@@ -46,51 +47,105 @@ const privateParagraphs = content.classes.private[lang];
             href={getLocalizedPath(lang, "iyengar")}
             class="text-sm font-medium text-[var(--color-warm)] hover:underline shrink-0"
           >
-            {t.yoga.iyengarBannerLink} →
+            {t.yoga.iyengarBannerLink} <span aria-hidden="true">→</span>
           </a>
         </div>
       )
     }
   </section>
 
-  <!-- Paris Studios Schedule -->
+  <!-- Paris Studios -->
   <section class="editorial-container pb-16 sm:pb-20">
-    <h2 class="text-2xl sm:text-3xl font-semibold pb-4 border-b hairline">
-      {t.yoga.studiosHeading}
-    </h2>
+    <div class="pb-4 border-b hairline">
+      <h2 class="text-2xl sm:text-3xl font-semibold">
+        {t.yoga.studiosHeading}
+      </h2>
+      {
+        studios.length > 0 && !hasTimetable && (
+          <p class="text-sm sm:text-base text-[var(--color-muted)] mt-2.5 max-w-2xl leading-relaxed">
+            {t.yoga.studiosNote}
+          </p>
+        )
+      }
+    </div>
 
     {
       studios.length > 0 ? (
-        <div class="divide-y divide-[var(--color-border)]">
-          {studios.map((cls) => (
-            <div class="py-5 grid sm:grid-cols-12 gap-2 sm:gap-4 items-baseline text-sm sm:text-base">
-              <div class="sm:col-span-2 font-medium text-[var(--color-ink)]">
-                {cls.day || "—"}
+        hasTimetable ? (
+          <div class="divide-y divide-[var(--color-border)]">
+            {studios.map((cls) => (
+              <div class="py-5 grid sm:grid-cols-12 gap-2 sm:gap-4 items-baseline text-sm sm:text-base">
+                <div class="sm:col-span-2 font-medium text-[var(--color-ink)]">
+                  {cls.day || "—"}
+                </div>
+                <div class="sm:col-span-3 text-[var(--color-muted)]">
+                  {cls.time || "—"}
+                </div>
+                <div class="sm:col-span-3 text-[var(--color-ink)]">
+                  {cls.studio}
+                </div>
+                <div class="sm:col-span-3 text-[var(--color-muted)]">
+                  {cls.address}
+                </div>
+                <div class="sm:col-span-1 sm:text-right">
+                  {cls.url && (
+                    <a
+                      href={cls.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-xs uppercase tracking-[0.12em] text-[var(--color-accent)] hover:underline"
+                    >
+                      {t.yoga.studioWebsite}
+                      <span class="sr-only"> — {cls.studio}</span>{" "}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
               </div>
-              <div class="sm:col-span-3 text-[var(--color-muted)]">
-                {cls.time || "—"}
-              </div>
-              <div class="sm:col-span-3 text-[var(--color-ink)]">
-                {cls.studio}
-              </div>
-              <div class="sm:col-span-3 text-[var(--color-muted)]">
-                {cls.address}
-              </div>
-              <div class="sm:col-span-1 sm:text-right">
+            ))}
+          </div>
+        ) : (
+          <div
+            class:list={[
+              "mt-8 grid gap-6 lg:gap-8",
+              studios.length > 1 ? "md:grid-cols-2" : "max-w-xl",
+            ]}
+          >
+            {studios.map((cls) => (
+              <article class="studio-card surface-accent p-7 sm:p-9 flex flex-col justify-between gap-6">
+                <div>
+                  <p class="eyebrow">{t.yoga.studioEyebrow}</p>
+                  <h3 class="text-xl sm:text-2xl font-semibold mt-2 text-[var(--color-ink)]">
+                    {cls.url ? (
+                      <a
+                        href={cls.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="studio-card-link"
+                      >
+                        {cls.studio}
+                        <span class="sr-only"> — {t.yoga.studioWebsite}</span>
+                      </a>
+                    ) : (
+                      cls.studio
+                    )}
+                  </h3>
+                  {cls.address && (
+                    <p class="text-sm sm:text-base text-[var(--color-muted)] mt-2.5 leading-relaxed">
+                      {cls.address}
+                    </p>
+                  )}
+                </div>
                 {cls.url && (
-                  <a
-                    href={cls.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-xs uppercase tracking-[0.12em] text-[var(--color-accent)] hover:underline"
-                  >
-                    {t.yoga.studioWebsite} ↗
-                  </a>
+                  <p class="text-sm font-medium text-[var(--color-accent)] flex items-center gap-1.5">
+                    <span>{t.yoga.studioWebsite}</span>
+                    <span aria-hidden="true" class="studio-card-arrow">↗</span>
+                  </p>
                 )}
-              </div>
-            </div>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+        )
       ) : (
         <p class="py-8 text-sm text-[var(--color-muted)]">{t.yoga.emptySchedule}</p>
       )
