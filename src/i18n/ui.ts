@@ -180,7 +180,7 @@ export const ui: Record<Lang, UiStrings> = {
     langMenuAria: "Choisir la langue",
     home: {
       metaTitle: "Accueil",
-      metaDescription: "Cours de Yoga Iyengar à Paris (en salle, sur Zoom tous niveaux et 65+, et séances privées) et carnet photo personnel.",
+      metaDescription: "Cours de Yoga Iyengar à Paris (en salle, sur Zoom tous niveaux et tous âges, y compris les plus de 65 ans, et séances privées) et carnet photo personnel.",
       ctaYoga: "Voir les cours de yoga",
       ctaIyengar: "Découvrir le Yoga Iyengar",
       ctaAbout: "Me connaître",
@@ -367,7 +367,7 @@ export const ui: Record<Lang, UiStrings> = {
     langMenuAria: "Choose language",
     home: {
       metaTitle: "Home",
-      metaDescription: "Iyengar Yoga classes in Paris (in-person, live Zoom for all levels and 65+, and private sessions) and a personal photo journal.",
+      metaDescription: "Iyengar Yoga classes in Paris (in-person, live Zoom for all levels and all ages, including 65+, and private sessions) and a personal photo journal.",
       ctaYoga: "Explore yoga classes",
       ctaIyengar: "Discover Iyengar Yoga",
       ctaAbout: "My story",
