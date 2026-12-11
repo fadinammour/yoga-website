@@ -1,7 +1,8 @@
 ---
 import { getPrimaryNavItems, ui } from "../i18n/ui";
 import type { Lang, RouteKey } from "../lib/types";
-import { getAlternatePath, getLocalizedPath } from "../lib/urls";
+import { getLocalizedPath } from "../lib/urls";
+import LanguageMenu from "./LanguageMenu.astro";
 
 interface Props {
   lang: Lang;
@@ -13,10 +14,7 @@ interface Props {
 
 const { lang, route, slug, siteTitle, showIyengar = false } = Astro.props;
 const t = ui[lang];
-const otherLang: Lang = lang === "fr" ? "en" : "fr";
 const homeHref = getLocalizedPath(lang, "home");
-const alternateHref = getAlternatePath(lang, route, slug);
-const langSwitchOnclick = `try{localStorage.setItem("preferredLang","${otherLang}")}catch{}`;
 const isGalleryActive = route === "gallery" || route === "album";
 
 const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
@@ -56,34 +54,32 @@ const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
 
       <span class="h-3.5 w-px bg-[var(--color-border)]" aria-hidden="true"></span>
 
-      <a
-        href={alternateHref}
-        hreflang={otherLang}
-        aria-label={t.langSwitchLabel}
-        onclick={langSwitchOnclick}
-        class="text-xs font-medium tracking-[0.1em] uppercase px-2.5 py-1 rounded-md border hairline text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
-      >
-        {t.langSwitchShort}
-      </a>
+      <LanguageMenu lang={lang} route={route} slug={slug} />
     </nav>
 
     <!-- Mobile Navigation (Zero-JS native <details>) -->
-    <div class="flex md:hidden items-center gap-3">
-      <a
-        href={alternateHref}
-        hreflang={otherLang}
-        aria-label={t.langSwitchLabel}
-        onclick={langSwitchOnclick}
-        class="text-xs font-medium tracking-[0.1em] uppercase px-2.5 py-1 rounded-md border hairline text-[var(--color-ink)]"
-      >
-        {t.langSwitchShort}
-      </a>
+    <div class="flex md:hidden items-center gap-2.5">
+      <LanguageMenu lang={lang} route={route} slug={slug} />
 
       <details class="mobile-nav relative">
         <summary
-          class="cursor-pointer select-none px-3 py-1.5 text-xs font-medium tracking-[0.1em] uppercase rounded-md border hairline text-[var(--color-ink)]"
+          aria-label={t.menuLabel}
+          class="cursor-pointer select-none inline-flex items-center justify-center p-2 rounded-md border hairline text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
         >
-          {t.menuLabel}
+          <svg
+            class="w-5 h-5"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="5" x2="17" y2="5" />
+            <line x1="3" y1="10" x2="17" y2="10" />
+            <line x1="3" y1="15" x2="17" y2="15" />
+          </svg>
+          <span class="sr-only">{t.menuLabel}</span>
         </summary>
         <nav
           aria-label={t.mobileNavAria}

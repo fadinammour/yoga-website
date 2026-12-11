@@ -137,12 +137,20 @@
   color: var(--color-warm);
 }
 
-/* Mobile details menu without JavaScript */
-details.mobile-nav > summary {
+/* Mobile & language dropdown menus without JavaScript */
+details.mobile-nav > summary,
+details.lang-dropdown > summary {
   list-style: none;
 }
-details.mobile-nav > summary::-webkit-details-marker {
+details.mobile-nav > summary::-webkit-details-marker,
+details.lang-dropdown > summary::-webkit-details-marker {
   display: none;
+}
+details.lang-dropdown .lang-chevron {
+  transition: transform 160ms ease;
+}
+details.lang-dropdown[open] .lang-chevron {
+  transform: rotate(180deg);
 }
 
 /* Native HTML <dialog> Lightbox */
@@ -263,7 +271,8 @@ dialog.lightbox-dialog[open] {
   .photo-frame img,
   .btn-primary,
   .btn-secondary,
-  .form-input {
+  .form-input,
+  details.lang-dropdown .lang-chevron {
     transition: none;
   }
   .photo-frame:hover img {

@@ -14,8 +14,8 @@ export interface UiStrings {
     contact: string;
     legal: string;
   };
-  langSwitchLabel: string;
-  langSwitchShort: string;
+  langMenuLabel: string;
+  langMenuAria: string;
   home: {
     metaTitle: string;
     metaDescription: string;
@@ -169,8 +169,8 @@ export const ui: Record<Lang, UiStrings> = {
       contact: "Contact",
       legal: "Mentions légales",
     },
-    langSwitchLabel: "Switch to English",
-    langSwitchShort: "EN",
+    langMenuLabel: "Langues",
+    langMenuAria: "Choisir la langue",
     home: {
       metaTitle: "Accueil",
       metaDescription: "Enseignement du yoga à Paris (en salle, sur Zoom, séances privées et stages) et carnet photographique.",
@@ -351,8 +351,8 @@ export const ui: Record<Lang, UiStrings> = {
       contact: "Contact",
       legal: "Legal",
     },
-    langSwitchLabel: "Passer en français",
-    langSwitchShort: "FR",
+    langMenuLabel: "Languages",
+    langMenuAria: "Choose language",
     home: {
       metaTitle: "Home",
       metaDescription: "Yoga teaching in Paris (in-person classes, Zoom, private sessions, workshops) and photography journal.",
