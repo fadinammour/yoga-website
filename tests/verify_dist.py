@@ -148,31 +148,31 @@ def test_optional_iyengar_page_matches_manifest_and_modern_sans_serif():
 
 def test_contact_pages_have_private_form_and_zero_direct_coords():
     forbidden_schemes = ("mailto:", "tel:", "wa.me", "instagram.com")
-    for html_file in DIST.rglob("*.html"):
-        html = html_file.read_text(encoding="utf-8")
-        for scheme in forbidden_schemes:
-            assert scheme not in html, f"Forbidden personal contact link '{scheme}' found in {html_file}"
-
     manifest = _load_manifest()
     contact = manifest.get("contact", {})
     private_values = [
         contact.get("email", ""),
         contact.get("phoneDisplay", ""),
+        contact.get("phoneHref", ""),
         contact.get("whatsappDisplay", ""),
+        contact.get("whatsappUrl", ""),
         contact.get("instagramHandle", ""),
         contact.get("instagramUrl", ""),
     ]
-    checked_pages = [
-        DIST / "fr/contact/index.html",
-        DIST / "en/contact/index.html",
-        DIST / "fr/index.html",
-        DIST / "en/index.html",
-    ]
-    for page in checked_pages:
-        html = page.read_text(encoding="utf-8")
+
+    scanned_files = list(DIST.rglob("*.html")) + list(DIST.rglob("*.js"))
+    assert scanned_files, "Expected built HTML/JS files in dist/"
+    for asset_file in scanned_files:
+        text_lower = asset_file.read_text(encoding="utf-8").lower()
+        for scheme in forbidden_schemes:
+            assert scheme not in text_lower, (
+                f"Forbidden personal contact link '{scheme}' found in {asset_file}"
+            )
         for val in private_values:
             if val:
-                assert val not in html, f"Private contact value '{val}' leaked into {page}"
+                assert val.lower() not in text_lower, (
+                    f"Private contact value '{val}' leaked into {asset_file}"
+                )
 
     fr_contact = (DIST / "fr/contact/index.html").read_text(encoding="utf-8")
     en_contact = (DIST / "en/contact/index.html").read_text(encoding="utf-8")
@@ -182,6 +182,12 @@ def test_contact_pages_have_private_form_and_zero_direct_coords():
         assert "novalidate" in html, f"Missing novalidate on form in {label}"
         assert 'id="copy-email-btn"' not in html, f"Legacy copy-email-btn still present in {label}"
         assert "<noscript>" in html, f"Missing <noscript> fallback in {label}"
+
+        status_match = re.search(r'<div\b[^>]*id="contact-status"[^>]*>', html)
+        assert status_match is not None, f"Missing #contact-status live region in {label}"
+        assert "hidden" not in status_match.group(0), (
+            f"#contact-status live region should remain mounted (not display:none) in {label}"
+        )
 
         for theme_id in (
             "studio_classes",

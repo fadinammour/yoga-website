@@ -49,7 +49,7 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      - name: Run JS routing tests
+      - name: Run JS routing & contact form tests
         run: npm run test:js
 
       - name: Sync content & optimize photography from Google Drive

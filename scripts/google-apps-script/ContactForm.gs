@@ -309,7 +309,7 @@ function doPost(e) {
       return jsonResponse_({ ok: false, code: "invalid_request", message: "Invalid JSON" });
     }
 
-    if (!data || typeof data !== "object") {
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
       return jsonResponse_({ ok: false, code: "invalid_request", message: "Invalid payload" });
     }
 
@@ -340,6 +340,9 @@ function doPost(e) {
 
     if (lock) {
       lockAcquired = lock.tryLock(5000);
+      if (!lockAcquired) {
+        return jsonResponse_({ ok: false, code: "rate_limited" });
+      }
     }
 
     if (!checkRateLimit_(validation.clean.email)) {

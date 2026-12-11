@@ -16,7 +16,7 @@ Il utilise un petit Google Apps Script indépendant (`scripts/google-apps-script
    - Type : **Application Web** (*Web app*)
    - Exécuter en tant que (*Execute as*) : **Moi** (*Me*)
    - Qui a accès (*Who has access*) : **Tout le monde** (*Anyone*)
-6. Cliquez sur **Déployer** (*Deploy*) et acceptez l'autorisation d'envoi d'e-mails (`MailApp` uniquement — aucun accès à Google Drive n'est demandé).
+6. Cliquez sur **Déployer** (*Deploy*) et acceptez les autorisations demandées (`MailApp` pour l'envoi d'e-mails, ainsi que l'accès de base à votre adresse de compte si `RECIPIENT_EMAIL` est laissé vide — aucun accès à Google Drive n'est demandé).
 7. Copiez l'**URL de l'application Web** (*Web app URL*, se terminant par `/exec`).
 
 > **Important :** si vous modifiez le script ultérieurement, cliquez sur **Déployer → Gérer les déploiements → Modifier → Nouvelle version** pour que le changement prenne effet sur la même URL.

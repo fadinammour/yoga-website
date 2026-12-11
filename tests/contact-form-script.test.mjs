@@ -38,8 +38,24 @@ function loadContactFormScript(options = {}) {
   FakeDate.parse = OrigDate.parse;
   FakeDate.prototype = OrigDate.prototype;
 
+  const lockEvents = [];
+  const lockAcquiredResult = options.lockAcquired !== undefined ? options.lockAcquired : true;
+
   const sandbox = {
     Date: FakeDate,
+    LockService: {
+      getScriptLock() {
+        return {
+          tryLock(ms) {
+            lockEvents.push({ op: "tryLock", ms });
+            return lockAcquiredResult;
+          },
+          releaseLock() {
+            lockEvents.push({ op: "releaseLock" });
+          },
+        };
+      },
+    },
     MailApp: {
       sendEmail(opts) {
         sentEmails.push(opts);
@@ -99,6 +115,7 @@ function loadContactFormScript(options = {}) {
   return {
     source,
     sentEmails,
+    lockEvents,
     post,
     advanceSeconds(delta) {
       nowSec += delta;
@@ -274,4 +291,31 @@ test("doPost uses fixed-hour buckets so steady low-frequency traffic never hits 
     advanceSeconds(45 * 60);
   }
   assert.equal(sentEmails.length, 16);
+});
+
+test("doPost rejects JSON array payloads as invalid_request", () => {
+  const { post, sentEmails } = loadContactFormScript();
+  const res = post([]);
+  assert.equal(res.ok, false);
+  assert.equal(res.code, "invalid_request");
+  assert.equal(sentEmails.length, 0);
+});
+
+test("doPost acquires and releases LockService lock and rejects when lock is unavailable", () => {
+  const okRun = loadContactFormScript({ lockAcquired: true });
+  assert.deepEqual(okRun.post(VALID_YOGA_PAYLOAD), { ok: true });
+  assert.deepEqual(
+    okRun.lockEvents.map((e) => e.op),
+    ["tryLock", "releaseLock"]
+  );
+
+  const busyRun = loadContactFormScript({ lockAcquired: false });
+  const busyRes = busyRun.post(VALID_YOGA_PAYLOAD);
+  assert.equal(busyRes.ok, false);
+  assert.equal(busyRes.code, "rate_limited");
+  assert.equal(busyRun.sentEmails.length, 0);
+  assert.deepEqual(
+    busyRun.lockEvents.map((e) => e.op),
+    ["tryLock"]
+  );
 });

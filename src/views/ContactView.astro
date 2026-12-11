@@ -237,12 +237,12 @@ const clientI18n = JSON.stringify({
             </div>
           </div>
 
-          <!-- Status Banner -->
+          <!-- Status Banner (kept mounted in accessibility tree for reliable live-region announcements) -->
           <div
             id="contact-status"
             role="status"
             aria-live="polite"
-            class="hidden p-4 rounded-lg text-sm leading-relaxed"
+            class="text-sm leading-relaxed"
           ></div>
 
           <!-- Submit & Privacy Note -->
@@ -418,7 +418,7 @@ const clientI18n = JSON.stringify({
       }
 
       function clearStatus() {
-        statusBox!.className = "hidden p-4 rounded-lg text-sm leading-relaxed";
+        statusBox!.className = "text-sm leading-relaxed";
         statusBox!.textContent = "";
       }
 
@@ -541,12 +541,16 @@ const clientI18n = JSON.stringify({
         submitBtn.disabled = true;
         submitBtn.textContent = copy.submittingLabel;
 
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 20_000);
+
         try {
           const response = await fetch(endpoint, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload),
             redirect: "follow",
+            signal: controller.signal,
           });
 
           let data: { ok?: boolean; code?: string; fields?: Partial<Record<FieldName, string>> } =
@@ -569,6 +573,8 @@ const clientI18n = JSON.stringify({
             const serverFirstInvalid = renderValidationErrors(data.fields, false);
             if (serverFirstInvalid && fieldElements[serverFirstInvalid]) {
               fieldElements[serverFirstInvalid].focus();
+            } else {
+              showStatus("error", copy.errorGeneric);
             }
           } else if (data.code === "rate_limited") {
             showStatus("error", copy.errorRateLimited);
@@ -580,6 +586,7 @@ const clientI18n = JSON.stringify({
         } catch {
           showStatus("error", copy.errorGeneric);
         } finally {
+          window.clearTimeout(timeoutId);
           submitBtn.disabled = false;
           submitBtn.textContent = copy.submitLabel;
         }
