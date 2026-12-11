@@ -55,7 +55,7 @@ const privateParagraphs = content.classes.private[lang];
 
   <!-- Paris Studios Schedule -->
   <section class="editorial-container pb-16 sm:pb-20">
-    <h2 class="text-2xl sm:text-3xl pb-4 border-b hairline">
+    <h2 class="text-2xl sm:text-3xl font-semibold pb-4 border-b hairline">
       {t.yoga.studiosHeading}
     </h2>
 
@@ -112,7 +112,7 @@ const privateParagraphs = content.classes.private[lang];
           {zoomParagraphs.length > 0 && (
             <article class="surface-card p-8 sm:p-10">
               <p class="eyebrow">{t.yoga.zoomEyebrow}</p>
-              <h2 class="text-2xl sm:text-3xl mt-2">{t.yoga.zoomHeading}</h2>
+              <h2 class="text-2xl sm:text-3xl font-semibold mt-2">{t.yoga.zoomHeading}</h2>
               <div class="mt-5 space-y-4 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
                 {zoomParagraphs.map((paragraph) => <p>{paragraph}</p>)}
               </div>
@@ -122,7 +122,7 @@ const privateParagraphs = content.classes.private[lang];
           {privateParagraphs.length > 0 && (
             <article class="surface-card p-8 sm:p-10">
               <p class="eyebrow">{t.yoga.privateEyebrow}</p>
-              <h2 class="text-2xl sm:text-3xl mt-2">{t.yoga.privateHeading}</h2>
+              <h2 class="text-2xl sm:text-3xl font-semibold mt-2">{t.yoga.privateHeading}</h2>
               <div class="mt-5 space-y-4 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
                 {privateParagraphs.map((paragraph) => <p>{paragraph}</p>)}
               </div>

@@ -20,7 +20,7 @@ Synchronizes website text and photography from the read-only `Yoga_Site_CMS/` Go
 | `scripts/parser.py` | Pure-Python, side-effect-free bilingual parsers for `Infos_Site`, album `description` Docs, photo captions, album slugs, studio URLs, and contact links. |
 | `scripts/image_processor.py` | Pillow + optional `pillow-heif` pipeline: EXIF auto-orientation, RGBA compositing, downscale-only WebP encoding (`480w`, `960w`, `1600w`, quality `82`), and editorial text-filler placeholder generation. |
 | `scripts/drive_client.py` | `DriveSource` protocol with three implementations: `AppsScriptDriveSource` (zero-GCP Web App bridge), `GoogleServiceAccountSource` (Drive API v3), and `GDriveCLISource` (`gdrive readonly` CLI, local/Antigravity dev). |
-| `scripts/google-apps-script/Code.gs` | Ready-to-deploy read-only Google Apps Script Web App jailed to `ROOT_FOLDER_ID` (`isInsideRoot_`) with POST-body token verification (`tokensEqual_`). |
+| `scripts/google-apps-script/Code.gs` | Ready-to-deploy read-only Google Apps Script Web App jailed to `ROOT_FOLDER_ID` (`isInsideRoot_`) with POST-body token verification (`tokensEqual_`). *(Strictly separate from `scripts/google-apps-script/ContactForm.gs`, which handles the public contact form via `MailApp` with zero Drive access — see ADR-0008.)* |
 | `scripts/sync_drive.py` | Orchestrator (`sync_from_source`, `sync_sample`) and CLI entry point (`python -m scripts.sync_drive`). |
 
 ---
@@ -33,7 +33,7 @@ Synchronizes website text and photography from the read-only `Yoga_Site_CMS/` Go
 - Recognizes French headers (`[SITE_TITLE]`, `[TAGLINE]`, `[BIO]`, `[YOGA_IYENGAR]`, `[COURS_STUDIOS]`, `[COURS_ZOOM]`, `[COURS_PRIVES]`, `[CONTACT]`, `[MENTIONS_LEGALES]`) and English/short aliases (`[IYENGAR]`, `[IYENGAR_YOGA]`, `[STUDIO_CLASSES]`, `[ZOOM_CLASSES]`, `[PRIVATE_CLASSES]`, `[LEGAL]`).
 - Treats each non-empty line in prose/bullet sections as a distinct paragraph entry (matching Google Docs `text/plain` export behavior).
 - Normalizes `[COURS_STUDIOS]` external URLs via `_normalize_http_url()` (auto-prepends `https://` to bare domains, strips unsafe schemes such as `javascript:`) and preserves malformed studio rows as notes rather than raising.
-- Normalizes `[CONTACT]` Instagram values (handles `@user`, schemeless `instagram.com/user`, and mobile `?igsh=` share URLs via `urllib.parse.urlparse`), WhatsApp (`https://wa.me/<digits>`), and phone (`tel:...`).
+- Parses legacy `[CONTACT]` keys (`Email:`, `Instagram:`, `WhatsApp:`, `Phone:`) forgivingly for backward compatibility with existing Drive docs, while the frontend renders only `Location:` and `Note:` publicly (ADR-0008).
 - Transliterates Unicode accents when deriving album slugs (`01_Lumière_Matinale` → `lumiere-matinale`) and disambiguates collisions via `disambiguate_slug()` (`-2`, `-3`).
 - Parses the single album caption source: optional `[LEGENDES]` / `[CAPTIONS]` block inside each album's `description` Google Doc, matching photos by 1-based position (`1 : FR | EN`), filename stem, or exact filename (case-insensitive).
 

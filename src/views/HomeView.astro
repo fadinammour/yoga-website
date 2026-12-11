@@ -79,20 +79,22 @@ const zoomPreview = content.classes.zoom[lang][0] || "";
       {
         heroImage && (
           <div class="lg:col-span-6">
-            <figure class="photo-frame overflow-hidden bg-[var(--color-surface)] border hairline">
-              <ResponsiveImage
-                image={heroImage}
-                alt={heroImage.caption[lang] || content.site.title[lang]}
-                sizes="(max-width: 1024px) 100vw, 48vw"
-                eager={true}
-                class="w-full h-auto block object-cover max-h-[66vh]"
-              />
+            <figure>
+              <div class="photo-frame overflow-hidden bg-[var(--color-surface)] border hairline">
+                <ResponsiveImage
+                  image={heroImage}
+                  alt={heroImage.caption[lang] || content.site.title[lang]}
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  eager={true}
+                  class="w-full h-auto block object-cover max-h-[66vh]"
+                />
+              </div>
+              {heroImage.caption[lang] && (
+                <figcaption class="text-xs text-[var(--color-muted)] mt-2.5 text-right">
+                  {heroImage.caption[lang]}
+                </figcaption>
+              )}
             </figure>
-            {heroImage.caption[lang] && (
-              <p class="text-xs text-[var(--color-muted)] mt-2.5 text-right">
-                {heroImage.caption[lang]}
-              </p>
-            )}
           </div>
         )
       }
