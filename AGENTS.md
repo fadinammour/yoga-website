@@ -41,7 +41,7 @@ Production-grade, zero-cost, bilingual (**FR / EN**) static portfolio and digita
 
 ## Non-Negotiable Invariants
 1. **Never commit secrets or generated media binaries:** `public/media/`, `src/data/site-content.json`, `.env*`, and service-account JSON keys must stay gitignored.
-2. **Zero-bloat mobile 4G performance:** Keep text pages zero-JS; only album pages load the lightweight `<dialog>` lightbox script, and Contact loads the tiny copy-email snippet.
+2. **Zero-bloat mobile 4G performance:** Keep text pages zero-JS; only album pages load the lightweight `<dialog>` lightbox script, and Contact loads the lightweight private contact form handler.
 3. **Domain & subpath portability:** Always route internal links and media paths through `withBase()` in `src/lib/urls.ts` so `BASE_PATH=/yoga-website` and `BASE_PATH=/` both work without code edits.
 4. **WCAG AA accessibility:** Semantic landmarks, single `<h1>` per page, keyboard-accessible lightbox, accessible `alt` text on every image, and verified contrast tokens.
 5. **Forgiving CMS parsing:** Minor typos, missing EN translations, empty docs, or individual corrupt images must degrade gracefully rather than breaking deployment.

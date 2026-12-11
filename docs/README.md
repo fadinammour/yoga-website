@@ -17,6 +17,7 @@ Up-to-date technical documentation for the Parisian Yoga & Photography Portfolio
 | Guide | Audience | Document |
 |---|---|---|
 | **Connexion Google Drive sans Google Cloud (2 minutes)** | Mise en place initiale (avec diagrammes Mermaid) | [docs/guides/apps-script-setup.md](./guides/apps-script-setup.md) |
+| **Activation du formulaire de contact privé (3 minutes)** | Déploiement `ContactForm.gs` + variable `CONTACT_FORM_URL` | [docs/guides/contact-form-setup.md](./guides/contact-form-setup.md) |
 
 ## Architecture Decision Records (ADRs)
 

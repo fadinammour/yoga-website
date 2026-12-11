@@ -93,14 +93,56 @@ export interface UiStrings {
     metaTitle: string;
     metaDescription: string;
     heading: string;
-    emailLabel: string;
-    copyEmail: string;
-    copiedEmail: string;
-    instagramLabel: string;
-    whatsappLabel: string;
-    phoneLabel: string;
-    locationLabel: string;
-    zoomReminderHeading: string;
+    form: {
+      nameLabel: string;
+      namePlaceholder: string;
+      themeLabel: string;
+      themePlaceholder: string;
+      themes: Record<
+        "studio_classes" | "zoom_classes" | "private_classes" | "workshops" | "photography" | "other",
+        string
+      >;
+      levelLabel: string;
+      levelPlaceholder: string;
+      levels: Record<"beginner" | "intermediate" | "advanced" | "unsure", string>;
+      subjectLabel: string;
+      subjectPlaceholder: string;
+      messageLabel: string;
+      messageHint: string;
+      messagePlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      phoneLabel: string;
+      phoneOptionalTag: string;
+      phonePlaceholder: string;
+      submitLabel: string;
+      submittingLabel: string;
+      privacyNotice: string;
+      privacyLinkLabel: string;
+      noscriptNotice: string;
+      successTitle: string;
+      successBody: string;
+      errorGeneric: string;
+      errorRateLimited: string;
+      errorTooFast: string;
+      errorUnavailable: string;
+      errors: {
+        nameRequired: string;
+        nameTooShort: string;
+        nameTooLong: string;
+        themeRequired: string;
+        levelRequired: string;
+        subjectRequired: string;
+        subjectTooShort: string;
+        subjectTooLong: string;
+        messageRequired: string;
+        messageTooShort: string;
+        messageTooLong: string;
+        emailRequired: string;
+        emailInvalid: string;
+        phoneInvalid: string;
+      };
+    };
   };
   legal: {
     metaTitle: string;
@@ -217,16 +259,74 @@ export const ui: Record<Lang, UiStrings> = {
     },
     contact: {
       metaTitle: "Contact",
-      metaDescription: "Contacter par e-mail, WhatsApp ou Instagram pour les cours de yoga, stages et projets photo.",
+      metaDescription: "Formulaire de contact pour les cours de yoga à Paris, les cours sur Zoom, les stages et les projets photographiques.",
       heading: "Contact",
-      emailLabel: "E-mail",
-      copyEmail: "Copier",
-      copiedEmail: "Copié",
-      instagramLabel: "Instagram",
-      whatsappLabel: "WhatsApp",
-      phoneLabel: "Téléphone",
-      locationLabel: "Localisation",
-      zoomReminderHeading: "Cours Zoom & informations",
+      form: {
+        nameLabel: "Nom",
+        namePlaceholder: "Votre prénom et nom",
+        themeLabel: "Thème",
+        themePlaceholder: "Choisir un thème…",
+        themes: {
+          studio_classes: "Cours collectifs à Paris",
+          zoom_classes: "Cours en ligne sur Zoom",
+          private_classes: "Cours privés",
+          workshops: "Stages",
+          photography: "Photographie",
+          other: "Autre",
+        },
+        levelLabel: "Niveau",
+        levelPlaceholder: "Choisir votre niveau…",
+        levels: {
+          beginner: "Débutant·e",
+          intermediate: "Intermédiaire",
+          advanced: "Avancé·e",
+          unsure: "Je ne sais pas",
+        },
+        subjectLabel: "Sujet",
+        subjectPlaceholder: "Ex. Demande de lien Zoom, cours d'essai…",
+        messageLabel: "Message",
+        messageHint:
+          "N'hésitez pas à indiquer toute information utile (âge avancé, contraintes médicales ou blessures, disponibilités…).",
+        messagePlaceholder: "Écrivez votre message ici…",
+        emailLabel: "Adresse e-mail",
+        emailPlaceholder: "prenom@exemple.fr",
+        phoneLabel: "Téléphone",
+        phoneOptionalTag: "optionnel",
+        phonePlaceholder: "+33 6 …",
+        submitLabel: "Envoyer le message",
+        submittingLabel: "Envoi en cours…",
+        privacyNotice:
+          "Vos informations sont utilisées uniquement pour répondre à votre message et ne sont jamais partagées ni revendues.",
+        privacyLinkLabel: "Mentions légales",
+        noscriptNotice:
+          "JavaScript doit être activé pour envoyer un message via ce formulaire sécurisé.",
+        successTitle: "Message envoyé",
+        successBody: "Merci pour votre message. Je vous répondrai dès que possible par e-mail.",
+        errorGeneric:
+          "Une erreur est survenue lors de l'envoi. Merci de réessayer dans quelques instants.",
+        errorRateLimited:
+          "Un message vient déjà d'être envoyé récemment. Merci de patienter une minute avant de réessayer.",
+        errorTooFast:
+          "L'envoi a semblé trop rapide. Vérifiez vos informations puis réessayez dans un instant.",
+        errorUnavailable:
+          "Le service d'envoi du formulaire n'est pas encore activé sur cet environnement d'aperçu.",
+        errors: {
+          nameRequired: "Merci d'indiquer votre nom.",
+          nameTooShort: "Votre nom doit contenir au moins 2 caractères.",
+          nameTooLong: "Votre nom ne doit pas dépasser 100 caractères.",
+          themeRequired: "Merci de choisir un thème.",
+          levelRequired: "Merci d'indiquer votre niveau de pratique.",
+          subjectRequired: "Merci d'indiquer un sujet.",
+          subjectTooShort: "Le sujet doit contenir au moins 3 caractères.",
+          subjectTooLong: "Le sujet ne doit pas dépasser 150 caractères.",
+          messageRequired: "Merci d'écrire votre message.",
+          messageTooShort: "Votre message doit contenir au moins 10 caractères.",
+          messageTooLong: "Votre message ne doit pas dépasser 3 000 caractères.",
+          emailRequired: "Merci d'indiquer votre adresse e-mail.",
+          emailInvalid: "Merci de saisir une adresse e-mail valide (ex. prenom@exemple.fr).",
+          phoneInvalid: "Merci de saisir un numéro de téléphone valide ou de laisser ce champ vide.",
+        },
+      },
     },
     legal: {
       metaTitle: "Mentions légales",
@@ -341,16 +441,74 @@ export const ui: Record<Lang, UiStrings> = {
     },
     contact: {
       metaTitle: "Contact",
-      metaDescription: "Reach out by email, WhatsApp, or Instagram for yoga classes, workshops, and photography.",
+      metaDescription: "Contact form for Paris yoga classes, live Zoom sessions, workshops, and photography inquiries.",
       heading: "Contact",
-      emailLabel: "Email",
-      copyEmail: "Copy",
-      copiedEmail: "Copied",
-      instagramLabel: "Instagram",
-      whatsappLabel: "WhatsApp",
-      phoneLabel: "Phone",
-      locationLabel: "Location",
-      zoomReminderHeading: "Zoom classes & inquiries",
+      form: {
+        nameLabel: "Name",
+        namePlaceholder: "Your full name",
+        themeLabel: "Topic",
+        themePlaceholder: "Select a topic…",
+        themes: {
+          studio_classes: "Paris group classes",
+          zoom_classes: "Live Zoom classes",
+          private_classes: "Private sessions",
+          workshops: "Workshops",
+          photography: "Photography",
+          other: "Other",
+        },
+        levelLabel: "Level",
+        levelPlaceholder: "Select your level…",
+        levels: {
+          beginner: "Beginner",
+          intermediate: "Intermediate",
+          advanced: "Advanced",
+          unsure: "Not sure",
+        },
+        subjectLabel: "Subject",
+        subjectPlaceholder: "e.g. Zoom link request, trial class…",
+        messageLabel: "Message",
+        messageHint:
+          "Feel free to mention any helpful information (older age, medical constraints or injuries, availability…).",
+        messagePlaceholder: "Write your message here…",
+        emailLabel: "Email address",
+        emailPlaceholder: "name@example.com",
+        phoneLabel: "Phone number",
+        phoneOptionalTag: "optional",
+        phonePlaceholder: "+33 6 …",
+        submitLabel: "Send message",
+        submittingLabel: "Sending…",
+        privacyNotice:
+          "Your details are used solely to reply to your message and are never shared or sold.",
+        privacyLinkLabel: "Legal notice",
+        noscriptNotice:
+          "JavaScript must be enabled to send a message through this private contact form.",
+        successTitle: "Message sent",
+        successBody: "Thank you for your message. I will reply by email as soon as possible.",
+        errorGeneric:
+          "Something went wrong while sending your message. Please try again in a moment.",
+        errorRateLimited:
+          "A message was just sent recently. Please wait one minute before trying again.",
+        errorTooFast:
+          "The submission appeared too quick. Please check your details and try again in a moment.",
+        errorUnavailable:
+          "Contact form delivery is not enabled yet on this preview environment.",
+        errors: {
+          nameRequired: "Please enter your name.",
+          nameTooShort: "Your name must be at least 2 characters long.",
+          nameTooLong: "Your name must be 100 characters or fewer.",
+          themeRequired: "Please choose a topic.",
+          levelRequired: "Please select your practice level.",
+          subjectRequired: "Please enter a subject.",
+          subjectTooShort: "The subject must be at least 3 characters long.",
+          subjectTooLong: "The subject must be 150 characters or fewer.",
+          messageRequired: "Please enter your message.",
+          messageTooShort: "Your message must be at least 10 characters long.",
+          messageTooLong: "Your message must be 3,000 characters or fewer.",
+          emailRequired: "Please enter your email address.",
+          emailInvalid: "Please enter a valid email address (e.g. name@example.com).",
+          phoneInvalid: "Please enter a valid phone number or leave this field blank.",
+        },
+      },
     },
     legal: {
       metaTitle: "Legal Notice",

@@ -13,6 +13,7 @@ This directory records the key architectural decisions made for the Parisian Yog
 | [0005](./0005-zero-gcp-apps-script-drive-bridge.md) | Zero-GCP Google Apps Script read-only Drive bridge (`--mode apps-script`) | Accepted | 2026-12-07 |
 | [0006](./0006-optional-iyengar-page-and-yoga-first-modern-design.md) | Optional Drive-toggled Iyengar Yoga page, yoga-first hierarchy & modern sans-serif palette | Accepted | 2026-12-07 |
 | [0007](./0007-single-mobile-first-album-captions-doc.md) | Single mobile-first Google Doc method (`description` + numbered `[LEGENDES]`) for album text & photo captions | Accepted | 2026-12-07 |
+| [0008](./0008-private-contact-form-apps-script.md) | Private bilingual contact form via standalone Google Apps Script (`MailApp`) with zero exposed coordinates | Accepted | 2026-12-10 |
 
 ## Authoring a New ADR
 

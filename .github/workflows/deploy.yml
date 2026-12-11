@@ -49,7 +49,7 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      - name: Run JS routing tests
+      - name: Run JS routing & contact form tests
         run: npm run test:js
 
       - name: Sync content & optimize photography from Google Drive
@@ -76,6 +76,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
           CUSTOM_BASE_PATH: ${{ vars.BASE_PATH }}
+          PUBLIC_CONTACT_FORM_URL: ${{ vars.CONTACT_FORM_URL }}
         run: |
           export BASE_PATH="${CUSTOM_BASE_PATH:-/${GITHUB_REPOSITORY#*/}}"
           npm run build
