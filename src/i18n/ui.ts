@@ -33,6 +33,7 @@ export interface UiStrings {
     aboutTeaserLink: string;
     featuredPhotosEyebrow: string;
     featuredPhotosHeading: string;
+    featuredPhotosIntro: string;
     viewAllAlbums: string;
   };
   yoga: {
@@ -88,6 +89,10 @@ export interface UiStrings {
     heading: string;
     ctaYoga: string;
     ctaContact: string;
+    hobbyEyebrow: string;
+    hobbyHeading: string;
+    hobbyBody: string;
+    hobbyLink: string;
   };
   contact: {
     metaTitle: string;
@@ -99,7 +104,7 @@ export interface UiStrings {
       themeLabel: string;
       themePlaceholder: string;
       themes: Record<
-        "studio_classes" | "zoom_classes" | "private_classes" | "workshops" | "photography" | "other",
+        "studio_classes" | "zoom_classes" | "private_classes" | "workshops" | "other",
         string
       >;
       levelLabel: string;
@@ -164,8 +169,8 @@ export const ui: Record<Lang, UiStrings> = {
       home: "Accueil",
       yoga: "Cours de yoga",
       iyengar: "Yoga Iyengar",
-      gallery: "Photographie",
-      about: "À propos",
+      gallery: "Carnet photo",
+      about: "Me connaître",
       contact: "Contact",
       legal: "Mentions légales",
     },
@@ -173,28 +178,29 @@ export const ui: Record<Lang, UiStrings> = {
     langMenuAria: "Choisir la langue",
     home: {
       metaTitle: "Accueil",
-      metaDescription: "Enseignement du yoga à Paris (en salle, sur Zoom, séances privées et stages) et carnet photographique.",
+      metaDescription: "Cours de Yoga Iyengar à Paris (en salle, sur Zoom tous niveaux et 65+, séances privées et stages) et carnet photo personnel.",
       ctaYoga: "Voir les cours de yoga",
       ctaIyengar: "Découvrir le Yoga Iyengar",
-      ctaAbout: "Mon parcours",
+      ctaAbout: "Me connaître",
       yogaSectionEyebrow: "Enseignement",
       yogaSectionHeading: "Cours de yoga à Paris, en ligne & privés",
       yogaSectionLink: "Tous les horaires & infos",
       iyengarCardEyebrow: "Méthode",
       iyengarCardHeading: "Qu'est-ce que le Yoga Iyengar ?",
       iyengarCardLink: "Lire la présentation",
-      aboutTeaserLabel: "Parcours",
-      aboutTeaserHeading: "Une pédagogie claire, vivante et accessible",
-      aboutTeaserLink: "En savoir plus",
-      featuredPhotosEyebrow: "Carnet visuel",
-      featuredPhotosHeading: "Photographie",
-      viewAllAlbums: "Voir tous les albums",
+      aboutTeaserLabel: "Me connaître",
+      aboutTeaserHeading: "Une pratique précise, joyeuse et humaine",
+      aboutTeaserLink: "Faire connaissance",
+      featuredPhotosEyebrow: "Hors du tapis",
+      featuredPhotosHeading: "Carnet photo",
+      featuredPhotosIntro: "En dehors des cours, j'aime marcher appareil en main dans les jardins de Paris et en voyage. Je partage ici quelques photos personnelles, simplement pour le plaisir du regard.",
+      viewAllAlbums: "Ouvrir le carnet photo",
     },
     yoga: {
       metaTitle: "Cours de Yoga",
       metaDescription: "Horaires des cours de yoga en salle à Paris, séances en direct sur Zoom et cours privés.",
       heading: "Cours de yoga",
-      intro: "Des cours pensés pour chaque corps et chaque niveau — en salle à Paris, en direct sur Zoom ou en séance individuelle.",
+      intro: "Des cours pensés pour chaque corps et chaque âge, en salle à Paris, en direct sur Zoom ou en séance individuelle.",
       iyengarBannerEyebrow: "La méthode",
       iyengarBannerText: "Envie d'en savoir plus sur la précision, les supports et l'esprit du Yoga Iyengar ?",
       iyengarBannerLink: "Découvrir le Yoga Iyengar",
@@ -232,17 +238,17 @@ export const ui: Record<Lang, UiStrings> = {
       ctaContact: "Poser une question",
     },
     gallery: {
-      metaTitle: "Photographie",
-      metaDescription: "Carnet photographique et séries personnelles — Paris et voyages.",
-      heading: "Photographie",
-      intro: "Un carnet visuel en marge de l'enseignement : lumière naturelle, lieux calmes et instants choisis.",
-      photoSingular: "photographie",
-      photoPlural: "photographies",
-      emptyAlbums: "De nouvelles séries seront bientôt publiées.",
-      openAlbum: "Ouvrir l'album",
+      metaTitle: "Carnet photo",
+      metaDescription: "Carnet photo personnel : promenades dans les jardins de Paris, lumière naturelle et instants choisis.",
+      heading: "Carnet photo",
+      intro: "La photographie est un loisir qui m'accompagne en marge des cours. Au fil de mes promenades à Paris et en voyage, j'aime prendre le temps d'observer les arbres, les statues, la lumière et les instants calmes.",
+      photoSingular: "photo",
+      photoPlural: "photos",
+      emptyAlbums: "De nouveaux albums personnels seront bientôt partagés ici.",
+      openAlbum: "Feuilleter l'album",
     },
     album: {
-      backToGallery: "Toutes les séries",
+      backToGallery: "Retour au carnet photo",
       emptyPhotos: "Cet album ne contient pas encore de photographies.",
       openPhotoAria: "Agrandir la photographie",
       lightboxClose: "Fermer",
@@ -251,15 +257,19 @@ export const ui: Record<Lang, UiStrings> = {
       photoLabel: "Photo",
     },
     about: {
-      metaTitle: "À propos",
-      metaDescription: "Parcours d'enseignement du yoga et regard photographique à Paris.",
-      heading: "À propos",
+      metaTitle: "Me connaître",
+      metaDescription: "Mon parcours dans le Yoga Iyengar à Paris, ma façon d'enseigner et mon goût pour la photographie en dehors des cours.",
+      heading: "Me connaître",
       ctaYoga: "Voir les cours de yoga",
-      ctaContact: "Prendre contact",
+      ctaContact: "M'écrire",
+      hobbyEyebrow: "Hors du tapis",
+      hobbyHeading: "Un œil curieux, appareil en main",
+      hobbyBody: "En dehors des cours de yoga, je prends plaisir à photographier ce qui retient mon attention en promenade : les feuillages d'automne, les statues des jardins parisiens, la lumière d'un matin calme. Ce carnet photo est un jardin secret que je partage ici pour laisser voir aussi qui je suis en dehors de l'enseignement.",
+      hobbyLink: "Feuilleter mon carnet photo",
     },
     contact: {
       metaTitle: "Contact",
-      metaDescription: "Formulaire de contact pour les cours de yoga à Paris, les cours sur Zoom, les stages et les projets photographiques.",
+      metaDescription: "Formulaire de contact pour les cours de yoga à Paris, les cours sur Zoom, les séances privées et les stages.",
       heading: "Contact",
       form: {
         nameLabel: "Nom",
@@ -271,7 +281,6 @@ export const ui: Record<Lang, UiStrings> = {
           zoom_classes: "Cours en ligne sur Zoom",
           private_classes: "Cours privés",
           workshops: "Stages",
-          photography: "Photographie",
           other: "Autre",
         },
         levelLabel: "Niveau",
@@ -346,8 +355,8 @@ export const ui: Record<Lang, UiStrings> = {
       home: "Home",
       yoga: "Yoga Classes",
       iyengar: "Iyengar Yoga",
-      gallery: "Photography",
-      about: "About",
+      gallery: "Photo Journal",
+      about: "My Story",
       contact: "Contact",
       legal: "Legal",
     },
@@ -355,28 +364,29 @@ export const ui: Record<Lang, UiStrings> = {
     langMenuAria: "Choose language",
     home: {
       metaTitle: "Home",
-      metaDescription: "Yoga teaching in Paris (in-person classes, Zoom, private sessions, workshops) and photography journal.",
+      metaDescription: "Iyengar Yoga classes in Paris (in-person, live Zoom for all levels and 65+, private sessions, workshops) and a personal photo journal.",
       ctaYoga: "Explore yoga classes",
       ctaIyengar: "Discover Iyengar Yoga",
-      ctaAbout: "My background",
+      ctaAbout: "My story",
       yogaSectionEyebrow: "Teaching",
       yogaSectionHeading: "Yoga classes in Paris, online & one-on-one",
       yogaSectionLink: "Full schedule & details",
       iyengarCardEyebrow: "Method",
       iyengarCardHeading: "What is Iyengar Yoga?",
       iyengarCardLink: "Read the introduction",
-      aboutTeaserLabel: "Background",
-      aboutTeaserHeading: "Clear, joyful, and approachable teaching",
-      aboutTeaserLink: "Read more",
-      featuredPhotosEyebrow: "Visual journal",
-      featuredPhotosHeading: "Photography",
-      viewAllAlbums: "View all albums",
+      aboutTeaserLabel: "My story",
+      aboutTeaserHeading: "Precise, joyful, and human teaching",
+      aboutTeaserLink: "Read my story",
+      featuredPhotosEyebrow: "Off the mat",
+      featuredPhotosHeading: "Photo Journal",
+      featuredPhotosIntro: "Outside the studio, I enjoy wandering through Parisian gardens and travels with a camera. A few personal photographs shared simply for the joy of looking.",
+      viewAllAlbums: "Open photo journal",
     },
     yoga: {
       metaTitle: "Yoga Classes",
       metaDescription: "Paris in-person yoga schedule, live Zoom classes, and private sessions.",
       heading: "Yoga classes",
-      intro: "Classes designed for every body and experience level—in person in Paris, live on Zoom, or one-on-one.",
+      intro: "Classes designed for every body and age, in person in Paris, live on Zoom, or one-on-one.",
       iyengarBannerEyebrow: "The method",
       iyengarBannerText: "Curious about alignment, props, and the spirit of Iyengar Yoga?",
       iyengarBannerLink: "Discover Iyengar Yoga",
@@ -414,17 +424,17 @@ export const ui: Record<Lang, UiStrings> = {
       ctaContact: "Ask a question",
     },
     gallery: {
-      metaTitle: "Photography",
-      metaDescription: "Personal photography journal and selected series from Paris and travels.",
-      heading: "Photography",
-      intro: "A visual journal alongside teaching: natural light, quiet places, and unhurried moments.",
-      photoSingular: "photograph",
-      photoPlural: "photographs",
-      emptyAlbums: "New photography series coming soon.",
-      openAlbum: "Open album",
+      metaTitle: "Photo Journal",
+      metaDescription: "Personal photo journal: unhurried walks through Parisian gardens, natural light, and quiet moments.",
+      heading: "Photo Journal",
+      intro: "Photography is a personal hobby I carry alongside teaching. On walks around Paris and during travels, I love pausing for trees, garden statues, morning light, and quiet everyday moments.",
+      photoSingular: "photo",
+      photoPlural: "photos",
+      emptyAlbums: "New personal albums will be shared here soon.",
+      openAlbum: "Browse album",
     },
     album: {
-      backToGallery: "All series",
+      backToGallery: "Back to photo journal",
       emptyPhotos: "This album does not contain any photographs yet.",
       openPhotoAria: "Enlarge photograph",
       lightboxClose: "Close",
@@ -433,15 +443,19 @@ export const ui: Record<Lang, UiStrings> = {
       photoLabel: "Photo",
     },
     about: {
-      metaTitle: "About",
-      metaDescription: "Yoga teaching background and photography practice in Paris.",
-      heading: "About",
+      metaTitle: "My Story",
+      metaDescription: "My journey with Iyengar Yoga in Paris, how I teach, and my personal love for photography off the mat.",
+      heading: "My Story",
       ctaYoga: "View yoga classes",
-      ctaContact: "Get in touch",
+      ctaContact: "Write to me",
+      hobbyEyebrow: "Off the mat",
+      hobbyHeading: "A curious eye, camera in hand",
+      hobbyBody: "Outside of teaching yoga, I enjoy photographing whatever catches my eye on unhurried walks: autumn leaves, quiet statues in Parisian gardens, the light of a calm morning. This photo journal is a personal space I share simply to show another side of who I am beyond the studio.",
+      hobbyLink: "Browse my photo journal",
     },
     contact: {
       metaTitle: "Contact",
-      metaDescription: "Contact form for Paris yoga classes, live Zoom sessions, workshops, and photography inquiries.",
+      metaDescription: "Contact form for Paris yoga classes, live Zoom sessions, private lessons, and workshops.",
       heading: "Contact",
       form: {
         nameLabel: "Name",
@@ -453,7 +467,6 @@ export const ui: Record<Lang, UiStrings> = {
           zoom_classes: "Live Zoom classes",
           private_classes: "Private sessions",
           workshops: "Workshops",
-          photography: "Photography",
           other: "Other",
         },
         levelLabel: "Level",

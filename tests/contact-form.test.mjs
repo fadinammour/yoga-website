@@ -25,7 +25,7 @@ const VALID_YOGA_INPUT = {
   website: "",
 };
 
-test("CONTACT_THEMES, CONTACT_LEVELS, and isYogaTheme define canonical options without senior", () => {
+test("CONTACT_THEMES, CONTACT_LEVELS, and isYogaTheme define canonical options without senior or photography", () => {
   assert.deepEqual(
     CONTACT_THEMES.map((t) => t.id),
     [
@@ -33,7 +33,6 @@ test("CONTACT_THEMES, CONTACT_LEVELS, and isYogaTheme define canonical options w
       "zoom_classes",
       "private_classes",
       "workshops",
-      "photography",
       "other",
     ]
   );
@@ -46,8 +45,8 @@ test("CONTACT_THEMES, CONTACT_LEVELS, and isYogaTheme define canonical options w
   assert.equal(isYogaTheme("zoom_classes"), true);
   assert.equal(isYogaTheme("private_classes"), true);
   assert.equal(isYogaTheme("workshops"), true);
-  assert.equal(isYogaTheme("photography"), false);
   assert.equal(isYogaTheme("other"), false);
+  assert.equal(isYogaTheme("photography"), false);
   assert.equal(isYogaTheme(""), false);
   assert.equal(isYogaTheme("unknown"), false);
 });
@@ -64,28 +63,30 @@ test("validateContactForm accepts valid yoga submission and requires valid level
   const removedSenior = validateContactForm({ ...VALID_YOGA_INPUT, level: "senior" });
   assert.equal(removedSenior.valid, false);
   assert.equal(removedSenior.errors.level, "invalid");
-});
 
-test("non-yoga themes do not require level and buildSubmissionPayload strips stale level", () => {
-  const photoValid = validateContactForm({
+  const removedPhotoTheme = validateContactForm({
     ...VALID_YOGA_INPUT,
     theme: "photography",
     level: "",
   });
-  assert.equal(photoValid.valid, true);
+  assert.equal(removedPhotoTheme.valid, false);
+  assert.equal(removedPhotoTheme.errors.theme, "invalid");
+});
+
+test("non-yoga themes do not require level and buildSubmissionPayload strips stale level", () => {
+  const otherValid = validateContactForm({
+    ...VALID_YOGA_INPUT,
+    theme: "other",
+    level: "",
+  });
+  assert.equal(otherValid.valid, true);
 
   const staleLevelValid = validateContactForm({
     ...VALID_YOGA_INPUT,
-    theme: "photography",
+    theme: "other",
     level: "intermediate",
   });
   assert.equal(staleLevelValid.valid, true);
-
-  const payload = buildSubmissionPayload(
-    { ...VALID_YOGA_INPUT, theme: "photography", level: "intermediate" },
-    { lang: "fr", elapsedMs: 5200 }
-  );
-  assert.equal(payload.level, "");
 
   const otherPayload = buildSubmissionPayload(
     { ...VALID_YOGA_INPUT, theme: "other", level: "advanced" },

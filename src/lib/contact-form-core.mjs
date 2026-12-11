@@ -8,7 +8,6 @@ export const CONTACT_THEMES = Object.freeze([
   Object.freeze({ id: "zoom_classes", yoga: true }),
   Object.freeze({ id: "private_classes", yoga: true }),
   Object.freeze({ id: "workshops", yoga: true }),
-  Object.freeze({ id: "photography", yoga: false }),
   Object.freeze({ id: "other", yoga: false }),
 ]);
 

@@ -7,22 +7,22 @@
       "en": "Camille Laurent"
     },
     "tagline": {
-      "fr": "Professeure de Yoga & Photographe à Paris",
-      "en": "Yoga Teacher & Photographer in Paris"
+      "fr": "Enseignante de Yoga Iyengar® à Paris",
+      "en": "Iyengar® Yoga Teacher in Paris"
     },
     "heroImage": null,
     "portraitImage": null
   },
   "bio": {
     "fr": [
-      "Professeure de yoga indépendante basée à Paris, j'accompagne mes élèves dans une pratique claire, vivante et accessible à chaque étape de la vie.",
+      "Professeure de yoga indépendante à Paris, j'accompagne mes élèves dans une pratique claire, vivante et accessible à chaque étape de la vie.",
       "Mes cours se déroulent en salle à Paris, en direct sur Zoom et en séances individuelles, dans un esprit d'écoute, de précision et de bonne humeur.",
-      "En parallèle de l'enseignement, la photographie accompagne mon regard sur la lumière, le mouvement et le quotidien."
+      "En dehors des cours, la photographie est un loisir personnel que j'aime cultiver en promenade, au fil de la lumière et des instants calmes."
     ],
     "en": [
-      "An independent yoga teacher based in Paris, I guide students through a clear, joyful, and approachable practice suited to every stage of life.",
+      "An independent yoga teacher in Paris, I guide students through a clear, joyful, and approachable practice suited to every stage of life.",
       "I teach in Paris studios, live on Zoom, and in private one-on-one sessions with warmth, precision, and attentiveness.",
-      "Alongside teaching, photography captures my quiet attention to natural light, movement, and everyday stillness."
+      "Outside of teaching, photography is a personal hobby I enjoy on quiet walks, noticing natural light and everyday stillness."
     ]
   },
   "iyengar": {
@@ -107,10 +107,10 @@
     },
     "note": {
       "fr": [
-        "Pour rejoindre un cours, recevoir le lien Zoom, organiser une séance privée ou échanger autour d'un projet photo, écrivez-moi via le formulaire ci-dessous."
+        "Pour rejoindre un cours à Paris, recevoir le lien Zoom, organiser une séance privée ou un stage, écrivez-moi via le formulaire ci-dessous."
       ],
       "en": [
-        "To join a class, request the Zoom link, book a private session, or discuss photography, please write to me using the form below."
+        "To join a class in Paris, request the Zoom link, book a private session, or inquire about workshops, please write to me using the form below."
       ]
     }
   },
@@ -139,10 +139,10 @@
       },
       "description": {
         "fr": [
-          "Une série d'exemple illustrant le carnet photographique. Ajoutez vos dossiers dans Yoga_Site_CMS/Albums/ pour remplacer ces images."
+          "Un album d'exemple illustrant le carnet photo personnel. Ajoutez vos dossiers dans Yoga_Site_CMS/Albums/ pour remplacer ces images."
         ],
         "en": [
-          "A sample series illustrating the photography journal. Add folders inside Yoga_Site_CMS/Albums/ to replace these images."
+          "A sample album illustrating the personal photo journal. Add folders inside Yoga_Site_CMS/Albums/ to replace these images."
         ]
       },
       "coverPhotoId": "sample-photo-1",
