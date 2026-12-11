@@ -277,3 +277,32 @@ Iyengar Yoga emphasizes precision and alignment.
     assert parsed_fr_only["iyengar"].en == ["Pratique progressive et précise."]
 
 
+def test_parse_infos_site_concise_studio_link_formats():
+    raw = """[COURS_STUDIOS]
+Centre de Yoga Iyengar de Paris | 35 avenue Victor Hugo, 75116 Paris | https://centreiyengar-paris.fr/cours-de-yoga/
+BeYoga | https://www.beyoga.fr/fr/cours-de-yoga-paris-14-5-6-nouveaux-yogis
+Lundi | 19h00 | Studio Marais
+"""
+    parsed = parse_infos_site(raw)
+    studios = parsed["studios_fr"]
+    assert len(studios) == 3
+
+    assert studios[0].day == ""
+    assert studios[0].time == ""
+    assert studios[0].studio == "Centre de Yoga Iyengar de Paris"
+    assert studios[0].address == "35 avenue Victor Hugo, 75116 Paris"
+    assert studios[0].url == "https://centreiyengar-paris.fr/cours-de-yoga/"
+
+    assert studios[1].day == ""
+    assert studios[1].time == ""
+    assert studios[1].studio == "BeYoga"
+    assert studios[1].address == ""
+    assert studios[1].url == "https://www.beyoga.fr/fr/cours-de-yoga-paris-14-5-6-nouveaux-yogis"
+
+    assert studios[2].day == "Lundi"
+    assert studios[2].time == "19h00"
+    assert studios[2].studio == "Studio Marais"
+    assert studios[2].url == ""
+
+
+

@@ -45,6 +45,8 @@ export interface UiStrings {
     iyengarBannerText: string;
     iyengarBannerLink: string;
     studiosHeading: string;
+    studiosNote: string;
+    studioEyebrow: string;
     studioWebsite: string;
     zoomEyebrow: string;
     zoomHeading: string;
@@ -104,7 +106,7 @@ export interface UiStrings {
       themeLabel: string;
       themePlaceholder: string;
       themes: Record<
-        "studio_classes" | "zoom_classes" | "private_classes" | "workshops" | "other",
+        "studio_classes" | "zoom_classes" | "private_classes" | "other",
         string
       >;
       levelLabel: string;
@@ -178,13 +180,13 @@ export const ui: Record<Lang, UiStrings> = {
     langMenuAria: "Choisir la langue",
     home: {
       metaTitle: "Accueil",
-      metaDescription: "Cours de Yoga Iyengar à Paris (en salle, sur Zoom tous niveaux et 65+, séances privées et stages) et carnet photo personnel.",
+      metaDescription: "Cours de Yoga Iyengar à Paris (en salle, sur Zoom tous niveaux et 65+, et séances privées) et carnet photo personnel.",
       ctaYoga: "Voir les cours de yoga",
       ctaIyengar: "Découvrir le Yoga Iyengar",
       ctaAbout: "Me connaître",
       yogaSectionEyebrow: "Enseignement",
       yogaSectionHeading: "Cours de yoga à Paris, en ligne & privés",
-      yogaSectionLink: "Tous les horaires & infos",
+      yogaSectionLink: "Tous les cours & infos",
       iyengarCardEyebrow: "Méthode",
       iyengarCardHeading: "Qu'est-ce que le Yoga Iyengar ?",
       iyengarCardLink: "Lire la présentation",
@@ -198,20 +200,22 @@ export const ui: Record<Lang, UiStrings> = {
     },
     yoga: {
       metaTitle: "Cours de Yoga",
-      metaDescription: "Horaires des cours de yoga en salle à Paris, séances en direct sur Zoom et cours privés.",
+      metaDescription: "Cours collectifs de Yoga Iyengar en salle à Paris, séances en direct sur Zoom et cours privés.",
       heading: "Cours de yoga",
       intro: "Des cours pensés pour chaque corps et chaque âge, en salle à Paris, en direct sur Zoom ou en séance individuelle.",
       iyengarBannerEyebrow: "La méthode",
       iyengarBannerText: "Envie d'en savoir plus sur la précision, les supports et l'esprit du Yoga Iyengar ?",
       iyengarBannerLink: "Découvrir le Yoga Iyengar",
-      studiosHeading: "Cours collectifs en salle",
-      studioWebsite: "Infos",
+      studiosHeading: "Cours collectifs en salle à Paris",
+      studiosNote: "Les horaires, niveaux et inscriptions sont tenus à jour directement sur le site de chaque studio.",
+      studioEyebrow: "En salle · Paris",
+      studioWebsite: "Cours & horaires",
       zoomEyebrow: "En ligne",
       zoomHeading: "Cours sur Zoom",
       privateEyebrow: "Sur mesure · Paris",
       privateHeading: "Cours privés",
       bookCta: "Me contacter pour rejoindre un cours ou recevoir le lien Zoom",
-      emptySchedule: "Les horaires seront bientôt mis à jour.",
+      emptySchedule: "Les informations sur les cours en salle seront bientôt mises à jour.",
     },
     iyengar: {
       metaTitle: "Le Yoga Iyengar",
@@ -234,7 +238,7 @@ export const ui: Record<Lang, UiStrings> = {
           detail: "Un séquençage réfléchi des postures et du souffle qui cultive énergie, clarté mentale et plénitude.",
         },
       ],
-      ctaClasses: "Voir les horaires des cours",
+      ctaClasses: "Voir les cours de yoga",
       ctaContact: "Poser une question",
     },
     gallery: {
@@ -269,7 +273,7 @@ export const ui: Record<Lang, UiStrings> = {
     },
     contact: {
       metaTitle: "Contact",
-      metaDescription: "Formulaire de contact pour les cours de yoga à Paris, les cours sur Zoom, les séances privées et les stages.",
+      metaDescription: "Formulaire de contact pour les cours de yoga à Paris, les cours sur Zoom et les séances privées.",
       heading: "Contact",
       form: {
         nameLabel: "Nom",
@@ -280,7 +284,6 @@ export const ui: Record<Lang, UiStrings> = {
           studio_classes: "Cours collectifs à Paris",
           zoom_classes: "Cours en ligne sur Zoom",
           private_classes: "Cours privés",
-          workshops: "Stages",
           other: "Autre",
         },
         levelLabel: "Niveau",
@@ -364,13 +367,13 @@ export const ui: Record<Lang, UiStrings> = {
     langMenuAria: "Choose language",
     home: {
       metaTitle: "Home",
-      metaDescription: "Iyengar Yoga classes in Paris (in-person, live Zoom for all levels and 65+, private sessions, workshops) and a personal photo journal.",
+      metaDescription: "Iyengar Yoga classes in Paris (in-person, live Zoom for all levels and 65+, and private sessions) and a personal photo journal.",
       ctaYoga: "Explore yoga classes",
       ctaIyengar: "Discover Iyengar Yoga",
       ctaAbout: "My story",
       yogaSectionEyebrow: "Teaching",
       yogaSectionHeading: "Yoga classes in Paris, online & one-on-one",
-      yogaSectionLink: "Full schedule & details",
+      yogaSectionLink: "All classes & details",
       iyengarCardEyebrow: "Method",
       iyengarCardHeading: "What is Iyengar Yoga?",
       iyengarCardLink: "Read the introduction",
@@ -384,20 +387,22 @@ export const ui: Record<Lang, UiStrings> = {
     },
     yoga: {
       metaTitle: "Yoga Classes",
-      metaDescription: "Paris in-person yoga schedule, live Zoom classes, and private sessions.",
+      metaDescription: "In-person Iyengar Yoga classes in Paris studios, live Zoom classes, and private sessions.",
       heading: "Yoga classes",
       intro: "Classes designed for every body and age, in person in Paris, live on Zoom, or one-on-one.",
       iyengarBannerEyebrow: "The method",
       iyengarBannerText: "Curious about alignment, props, and the spirit of Iyengar Yoga?",
       iyengarBannerLink: "Discover Iyengar Yoga",
-      studiosHeading: "In-person classes",
-      studioWebsite: "Details",
+      studiosHeading: "In-person classes in Paris",
+      studiosNote: "Schedules, levels, and bookings are kept up to date directly on each studio's website.",
+      studioEyebrow: "In studio · Paris",
+      studioWebsite: "Classes & schedule",
       zoomEyebrow: "Online",
       zoomHeading: "Zoom classes",
       privateEyebrow: "1-on-1 · Paris",
       privateHeading: "Private sessions",
       bookCta: "Get in touch to join a class or request the Zoom link",
-      emptySchedule: "Class schedule will be updated shortly.",
+      emptySchedule: "In-person studio details will be updated shortly.",
     },
     iyengar: {
       metaTitle: "Iyengar Yoga",
@@ -420,7 +425,7 @@ export const ui: Record<Lang, UiStrings> = {
           detail: "Thoughtful sequencing of postures and breathwork to nurture calm energy and mental clarity.",
         },
       ],
-      ctaClasses: "View class schedule",
+      ctaClasses: "View yoga classes",
       ctaContact: "Ask a question",
     },
     gallery: {
@@ -455,7 +460,7 @@ export const ui: Record<Lang, UiStrings> = {
     },
     contact: {
       metaTitle: "Contact",
-      metaDescription: "Contact form for Paris yoga classes, live Zoom sessions, private lessons, and workshops.",
+      metaDescription: "Contact form for Paris yoga classes, live Zoom sessions, and private lessons.",
       heading: "Contact",
       form: {
         nameLabel: "Name",
@@ -466,7 +471,6 @@ export const ui: Record<Lang, UiStrings> = {
           studio_classes: "Paris group classes",
           zoom_classes: "Live Zoom classes",
           private_classes: "Private sessions",
-          workshops: "Workshops",
           other: "Other",
         },
         levelLabel: "Level",
