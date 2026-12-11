@@ -90,15 +90,26 @@ function jsonResponse_(obj) {
   );
 }
 
+function asString_(value) {
+  return value === undefined || value === null ? "" : String(value);
+}
+
 function sanitizeSingleLine_(value) {
-  return String(value === undefined || value === null ? "" : value)
+  return asString_(value)
     .replace(/[\r\n]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
+function validateTextLength_(value, min, max) {
+  if (!value) return "required";
+  if (value.length < min) return "too_short";
+  if (value.length > max) return "too_long";
+  return null;
+}
+
 function isValidEmail_(value) {
-  const raw = String(value === undefined || value === null ? "" : value);
+  const raw = asString_(value);
   if (/[\r\n]/.test(raw)) return false;
   const trimmed = raw.trim();
   if (!trimmed || trimmed.length > LIMITS_.emailMax) return false;
@@ -121,7 +132,7 @@ function isValidEmail_(value) {
 }
 
 function isValidOptionalPhone_(value) {
-  const raw = String(value === undefined || value === null ? "" : value);
+  const raw = asString_(value);
   if (/[\r\n]/.test(raw)) return false;
   const trimmed = raw.trim();
   if (!trimmed) return true;
@@ -135,15 +146,10 @@ function validatePayload_(data) {
   const fields = {};
 
   const name = sanitizeSingleLine_(data.name);
-  if (!name) {
-    fields.name = "required";
-  } else if (name.length < LIMITS_.nameMin) {
-    fields.name = "too_short";
-  } else if (name.length > LIMITS_.nameMax) {
-    fields.name = "too_long";
-  }
+  const nameError = validateTextLength_(name, LIMITS_.nameMin, LIMITS_.nameMax);
+  if (nameError) fields.name = nameError;
 
-  const theme = String(data.theme || "").trim();
+  const theme = asString_(data.theme).trim();
   const themeEntry = Object.prototype.hasOwnProperty.call(THEME_CONFIG_, theme)
     ? THEME_CONFIG_[theme]
     : null;
@@ -155,7 +161,7 @@ function validatePayload_(data) {
 
   let level = "";
   if (themeEntry && themeEntry.yoga) {
-    level = String(data.level || "").trim();
+    level = asString_(data.level).trim();
     if (!level) {
       fields.level = "required";
     } else if (!Object.prototype.hasOwnProperty.call(LEVEL_CONFIG_, level)) {
@@ -164,24 +170,14 @@ function validatePayload_(data) {
   }
 
   const subject = sanitizeSingleLine_(data.subject);
-  if (!subject) {
-    fields.subject = "required";
-  } else if (subject.length < LIMITS_.subjectMin) {
-    fields.subject = "too_short";
-  } else if (subject.length > LIMITS_.subjectMax) {
-    fields.subject = "too_long";
-  }
+  const subjectError = validateTextLength_(subject, LIMITS_.subjectMin, LIMITS_.subjectMax);
+  if (subjectError) fields.subject = subjectError;
 
-  const message = String(data.message === undefined || data.message === null ? "" : data.message).trim();
-  if (!message) {
-    fields.message = "required";
-  } else if (message.length < LIMITS_.messageMin) {
-    fields.message = "too_short";
-  } else if (message.length > LIMITS_.messageMax) {
-    fields.message = "too_long";
-  }
+  const message = asString_(data.message).trim();
+  const messageError = validateTextLength_(message, LIMITS_.messageMin, LIMITS_.messageMax);
+  if (messageError) fields.message = messageError;
 
-  const emailRaw = String(data.email === undefined || data.email === null ? "" : data.email);
+  const emailRaw = asString_(data.email);
   const emailTrimmed = emailRaw.trim();
   if (!emailTrimmed) {
     fields.email = "required";

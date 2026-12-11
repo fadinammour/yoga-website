@@ -19,6 +19,16 @@ export const CONTACT_LEVELS = Object.freeze([
   Object.freeze({ id: "unsure" }),
 ]);
 
+export const ALL_FIELD_NAMES = Object.freeze([
+  "name",
+  "theme",
+  "level",
+  "subject",
+  "message",
+  "email",
+  "phone",
+]);
+
 export const CONTACT_LIMITS = Object.freeze({
   nameMin: 2,
   nameMax: 100,
@@ -41,6 +51,13 @@ const DOMAIN_LABEL_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
 const TLD_RE = /^(?:[A-Za-z]{2,}|xn--[A-Za-z0-9-]{2,})$/;
 const PHONE_CHARS_RE = /^[+\d\s().-]+$/;
 
+function validateTextLength(value, min, max) {
+  if (!value) return "required";
+  if (value.length < min) return "too_short";
+  if (value.length > max) return "too_long";
+  return null;
+}
+
 export function isYogaTheme(theme) {
   const entry = THEME_MAP.get(String(theme ?? "").trim());
   return Boolean(entry && entry.yoga);
@@ -48,8 +65,8 @@ export function isYogaTheme(theme) {
 
 export function getVisibleFieldNames(theme) {
   return isYogaTheme(theme)
-    ? ["name", "theme", "level", "subject", "message", "email", "phone"]
-    : ["name", "theme", "subject", "message", "email", "phone"];
+    ? [...ALL_FIELD_NAMES]
+    : ALL_FIELD_NAMES.filter((field) => field !== "level");
 }
 
 export function sanitizeSingleLine(value) {
@@ -96,14 +113,12 @@ export function isValidOptionalPhone(phone) {
 export function validateContactForm(input = {}) {
   const errors = {};
 
-  const name = sanitizeSingleLine(input.name);
-  if (!name) {
-    errors.name = "required";
-  } else if (name.length < CONTACT_LIMITS.nameMin) {
-    errors.name = "too_short";
-  } else if (name.length > CONTACT_LIMITS.nameMax) {
-    errors.name = "too_long";
-  }
+  const nameError = validateTextLength(
+    sanitizeSingleLine(input.name),
+    CONTACT_LIMITS.nameMin,
+    CONTACT_LIMITS.nameMax
+  );
+  if (nameError) errors.name = nameError;
 
   const theme = String(input.theme ?? "").trim();
   if (!theme) {
@@ -121,23 +136,19 @@ export function validateContactForm(input = {}) {
     }
   }
 
-  const subject = sanitizeSingleLine(input.subject);
-  if (!subject) {
-    errors.subject = "required";
-  } else if (subject.length < CONTACT_LIMITS.subjectMin) {
-    errors.subject = "too_short";
-  } else if (subject.length > CONTACT_LIMITS.subjectMax) {
-    errors.subject = "too_long";
-  }
+  const subjectError = validateTextLength(
+    sanitizeSingleLine(input.subject),
+    CONTACT_LIMITS.subjectMin,
+    CONTACT_LIMITS.subjectMax
+  );
+  if (subjectError) errors.subject = subjectError;
 
-  const message = String(input.message ?? "").trim();
-  if (!message) {
-    errors.message = "required";
-  } else if (message.length < CONTACT_LIMITS.messageMin) {
-    errors.message = "too_short";
-  } else if (message.length > CONTACT_LIMITS.messageMax) {
-    errors.message = "too_long";
-  }
+  const messageError = validateTextLength(
+    String(input.message ?? "").trim(),
+    CONTACT_LIMITS.messageMin,
+    CONTACT_LIMITS.messageMax
+  );
+  if (messageError) errors.message = messageError;
 
   const emailRaw = String(input.email ?? "");
   const emailTrimmed = emailRaw.trim();
