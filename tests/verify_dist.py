@@ -194,10 +194,12 @@ def test_contact_pages_have_private_form_and_zero_direct_coords():
             "zoom_classes",
             "private_classes",
             "workshops",
-            "photography",
             "other",
         ):
             assert f'value="{theme_id}"' in html, f"Missing theme option {theme_id} in {label}"
+        assert 'value="photography"' not in html, (
+            f"Removed commercial photography theme option still present in {label}"
+        )
 
         for level_id in ("beginner", "intermediate", "advanced", "unsure"):
             assert f'value="{level_id}"' in html, f"Missing level option {level_id} in {label}"
