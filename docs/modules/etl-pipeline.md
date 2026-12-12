@@ -40,7 +40,7 @@ Synchronizes website text and photography from the read-only `Yoga_Site_CMS/` Go
 ### 2. Image Optimization (`scripts/image_processor.py`)
 - Registers `pillow-heif` lazily if installed so native iPhone `.heic`/`.heif` uploads decode cleanly.
 - Applies `ImageOps.exif_transpose()` before resizing so smartphone portrait photos retain vertical orientation.
-- Composites transparent images (`RGBA`/`LA`/palette transparency) onto warm canvas `#FCFBF8`.
+- Composites transparent images (`RGBA`/`LA`/palette transparency) onto linen-alabaster canvas `#FAF9F5` (with editorial placeholder cards using Parisian limestone `#F2EFE9`).
 - Emits downscale-only WebP variants at target widths `(480, 960, 1600)` (plus native width if between thresholds or `< 480px`), never upscaling.
 - Emits relative paths (`media/<album-slug>/<id>-<w>w.webp` or `media/site/<role>-<w>w.webp`) without leading slashes so Astro's `withBase()` joins them safely.
 - Raises `ImageProcessingError` on unreadable/corrupt binaries; `sync_from_source` logs a warning to `stderr` and skips only the corrupt file.
