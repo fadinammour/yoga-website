@@ -2,10 +2,17 @@ import type { ImageVariant, Lang, RouteKey } from "./types";
 import {
   buildSrcSet as rawBuildSrcSet,
   getAlternatePath as rawGetAlternatePath,
+  getContactPath as rawGetContactPath,
   getLocalizedPath as rawGetLocalizedPath,
   toAbsoluteUrl as rawToAbsoluteUrl,
   withBase as rawWithBase,
 } from "./url-core.mjs";
+
+export type ContactThemeId =
+  | "studio_classes"
+  | "zoom_classes"
+  | "private_classes"
+  | "other";
 
 const DEFAULT_BASE = import.meta.env.BASE_URL || "/";
 
@@ -29,6 +36,14 @@ export function getAlternatePath(
   base: string = DEFAULT_BASE
 ): string {
   return rawGetAlternatePath(lang, route, slug, base);
+}
+
+export function getContactPath(
+  lang: Lang,
+  theme?: ContactThemeId,
+  base: string = DEFAULT_BASE
+): string {
+  return rawGetContactPath(lang, theme, base);
 }
 
 export function buildSrcSet(

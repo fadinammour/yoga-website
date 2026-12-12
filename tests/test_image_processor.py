@@ -138,3 +138,20 @@ def test_generate_placeholder_image_renders_editorial_webp_with_text(tmp_path: P
     with Image.open(rendered) as im:
         colors = im.getcolors(maxcolors=100000)
         assert colors is None or len(colors) > 2
+
+
+def test_canvas_and_placeholder_palette_matches_pierre_et_mousse_tokens():
+    from scripts.image_processor import (
+        CANVAS_BG_RGB,
+        PLACEHOLDER_BORDER_RGB,
+        PLACEHOLDER_INK_RGB,
+        PLACEHOLDER_MUTED_RGB,
+        PLACEHOLDER_SURFACE_RGB,
+    )
+
+    assert CANVAS_BG_RGB == (250, 249, 245)  # #FAF9F5
+    assert PLACEHOLDER_SURFACE_RGB == (242, 239, 233)  # #F2EFE9
+    assert PLACEHOLDER_BORDER_RGB == (226, 221, 212)  # #E2DDD4
+    assert PLACEHOLDER_INK_RGB == (29, 33, 30)  # #1D211E
+    assert PLACEHOLDER_MUTED_RGB == (82, 90, 84)  # #525A54
+

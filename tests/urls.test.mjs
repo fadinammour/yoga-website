@@ -4,6 +4,7 @@ import {
   withBase,
   getLocalizedPath,
   getAlternatePath,
+  getContactPath,
   buildSrcSet,
 } from "../src/lib/url-core.mjs";
 
@@ -50,6 +51,25 @@ test("getLocalizedPath and getAlternatePath map FR <-> EN routes including album
   assert.equal(
     getAlternatePath("fr", "iyengar", undefined, "/yoga-website"),
     "/yoga-website/en/iyengar-yoga/"
+  );
+});
+
+test("getContactPath preserves trailing slash and base path before theme query parameter", () => {
+  assert.equal(
+    getContactPath("fr", "zoom_classes", "/yoga-website"),
+    "/yoga-website/fr/contact/?theme=zoom_classes"
+  );
+  assert.equal(
+    getContactPath("en", "private_classes", "/"),
+    "/en/contact/?theme=private_classes"
+  );
+  assert.equal(
+    getContactPath("fr", undefined, "/yoga-website"),
+    "/yoga-website/fr/contact/"
+  );
+  assert.equal(
+    getContactPath("fr", "   ", "/yoga-website"),
+    "/yoga-website/fr/contact/"
   );
 });
 

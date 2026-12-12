@@ -47,17 +47,8 @@ const paragraphs = getIyengarParagraphs(content, lang);
     </h2>
     <div class="grid md:grid-cols-3 gap-6">
       {
-        t.iyengar.pillars.map((pillar, idx) => (
-          <article
-            class:list={[
-              "p-7",
-              idx === 0
-                ? "surface-accent"
-                : idx === 1
-                  ? "surface-warm"
-                  : "surface-card",
-            ]}
-          >
+        t.iyengar.pillars.map((pillar) => (
+          <article class="surface-elevated p-7 sm:p-8">
             <h3 class="text-lg font-semibold text-[var(--color-ink)]">
               {pillar.title}
             </h3>

@@ -1,6 +1,6 @@
 # ADR-0006: Optional Drive-Toggled Iyengar Yoga Page, Yoga-First Hierarchy & Modern Sans-Serif Palette
 
-**Status:** Accepted  
+**Status:** Accepted (palette and class hierarchy refined by [ADR-0009](./0009-calm-nature-design-and-zoom-private-priority.md))  
 **Date:** 2026-12-07
 
 ## Context

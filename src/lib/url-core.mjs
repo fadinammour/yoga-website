@@ -68,6 +68,21 @@ export function getAlternatePath(lang, route, slug, base = "/") {
 }
 
 /**
+ * Return the localized contact page URL with an optional pre-selected theme query parameter.
+ * @param {"fr"|"en"} lang
+ * @param {"studio_classes"|"zoom_classes"|"private_classes"|"other"} [theme]
+ * @param {string} [base]
+ * @returns {string}
+ */
+export function getContactPath(lang, theme, base = "/") {
+  const baseContact = getLocalizedPath(lang, "contact", undefined, base);
+  const trimmedTheme = String(theme ?? "").trim();
+  return trimmedTheme
+    ? `${baseContact}?theme=${encodeURIComponent(trimmedTheme)}`
+    : baseContact;
+}
+
+/**
  * Build a responsive `srcset` string from processed WebP variants.
  * @param {Array<{width: number, height: number, path: string}>} variants
  * @param {string} [base]

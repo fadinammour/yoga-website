@@ -61,6 +61,12 @@ export function isYogaTheme(theme) {
   return Boolean(entry && entry.yoga);
 }
 
+export function resolvePreselectedTheme(search) {
+  const params = new URLSearchParams(String(search ?? ""));
+  const candidate = String(params.get("theme") ?? "").trim();
+  return THEME_MAP.has(candidate) ? candidate : "";
+}
+
 export function getVisibleFieldNames(theme) {
   return isYogaTheme(theme)
     ? [...ALL_FIELD_NAMES]

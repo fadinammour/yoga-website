@@ -30,7 +30,7 @@ const languages: Array<{ code: Lang; label: string; href: string; active: boolea
 
 <details class="lang-dropdown relative">
   <summary
-    class="cursor-pointer select-none inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium tracking-[0.06em] rounded-md border hairline text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
+    class="cursor-pointer select-none inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium tracking-[0.06em] rounded-full border hairline text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
   >
     <span>{t.langMenuLabel}</span>
     <svg
@@ -49,7 +49,7 @@ const languages: Array<{ code: Lang; label: string; href: string; active: boolea
 
   <ul
     aria-label={t.langMenuAria}
-    class="absolute right-0 mt-2 w-36 bg-[var(--color-bg)] border hairline rounded-lg shadow-sm py-1.5 z-40"
+    class="absolute right-0 mt-2 w-36 bg-[var(--color-card)] border hairline rounded-2xl shadow-md py-1.5 z-40"
   >
     {
       languages.map((item) => (

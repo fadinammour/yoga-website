@@ -2,19 +2,20 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  /* Modern, Clean & Subtly Cheerful Palette — edit tokens here to customize */
-  --color-bg: #fcfbf8;
-  --color-surface: #f4f1ea;
-  --color-accent-soft: #ebf2ee;
-  --color-warm-soft: #f9efe6;
-  --color-ink: #1e2422;
-  --color-muted: #525c58;
-  --color-border: #e3ded4;
-  --color-accent: #2f6f5e;
-  --color-accent-hover: #24594b;
-  --color-accent-border: #d5e4dc;
-  --color-warm: #b85d3b;
-  --color-warm-border: #eed9c8;
+  /* Calm Nature "Pierre & Mousse" Palette — edit tokens here to customize */
+  --color-bg: #faf9f5;
+  --color-card: #ffffff;
+  --color-surface: #f2efe9;
+  --color-accent-soft: #ecf1ed;
+  --color-warm-soft: #f4efe8;
+  --color-ink: #1d211e;
+  --color-muted: #525a54;
+  --color-border: #e2ddd4;
+  --color-accent: #365643;
+  --color-accent-hover: #2a4434;
+  --color-accent-border: #d0ddd3;
+  --color-warm: #78573f;
+  --color-warm-border: #e4d8ca;
 
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -45,7 +46,7 @@
   .font-editorial {
     font-family: var(--font-display);
     font-weight: 500;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.028em;
     color: var(--color-ink);
   }
 
@@ -71,11 +72,22 @@
   border-color: var(--color-border);
 }
 
+.surface-elevated,
 .surface-card,
 .surface-accent,
 .surface-warm {
-  border-radius: 0.75rem;
+  border-radius: 1.25rem;
   border: 1px solid var(--color-border);
+}
+
+.surface-elevated {
+  background-color: var(--color-card);
+  box-shadow: 0 2px 16px -6px rgba(29, 33, 30, 0.06);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.surface-elevated:hover {
+  box-shadow: 0 10px 28px -16px rgba(29, 33, 30, 0.12);
 }
 
 .surface-card {
@@ -120,8 +132,8 @@
 
 .studio-card:has(a.studio-card-link:hover) {
   border-color: var(--color-accent);
-  background-color: #e3ede7;
-  box-shadow: 0 8px 24px -16px rgba(30, 36, 34, 0.16);
+  background-color: var(--color-accent-soft);
+  box-shadow: 0 10px 26px -18px rgba(29, 33, 30, 0.14);
 }
 
 .studio-card-arrow {
@@ -139,8 +151,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.45rem;
-  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
   font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 500;
@@ -149,8 +161,8 @@
 
 .btn-primary {
   background-color: var(--color-accent);
-  color: #fcfbf8;
-  transition: background-color 180ms ease, transform 180ms ease;
+  color: var(--color-bg);
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .btn-primary:hover {
@@ -173,7 +185,7 @@
   font-family: var(--font-display);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--color-warm);
 }
@@ -204,7 +216,7 @@ dialog.lightbox-dialog {
   padding: 0;
   border: none;
   background-color: rgba(24, 29, 27, 0.96);
-  color: #fcfbf8;
+  color: var(--color-bg);
 }
 
 dialog.lightbox-dialog::backdrop {
@@ -219,7 +231,7 @@ dialog.lightbox-dialog[open] {
 
 /* Subtle photo zoom on hover */
 .photo-frame {
-  border-radius: 0.625rem;
+  border-radius: 1rem;
 }
 
 .photo-frame img {
@@ -232,10 +244,10 @@ dialog.lightbox-dialog[open] {
 
 /* Accessible contact form controls */
 .form-card {
-  border-radius: 0.875rem;
+  border-radius: 1.25rem;
   border: 1px solid var(--color-border);
-  background-color: #ffffff;
-  box-shadow: 0 1px 2px rgba(30, 36, 34, 0.04), 0 12px 32px -18px rgba(30, 36, 34, 0.08);
+  background-color: var(--color-card);
+  box-shadow: 0 1px 2px rgba(29, 33, 30, 0.04), 0 12px 32px -18px rgba(29, 33, 30, 0.08);
 }
 
 .form-label {
@@ -253,7 +265,7 @@ dialog.lightbox-dialog[open] {
   min-height: 2.85rem;
   padding: 0.65rem 0.9rem;
   border-radius: 0.5rem;
-  border: 1px solid #8c877e;
+  border: 1px solid #858077;
   background-color: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -263,17 +275,17 @@ dialog.lightbox-dialog[open] {
 }
 
 .form-input::placeholder {
-  color: #5c6662;
+  color: #555d57;
 }
 
 .form-input:hover {
-  border-color: #6b665e;
+  border-color: #67625a;
 }
 
 select.form-input {
   appearance: none;
   padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23525c58' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23525a54' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.85rem center;
   background-size: 1rem 1rem;
@@ -281,9 +293,9 @@ select.form-input {
 
 .form-input:focus {
   outline: none;
-  background-color: #ffffff;
+  background-color: var(--color-card);
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(47, 111, 94, 0.14);
+  box-shadow: 0 0 0 3px rgba(54, 86, 67, 0.16);
 }
 
 .form-input[aria-invalid="true"] {
@@ -293,7 +305,7 @@ select.form-input {
 
 .form-input[aria-invalid="true"]:focus {
   border-color: var(--color-warm);
-  box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.15);
+  box-shadow: 0 0 0 3px rgba(120, 87, 63, 0.16);
 }
 
 .form-hint {
@@ -305,7 +317,7 @@ select.form-input {
 .form-error {
   font-size: 0.8125rem;
   line-height: 1.45;
-  color: #9c4424;
+  color: #9b3e22;
   font-weight: 500;
 }
 
@@ -319,6 +331,7 @@ select.form-input {
     scroll-behavior: auto;
   }
   .photo-frame img,
+  .surface-elevated,
   .studio-card,
   .studio-card-arrow,
   .btn-primary,
