@@ -11,11 +11,11 @@ from scripts.models import ImageVariant, LocalizedText, ProcessedImage
 
 TARGET_WIDTHS: tuple[int, ...] = (480, 960, 1600)
 WEBP_QUALITY: int = 82
-CANVAS_BG_RGB: tuple[int, int, int] = (252, 251, 248)  # #FCFBF8
-PLACEHOLDER_SURFACE_RGB: tuple[int, int, int] = (244, 241, 234)  # #F4F1EA
-PLACEHOLDER_BORDER_RGB: tuple[int, int, int] = (227, 222, 212)  # #E3DED4
-PLACEHOLDER_INK_RGB: tuple[int, int, int] = (30, 36, 34)  # #1E2422
-PLACEHOLDER_MUTED_RGB: tuple[int, int, int] = (82, 92, 88)  # #525C58
+CANVAS_BG_RGB: tuple[int, int, int] = (250, 249, 245)  # #FAF9F5
+PLACEHOLDER_SURFACE_RGB: tuple[int, int, int] = (242, 239, 233)  # #F2EFE9
+PLACEHOLDER_BORDER_RGB: tuple[int, int, int] = (226, 221, 212)  # #E2DDD4
+PLACEHOLDER_INK_RGB: tuple[int, int, int] = (29, 33, 30)  # #1D211E
+PLACEHOLDER_MUTED_RGB: tuple[int, int, int] = (82, 90, 84)  # #525A54
 
 _HEIF_REGISTERED: bool | None = None
 

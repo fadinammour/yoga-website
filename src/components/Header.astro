@@ -24,7 +24,7 @@ const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
 }));
 ---
 
-<header class="border-b hairline bg-[var(--color-bg)]/95 sticky top-0 z-30 backdrop-blur-xs">
+<header class="border-b hairline bg-[var(--color-bg)]/85 sticky top-0 z-30 backdrop-blur-md">
   <div class="editorial-container flex items-center justify-between py-5">
     <a
       href={homeHref}
@@ -43,7 +43,7 @@ const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
             class:list={[
               "transition-colors py-1",
               item.active
-                ? "text-[var(--color-accent)] font-medium underline decoration-[var(--color-warm)] decoration-2"
+                ? "text-[var(--color-accent)] font-medium underline decoration-[var(--color-accent)] decoration-2 underline-offset-8"
                 : "text-[var(--color-muted)] hover:text-[var(--color-ink)]",
             ]}
           >
@@ -64,7 +64,7 @@ const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
       <details class="mobile-nav relative">
         <summary
           aria-label={t.menuLabel}
-          class="cursor-pointer select-none inline-flex items-center justify-center p-2 rounded-md border hairline text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
+          class="cursor-pointer select-none inline-flex items-center justify-center p-2 rounded-full border hairline text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
         >
           <svg
             class="w-5 h-5"
@@ -83,7 +83,7 @@ const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
         </summary>
         <nav
           aria-label={t.mobileNavAria}
-          class="absolute right-0 mt-2 w-56 bg-[var(--color-bg)] border hairline rounded-lg shadow-sm py-3 px-4 flex flex-col gap-3 text-sm z-40"
+          class="absolute right-0 mt-2 w-56 bg-[var(--color-card)] border hairline rounded-2xl shadow-md py-3 px-4 flex flex-col gap-3 text-sm z-40"
         >
           <a
             href={homeHref}
