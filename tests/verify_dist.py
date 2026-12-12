@@ -311,6 +311,25 @@ def test_yoga_and_home_pages_render_studio_links():
                 )
 
 
+def test_zoom_and_private_flagship_hierarchy_and_preselected_ctas():
+    manifest = _load_manifest()
+    for lang in ("fr", "en"):
+        home_html = (DIST / f"{lang}/index.html").read_text(encoding="utf-8")
+        yoga_html = (DIST / f"{lang}/yoga/index.html").read_text(encoding="utf-8")
 
+        for label, html in ((f"{lang}/home", home_html), (f"{lang}/yoga", yoga_html)):
+            assert "?theme=zoom_classes" in html, f"Missing preselected Zoom CTA in {label}"
+            assert "?theme=private_classes" in html, f"Missing preselected Private CTA in {label}"
+            assert "surface-elevated" in html, f"Missing .surface-elevated flagship card in {label}"
 
+            zoom_pos = html.index("?theme=zoom_classes")
+            private_pos = html.index("?theme=private_classes")
+            studios = manifest.get("classes", {}).get("studios", {}).get(lang, [])
+            first_studio_urls = [s.get("url") for s in studios if s.get("url")]
+            if first_studio_urls:
+                studio_pos = html.index(first_studio_urls[0])
+                assert zoom_pos < studio_pos, f"Zoom CTA should precede studio links in {label}"
+                assert private_pos < studio_pos, f"Private CTA should precede studio links in {label}"
 
+    fr_home = (DIST / "fr/index.html").read_text(encoding="utf-8")
+    assert 'content="#FAF9F5"' in fr_home, "Expected updated Pierre & Mousse theme-color #FAF9F5"

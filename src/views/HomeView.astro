@@ -10,7 +10,7 @@ import {
   hasIyengarPage,
 } from "../lib/content";
 import type { Lang } from "../lib/types";
-import { getLocalizedPath } from "../lib/urls";
+import { getContactPath, getLocalizedPath } from "../lib/urls";
 
 interface Props {
   lang: Lang;
@@ -28,7 +28,8 @@ const firstBio = bioParagraphs[0] || "";
 const teaserBioParagraphs =
   bioParagraphs.length > 1 ? bioParagraphs.slice(1, 3) : bioParagraphs.slice(0, 2);
 const studiosPreview = content.classes.studios[lang].slice(0, 3);
-const zoomPreview = content.classes.zoom[lang][0] || "";
+const zoomParagraphs = content.classes.zoom[lang];
+const privateParagraphs = content.classes.private[lang];
 ---
 
 <BaseLayout
@@ -38,8 +39,8 @@ const zoomPreview = content.classes.zoom[lang][0] || "";
   description={t.home.metaDescription}
   ogImage={heroImage}
 >
-  <!-- Modern Yoga-First Hero -->
-  <section class="editorial-container pt-14 sm:pt-20 pb-16 sm:pb-24">
+  <!-- Calm Yoga-First Hero -->
+  <section class="editorial-container pt-16 sm:pt-24 pb-16 sm:pb-24">
     <div
       class:list={[
         "grid gap-12 lg:gap-16 items-center",
@@ -104,66 +105,127 @@ const zoomPreview = content.classes.zoom[lang][0] || "";
     </div>
   </section>
 
-  <!-- Primary Focus: Yoga Teaching & Optional Yoga Iyengar -->
-  <section class="border-t hairline py-16 sm:py-22">
-    <div class="editorial-container grid md:grid-cols-12 gap-8">
-      <div class="md:col-span-7 surface-accent p-8 sm:p-10 flex flex-col justify-between gap-6">
-        <div>
-          <p class="eyebrow">{t.home.yogaSectionEyebrow}</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold mt-3">
-            {t.home.yogaSectionHeading}
-          </h2>
-          {
-            studiosPreview.length > 0 && (
-              <ul class="mt-6 space-y-3 text-sm text-[var(--color-muted)]">
-                {studiosPreview.map((item) => (
-                  <li class="border-b border-[var(--color-accent-border)] pb-3 last:border-b-0">
-                    {item.day || item.time ? (
-                      <div class="flex flex-wrap gap-x-2">
-                        {item.day && (
-                          <span class="text-[var(--color-ink)] font-medium">
-                            {item.day}
-                          </span>
-                        )}
-                        {item.time && <span>· {item.time}</span>}
-                        {item.url ? (
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="text-[var(--color-ink)] font-medium hover:text-[var(--color-accent)] hover:underline"
-                          >
-                            · {item.studio} <span aria-hidden="true">↗</span>
-                          </a>
-                        ) : (
-                          <span class="text-[var(--color-ink)]">· {item.studio}</span>
-                        )}
-                        {item.address && <span>({item.address})</span>}
-                      </div>
-                    ) : item.url ? (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-0.5"
-                      >
-                        <span>
-                          <span class="text-[var(--color-ink)] font-medium group-hover:text-[var(--color-accent)] group-hover:underline transition-colors">
-                            {item.studio}
-                          </span>
-                          {item.address && (
-                            <span class="block text-xs sm:text-sm text-[var(--color-muted)] mt-0.5">
-                              {item.address}
-                            </span>
-                          )}
-                        </span>
-                        <span class="text-xs font-medium text-[var(--color-accent)] shrink-0">
-                          {t.yoga.studioWebsite} <span aria-hidden="true">↗</span>
-                        </span>
-                      </a>
-                    ) : (
-                      <div>
+  <!-- Flagship Teaching Section: 50/50 Zoom & Private + Sober Paris Studios Strip -->
+  <section class="border-t hairline py-16 sm:py-24">
+    <div class="editorial-container">
+      <div class="max-w-2xl">
+        <p class="eyebrow">{t.home.yogaSectionEyebrow}</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold mt-3">
+          {t.home.yogaSectionHeading}
+        </h2>
+      </div>
+
+      {
+        (zoomParagraphs.length > 0 || privateParagraphs.length > 0) && (
+          <div
+            class:list={[
+              "mt-10 grid gap-6 lg:gap-8",
+              zoomParagraphs.length > 0 && privateParagraphs.length > 0
+                ? "md:grid-cols-2"
+                : "max-w-2xl",
+            ]}
+          >
+            {zoomParagraphs.length > 0 && (
+              <article class="surface-elevated p-8 sm:p-10 flex flex-col justify-between gap-8">
+                <div>
+                  <p class="eyebrow">{t.home.zoomEyebrow}</p>
+                  <h3 class="text-2xl sm:text-[1.75rem] font-semibold mt-3">
+                    {t.home.zoomHeading}
+                  </h3>
+                  <div class="mt-5 space-y-3.5 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
+                    {zoomParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+                  </div>
+                </div>
+                <div>
+                  <a
+                    href={getContactPath(lang, "zoom_classes")}
+                    class="btn-primary"
+                  >
+                    {t.home.zoomCta}
+                  </a>
+                </div>
+              </article>
+            )}
+
+            {privateParagraphs.length > 0 && (
+              <article class="surface-elevated p-8 sm:p-10 flex flex-col justify-between gap-8">
+                <div>
+                  <p class="eyebrow">{t.home.privateEyebrow}</p>
+                  <h3 class="text-2xl sm:text-[1.75rem] font-semibold mt-3">
+                    {t.home.privateHeading}
+                  </h3>
+                  <div class="mt-5 space-y-3.5 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
+                    {privateParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+                  </div>
+                </div>
+                <div>
+                  <a
+                    href={getContactPath(lang, "private_classes")}
+                    class="btn-primary"
+                  >
+                    {t.home.privateCta}
+                  </a>
+                </div>
+              </article>
+            )}
+          </div>
+        )
+      }
+
+      {
+        studiosPreview.length > 0 && (
+          <div class="surface-card p-6 sm:p-8 mt-6 lg:mt-8">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b hairline">
+              <div>
+                <h3 class="text-base sm:text-lg font-semibold text-[var(--color-ink)]">
+                  {t.home.studiosStripTitle}
+                </h3>
+                <p class="text-sm text-[var(--color-muted)] mt-1">
+                  {t.home.studiosStripNote}
+                </p>
+              </div>
+              <a
+                href={getLocalizedPath(lang, "yoga")}
+                class="text-sm font-medium text-[var(--color-accent)] hover:underline shrink-0"
+              >
+                {t.home.yogaSectionLink} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <ul class="mt-4 divide-y divide-[var(--color-border)] text-sm text-[var(--color-muted)]">
+              {studiosPreview.map((item) => (
+                <li class="py-3 first:pt-1 last:pb-0">
+                  {item.day || item.time ? (
+                    <div class="flex flex-wrap gap-x-2">
+                      {item.day && (
                         <span class="text-[var(--color-ink)] font-medium">
+                          {item.day}
+                        </span>
+                      )}
+                      {item.time && <span>· {item.time}</span>}
+                      {item.url ? (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-[var(--color-ink)] font-medium hover:text-[var(--color-accent)] hover:underline"
+                        >
+                          · {item.studio} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <span class="text-[var(--color-ink)]">· {item.studio}</span>
+                      )}
+                      {item.address && <span>({item.address})</span>}
+                    </div>
+                  ) : item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-0.5"
+                    >
+                      <span>
+                        <span class="text-[var(--color-ink)] font-medium group-hover:text-[var(--color-accent)] group-hover:underline transition-colors">
                           {item.studio}
                         </span>
                         {item.address && (
@@ -171,34 +233,38 @@ const zoomPreview = content.classes.zoom[lang][0] || "";
                             {item.address}
                           </span>
                         )}
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )
-          }
-          {
-            zoomPreview && (
-              <p class="text-sm text-[var(--color-muted)] mt-4 leading-relaxed">
-                {zoomPreview}
-              </p>
-            )
-          }
-        </div>
-        <div>
-          <a
-            href={getLocalizedPath(lang, "yoga")}
-            class="text-sm font-medium text-[var(--color-accent)] hover:underline"
-          >
-            {t.home.yogaSectionLink} →
-          </a>
-        </div>
-      </div>
+                      </span>
+                      <span class="text-xs font-medium text-[var(--color-accent)] shrink-0">
+                        {t.yoga.studioWebsite} <span aria-hidden="true">↗</span>
+                      </span>
+                    </a>
+                  ) : (
+                    <div>
+                      <span class="text-[var(--color-ink)] font-medium">
+                        {item.studio}
+                      </span>
+                      {item.address && (
+                        <span class="block text-xs sm:text-sm text-[var(--color-muted)] mt-0.5">
+                          {item.address}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
 
-      {
-        showIyengar ? (
-          <div class="md:col-span-5 surface-warm p-8 sm:p-10 flex flex-col justify-between gap-6">
+  <!-- Balanced Method & Teacher Story Section -->
+  <section class="editorial-container pb-16 sm:pb-24">
+    {
+      showIyengar ? (
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <div class="surface-accent p-8 sm:p-10 flex flex-col justify-between gap-6">
             <div>
               <p class="eyebrow">{t.home.iyengarCardEyebrow}</p>
               <h2 class="text-2xl sm:text-3xl font-semibold mt-3">
@@ -213,20 +279,20 @@ const zoomPreview = content.classes.zoom[lang][0] || "";
             <div>
               <a
                 href={getLocalizedPath(lang, "iyengar")}
-                class="text-sm font-medium text-[var(--color-warm)] hover:underline"
+                class="text-sm font-medium text-[var(--color-accent)] hover:underline"
               >
-                {t.home.iyengarCardLink} →
+                {t.home.iyengarCardLink} <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
-        ) : (
-          <div class="md:col-span-5 surface-card p-8 sm:p-10 flex flex-col justify-between gap-6">
+
+          <div class="surface-card p-8 sm:p-10 flex flex-col justify-between gap-6">
             <div>
               <p class="eyebrow">{t.home.aboutTeaserLabel}</p>
               <h2 class="text-2xl sm:text-3xl font-semibold mt-3">
                 {t.home.aboutTeaserHeading}
               </h2>
-              <div class="mt-5 space-y-3 text-sm text-[var(--color-muted)] leading-relaxed">
+              <div class="mt-5 space-y-3 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
                 {teaserBioParagraphs.map((paragraph) => <p>{paragraph}</p>)}
               </div>
             </div>
@@ -235,38 +301,34 @@ const zoomPreview = content.classes.zoom[lang][0] || "";
                 href={getLocalizedPath(lang, "about")}
                 class="text-sm font-medium text-[var(--color-accent)] hover:underline"
               >
-                {t.home.aboutTeaserLink} →
+                {t.home.aboutTeaserLink} <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
-        )
-      }
-    </div>
-  </section>
-
-  <!-- Teacher Background Band (when Iyengar card takes the upper right slot) -->
-  {
-    showIyengar && teaserBioParagraphs.length > 0 && (
-      <section class="editorial-container pb-16 sm:pb-20">
-        <div class="surface-card p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        </div>
+      ) : (
+        <div class="surface-card p-8 sm:p-10 flex flex-col justify-between gap-6">
           <div class="max-w-2xl">
             <p class="eyebrow">{t.home.aboutTeaserLabel}</p>
-            <h2 class="text-2xl sm:text-3xl font-semibold mt-2">
+            <h2 class="text-2xl sm:text-3xl font-semibold mt-3">
               {t.home.aboutTeaserHeading}
             </h2>
-            <div class="mt-4 space-y-3 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
+            <div class="mt-5 space-y-3 text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
               {teaserBioParagraphs.map((paragraph) => <p>{paragraph}</p>)}
             </div>
           </div>
-          <div class="shrink-0">
-            <a href={getLocalizedPath(lang, "about")} class="btn-secondary">
-              {t.home.aboutTeaserLink} →
+          <div>
+            <a
+              href={getLocalizedPath(lang, "about")}
+              class="text-sm font-medium text-[var(--color-accent)] hover:underline"
+            >
+              {t.home.aboutTeaserLink} <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
-      </section>
-    )
-  }
+      )
+    }
+  </section>
 
   <!-- Secondary / Personal Hobby Photo Journal -->
   {
