@@ -11,6 +11,7 @@ import {
   isValidOptionalPhone,
   validateContactForm,
   buildSubmissionPayload,
+  resolvePreselectedTheme,
 } from "../src/lib/contact-form-core.mjs";
 
 const VALID_YOGA_INPUT = {
@@ -229,4 +230,15 @@ test("getVisibleFieldNames omits level unless a yoga theme is selected", () => {
   assert.equal(getVisibleFieldNames("other").includes("level"), false);
   assert.equal(getVisibleFieldNames("zoom_classes").includes("level"), true);
   assert.equal(getVisibleFieldNames("studio_classes").includes("level"), true);
+});
+
+test("resolvePreselectedTheme accepts canonical themes and rejects unknown or legacy values", () => {
+  assert.equal(resolvePreselectedTheme("?theme=zoom_classes"), "zoom_classes");
+  assert.equal(resolvePreselectedTheme("?theme=private_classes"), "private_classes");
+  assert.equal(resolvePreselectedTheme("theme=studio_classes&utm=home"), "studio_classes");
+  assert.equal(resolvePreselectedTheme("?theme=other"), "other");
+  assert.equal(resolvePreselectedTheme("?theme=photography"), "");
+  assert.equal(resolvePreselectedTheme("?theme=workshops"), "");
+  assert.equal(resolvePreselectedTheme("?theme=<script>"), "");
+  assert.equal(resolvePreselectedTheme(""), "");
 });

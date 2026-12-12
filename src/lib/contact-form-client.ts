@@ -4,6 +4,7 @@ import {
   buildSubmissionPayload,
   getVisibleFieldNames,
   isYogaTheme,
+  resolvePreselectedTheme,
   validateContactForm,
 } from "./contact-form-core.mjs";
 
@@ -310,6 +311,13 @@ export function initContactForm(form: HTMLFormElement, copy: ContactClientCopy):
     control.addEventListener("input", () => {
       if (touched.has(field)) revalidateTouched();
     });
+  }
+
+  if (!els.fields.theme.value && typeof window !== "undefined") {
+    const preselected = resolvePreselectedTheme(window.location.search);
+    if (preselected) {
+      els.fields.theme.value = preselected;
+    }
   }
 
   syncLevelVisibility();
