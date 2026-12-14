@@ -37,6 +37,12 @@ const year = new Date().getFullYear();
             </a>
           ))
         }
+        <a
+          href={getLocalizedPath(lang, "private")}
+          class="hover:text-[var(--color-accent)] transition-colors"
+        >
+          {t.nav.private}
+        </a>
       </nav>
     </div>
 

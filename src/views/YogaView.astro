@@ -80,12 +80,18 @@ const hasTimetable = studios.some((cls) => Boolean(cls.day || cls.time));
                   {privateParagraphs.map((paragraph) => <p>{paragraph}</p>)}
                 </div>
               </div>
-              <div>
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <a
                   href={getContactPath(lang, "private_classes")}
                   class="btn-primary"
                 >
                   {t.yoga.privateCta}
+                </a>
+                <a
+                  href={getLocalizedPath(lang, "private")}
+                  class="text-sm font-medium text-[var(--color-accent)] hover:underline underline-offset-4"
+                >
+                  {t.yoga.privateMoreLink} →
                 </a>
               </div>
             </article>

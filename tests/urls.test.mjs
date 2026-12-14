@@ -52,6 +52,14 @@ test("getLocalizedPath and getAlternatePath map FR <-> EN routes including album
     getAlternatePath("fr", "iyengar", undefined, "/yoga-website"),
     "/yoga-website/en/iyengar-yoga/"
   );
+  assert.equal(
+    getLocalizedPath("fr", "private", undefined, "/yoga-website"),
+    "/yoga-website/fr/cours-prives/"
+  );
+  assert.equal(
+    getAlternatePath("fr", "private", undefined, "/yoga-website"),
+    "/yoga-website/en/private-classes/"
+  );
 });
 
 test("getContactPath preserves trailing slash and base path before theme query parameter", () => {

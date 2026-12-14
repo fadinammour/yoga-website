@@ -8,6 +8,7 @@ export interface UiStrings {
   nav: {
     home: string;
     yoga: string;
+    private: string;
     iyengar: string;
     gallery: string;
     about: string;
@@ -30,6 +31,7 @@ export interface UiStrings {
     privateEyebrow: string;
     privateHeading: string;
     privateCta: string;
+    privateMoreLink: string;
     studiosStripTitle: string;
     studiosStripNote: string;
     yogaSectionLink: string;
@@ -62,8 +64,27 @@ export interface UiStrings {
     privateEyebrow: string;
     privateHeading: string;
     privateCta: string;
+    privateMoreLink: string;
     bookCta: string;
     emptySchedule: string;
+  };
+  privateClasses: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    formatsHeading: string;
+    formats: Array<{ eyebrow: string; title: string; detail: string }>;
+    equipmentEyebrow: string;
+    equipmentHeading: string;
+    equipmentIntro: string;
+    equipmentSteps: Array<{ title: string; detail: string }>;
+    practicalHeading: string;
+    practicalItems: Array<{ label: string; value: string }>;
+    ctaContact: string;
+    ctaAllClasses: string;
+    ctaIyengar: string;
   };
   iyengar: {
     metaTitle: string;
@@ -180,6 +201,7 @@ export const ui: Record<Lang, UiStrings> = {
     nav: {
       home: "Accueil",
       yoga: "Cours de yoga",
+      private: "Cours privés",
       iyengar: "Yoga Iyengar",
       gallery: "Carnet photo",
       about: "Me connaître",
@@ -199,9 +221,10 @@ export const ui: Record<Lang, UiStrings> = {
       zoomEyebrow: "En direct · Où que vous soyez",
       zoomHeading: "Cours sur Zoom",
       zoomCta: "Recevoir les créneaux & le lien Zoom",
-      privateEyebrow: "Sur mesure · Paris · FR / EN / ES",
+      privateEyebrow: "Sur mesure · Paris & Zoom · FR / EN / ES",
       privateHeading: "Cours privés",
       privateCta: "Demander un cours privé",
+      privateMoreLink: "En savoir plus",
       studiosStripTitle: "En studio à Paris",
       studiosStripNote: "J'enseigne également chaque semaine en cours collectifs à Paris :",
       yogaSectionLink: "Tous les détails des cours",
@@ -220,7 +243,7 @@ export const ui: Record<Lang, UiStrings> = {
       metaTitle: "Cours de Yoga",
       metaDescription: "Cours collectifs de Yoga Iyengar en salle à Paris, séances en direct sur Zoom et cours privés.",
       heading: "Cours de yoga",
-      intro: "Pratiquez en direct depuis chez vous sur Zoom, en séance privée sur mesure à Paris (en français, anglais ou espagnol), ou en cours collectifs en salle.",
+      intro: "Pratiquez en direct depuis chez vous sur Zoom, en séance privée sur mesure à Paris ou en ligne (en français, anglais ou espagnol), ou en cours collectifs en salle.",
       iyengarBannerEyebrow: "La méthode",
       iyengarBannerText: "Envie d'en savoir plus sur la précision, les supports et l'esprit du Yoga Iyengar ?",
       iyengarBannerLink: "Découvrir le Yoga Iyengar",
@@ -231,11 +254,60 @@ export const ui: Record<Lang, UiStrings> = {
       zoomEyebrow: "En direct · Où que vous soyez",
       zoomHeading: "Cours sur Zoom",
       zoomCta: "Recevoir les créneaux & le lien Zoom",
-      privateEyebrow: "Sur mesure · Paris · FR / EN / ES",
+      privateEyebrow: "Sur mesure · Paris & Zoom · FR / EN / ES",
       privateHeading: "Cours privés",
       privateCta: "Demander un cours privé",
+      privateMoreLink: "Voir les détails des cours privés",
       bookCta: "Me contacter pour rejoindre un cours ou recevoir le lien Zoom",
       emptySchedule: "Les informations sur les cours en salle seront bientôt mises à jour.",
+    },
+    privateClasses: {
+      metaTitle: "Cours privés de Yoga à Paris & sur Zoom",
+      metaDescription: "Cours particuliers de Yoga Iyengar à Paris (à domicile ou en salle) et en direct sur Zoom, en individuel ou en petit groupe, adaptés au matériel disponible chez vous.",
+      eyebrow: "Sur mesure · Paris & Zoom · FR / EN / ES",
+      heading: "Cours privés de yoga",
+      intro: "Un accompagnement attentif et progressif, construit autour de votre corps, de votre rythme et de vos objectifs — en individuel, en petit groupe ou en direct sur Zoom.",
+      formatsHeading: "Trois formats selon vos envies",
+      formats: [
+        {
+          eyebrow: "Individuel · Paris",
+          title: "À domicile ou en salle",
+          detail: "Une séance entièrement dédiée à votre pratique, pour débuter sereinement, approfondir le Yoga Iyengar ou travailler des besoins particuliers (mobilité, dos, reprise, souffle).",
+        },
+        {
+          eyebrow: "Petit groupe",
+          title: "Entre proches ou collègues",
+          detail: "En duo, entre amis, en famille ou au sein d'une petite équipe à Paris : la convivialité d'une pratique partagée avec des ajustements précis pour chacun.",
+        },
+        {
+          eyebrow: "En direct · Où que vous soyez",
+          title: "Cours privé sur Zoom",
+          detail: "Le même suivi sur mesure en visioconférence, idéal si vous voyagez, travaillez depuis chez vous ou habitez en dehors de Paris.",
+        },
+      ],
+      equipmentEyebrow: "Matériel & supports",
+      equipmentHeading: "Une pratique adaptable au matériel dont vous disposez",
+      equipmentIntro: "Pas besoin d'être équipé comme un studio pour commencer. Dans l'esprit du Yoga Iyengar, chaque séance s'adapte à ce que vous avez sous la main et évolue avec vous.",
+      equipmentSteps: [
+        {
+          title: "Avec les objets de la maison",
+          detail: "Un tapis, un mur dégagé, une chaise stable, une couverture ferme, des livres épais ou une ceinture suffisent pour construire des postures précises et sûres.",
+        },
+        {
+          title: "Jusqu'aux équipements dédiés",
+          detail: "Si vous disposez déjà de briques, sangles, couvertures de yoga, chaise ou bolster — ou si vous souhaitez vous équiper progressivement — nous les intégrons pleinement à votre progression.",
+        },
+      ],
+      practicalHeading: "En pratique",
+      practicalItems: [
+        { label: "Lieux", value: "À domicile ou en salle à Paris, et en direct sur Zoom" },
+        { label: "Formats", value: "Séance individuelle ou en petit groupe" },
+        { label: "Niveaux", value: "Tous niveaux et tous âges, du débutant complet au pratiquant régulier" },
+        { label: "Langues", value: "Français, anglais ou espagnol" },
+      ],
+      ctaContact: "Demander un cours privé",
+      ctaAllClasses: "Voir tous les cours de yoga",
+      ctaIyengar: "Découvrir le Yoga Iyengar",
     },
     iyengar: {
       metaTitle: "Le Yoga Iyengar",
@@ -377,6 +449,7 @@ export const ui: Record<Lang, UiStrings> = {
     nav: {
       home: "Home",
       yoga: "Yoga Classes",
+      private: "Private Classes",
       iyengar: "Iyengar Yoga",
       gallery: "Photo Journal",
       about: "My Story",
@@ -396,9 +469,10 @@ export const ui: Record<Lang, UiStrings> = {
       zoomEyebrow: "Live online · Wherever you are",
       zoomHeading: "Live Zoom classes",
       zoomCta: "Request schedule & Zoom link",
-      privateEyebrow: "Tailored · Paris · EN / FR / ES",
+      privateEyebrow: "Tailored · Paris & Zoom · EN / FR / ES",
       privateHeading: "Private sessions",
       privateCta: "Inquire about private sessions",
+      privateMoreLink: "Learn more",
       studiosStripTitle: "In Paris studios",
       studiosStripNote: "I also teach weekly in-person group classes in Paris:",
       yogaSectionLink: "All class details",
@@ -417,7 +491,7 @@ export const ui: Record<Lang, UiStrings> = {
       metaTitle: "Yoga Classes",
       metaDescription: "In-person Iyengar Yoga classes in Paris studios, live Zoom classes, and private sessions.",
       heading: "Yoga classes",
-      intro: "Practice live from home on Zoom, in tailored one-on-one sessions in Paris (in English, French, or Spanish), or in Paris group studios.",
+      intro: "Practice live from home on Zoom, in tailored private sessions in Paris or online (in English, French, or Spanish), or in Paris group studios.",
       iyengarBannerEyebrow: "The method",
       iyengarBannerText: "Curious about alignment, props, and the spirit of Iyengar Yoga?",
       iyengarBannerLink: "Discover Iyengar Yoga",
@@ -428,11 +502,60 @@ export const ui: Record<Lang, UiStrings> = {
       zoomEyebrow: "Live online · Wherever you are",
       zoomHeading: "Live Zoom classes",
       zoomCta: "Request schedule & Zoom link",
-      privateEyebrow: "Tailored · Paris · EN / FR / ES",
+      privateEyebrow: "Tailored · Paris & Zoom · EN / FR / ES",
       privateHeading: "Private sessions",
       privateCta: "Inquire about private sessions",
+      privateMoreLink: "Explore private classes",
       bookCta: "Get in touch to join a class or request the Zoom link",
       emptySchedule: "In-person studio details will be updated shortly.",
+    },
+    privateClasses: {
+      metaTitle: "Private Yoga Classes in Paris & on Zoom",
+      metaDescription: "Private Iyengar Yoga sessions in Paris (at home or in studio) and live on Zoom, one-on-one or in small groups, adapted to the equipment you have available.",
+      eyebrow: "Tailored · Paris & Zoom · EN / FR / ES",
+      heading: "Private yoga classes",
+      intro: "Attentive, progressive guidance shaped around your body, pace, and goals — one-on-one, in a small group, or live on Zoom.",
+      formatsHeading: "Three ways to practice",
+      formats: [
+        {
+          eyebrow: "One-on-one · Paris",
+          title: "At home or in studio",
+          detail: "A session fully dedicated to your practice — whether starting with solid foundations, deepening Iyengar alignment, or addressing specific needs (mobility, back care, recovery, breath).",
+        },
+        {
+          eyebrow: "Small group",
+          title: "With friends, family, or colleagues",
+          detail: "Duos, friends, family, or small workplace groups in Paris: the warmth of practicing together with attentive individual adjustments for each person.",
+        },
+        {
+          eyebrow: "Live online · Anywhere",
+          title: "Private sessions on Zoom",
+          detail: "The same tailored guidance live via video, ideal when traveling, working from home, or living outside Paris.",
+        },
+      ],
+      equipmentEyebrow: "Props & equipment",
+      equipmentHeading: "Adapted to whatever equipment you have",
+      equipmentIntro: "You do not need a fully equipped studio to begin. In the spirit of Iyengar Yoga, every session adapts to what you already have and grows with your practice.",
+      equipmentSteps: [
+        {
+          title: "Starting with everyday household items",
+          detail: "A mat, a clear wall, a sturdy chair, a firm blanket, thick books, or a belt are enough to build safe, well-aligned postures right at home.",
+        },
+        {
+          title: "Up to dedicated yoga props",
+          detail: "If you already have blocks, straps, yoga blankets, a yoga chair, or a bolster — or choose to add them over time — we integrate them fully into your progression.",
+        },
+      ],
+      practicalHeading: "Practical details",
+      practicalItems: [
+        { label: "Location", value: "At home or in studio in Paris, and live on Zoom" },
+        { label: "Formats", value: "One-on-one or small-group sessions" },
+        { label: "Levels", value: "All levels and ages, from complete beginners to experienced practitioners" },
+        { label: "Languages", value: "English, French, or Spanish" },
+      ],
+      ctaContact: "Inquire about private classes",
+      ctaAllClasses: "View all yoga classes",
+      ctaIyengar: "Discover Iyengar Yoga",
     },
     iyengar: {
       metaTitle: "Iyengar Yoga",
