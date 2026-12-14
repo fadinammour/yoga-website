@@ -265,22 +265,36 @@ def test_header_has_hamburger_icon_and_language_dropdown():
     ):
         assert 'class="lang-dropdown' in html, f"Missing .lang-dropdown in {label}"
         assert re.search(
-            rf"<summary\b[^>]*>.*?{expected_lang_box}.*?</summary>",
+            rf'<button\b[^>]*popovertarget="lang-menu-desktop"[^>]*>.*?{expected_lang_box}.*?</button>',
             html,
             re.DOTALL,
-        ), f"Missing '{expected_lang_box}' dropdown trigger in {label}"
+        ), f"Missing desktop '{expected_lang_box}' popover trigger in {label}"
+        assert re.search(
+            rf'<button\b[^>]*popovertarget="lang-menu-mobile"[^>]*>.*?{expected_lang_box}.*?</button>',
+            html,
+            re.DOTALL,
+        ), f"Missing mobile '{expected_lang_box}' popover trigger in {label}"
+        assert 'id="lang-menu-desktop" popover="auto"' in html, (
+            f"Missing desktop language popover='auto' in {label}"
+        )
+        assert 'id="lang-menu-mobile" popover="auto"' in html, (
+            f"Missing mobile language popover='auto' in {label}"
+        )
         assert 'hreflang="fr"' in html and "Français" in html
         assert 'hreflang="en"' in html and "English" in html
 
         mobile_menu = re.search(
-            r'<details\b[^>]*class="mobile-nav[^"]*"[^>]*>\s*<summary\b[^>]*>(.*?)</summary>',
+            r'<div\b[^>]*class="mobile-nav[^"]*"[^>]*>\s*<button\b[^>]*popovertarget="mobile-nav-popover"[^>]*>(.*?)</button>',
             html,
             re.DOTALL,
         )
-        assert mobile_menu is not None, f"Missing mobile-nav summary in {label}"
-        summary_html = mobile_menu.group(1)
-        assert "<svg" in summary_html, f"Mobile menu trigger must render an SVG icon in {label}"
-        bar_count = len(re.findall(r"<line\b", summary_html))
+        assert mobile_menu is not None, f"Missing mobile-nav popover trigger in {label}"
+        assert 'id="mobile-nav-popover" popover="auto"' in html, (
+            f"Missing mobile-nav popover='auto' in {label}"
+        )
+        trigger_html = mobile_menu.group(1)
+        assert "<svg" in trigger_html, f"Mobile menu trigger must render an SVG icon in {label}"
+        bar_count = len(re.findall(r"<line\b", trigger_html))
         assert bar_count == 3, f"Expected 3 hamburger bars in mobile menu SVG ({label}), found {bar_count}"
 
 
