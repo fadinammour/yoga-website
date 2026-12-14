@@ -375,8 +375,19 @@ def test_private_classes_page_content_links_and_constraints():
 
     fr_home = (DIST / "fr/index.html").read_text(encoding="utf-8")
     en_home = (DIST / "en/index.html").read_text(encoding="utf-8")
-    assert 'href="' in fr_home and "/fr/cours-prives/" in fr_home
-    assert 'href="' in en_home and "/en/private-classes/" in en_home
+    for label, html, private_path, gallery_path in (
+        ("fr", fr_home, "/fr/cours-prives/", "/fr/photographie/"),
+        ("en", en_home, "/en/private-classes/", "/en/photography/"),
+    ):
+        header_nav = re.search(r'<nav aria-label="Navigation"[^>]*>(.*?)</nav>', html, re.DOTALL)
+        assert header_nav is not None, f"Missing desktop header nav in {label}"
+        assert private_path in header_nav.group(1), f"Header nav should link to {private_path} in {label}"
+        assert gallery_path not in header_nav.group(1), f"Header nav should keep 5 links without {gallery_path} in {label}"
+
+        footer_match = re.search(r"<footer\b[^>]*>(.*?)</footer>", html, re.DOTALL)
+        assert footer_match is not None and gallery_path in footer_match.group(1), (
+            f"Footer should keep {gallery_path} accessible in {label}"
+        )
 
     fr_yoga = (DIST / "fr/yoga/index.html").read_text(encoding="utf-8")
     en_yoga = (DIST / "en/yoga/index.html").read_text(encoding="utf-8")
