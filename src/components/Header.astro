@@ -21,6 +21,7 @@ const isYogaActive = route === "yoga" || route === "private";
 const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
   ...item,
   href: getLocalizedPath(lang, item.key),
+  isCurrent: route === item.key,
   active:
     item.key === "gallery"
       ? isGalleryActive
@@ -45,7 +46,7 @@ const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
         navLinks.map((item) => (
           <a
             href={item.href}
-            aria-current={item.active ? "page" : undefined}
+            aria-current={item.isCurrent ? "page" : undefined}
             class:list={[
               "transition-colors py-1",
               item.active
@@ -107,7 +108,7 @@ const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
             navLinks.map((item) => (
               <a
                 href={item.href}
-                aria-current={item.active ? "page" : undefined}
+                aria-current={item.isCurrent ? "page" : undefined}
                 class:list={[
                   "py-1",
                   item.active

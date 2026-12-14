@@ -14,7 +14,10 @@ const content = getSiteContent();
 const showIyengar = hasIyengarPage(content);
 const t = ui[lang];
 const p = t.privateClasses;
-const privateParagraphs = content.classes.private[lang];
+const privateParagraphs =
+  content.classes.private[lang].length > 0
+    ? content.classes.private[lang]
+    : content.classes.private.fr;
 const contactHref = getContactPath(lang, "private_classes");
 ---
 

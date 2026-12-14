@@ -13,6 +13,11 @@ interface Props {
 const { lang, siteTitle, content, showIyengar = false } = Astro.props;
 const t = ui[lang];
 const navItems = getPrimaryNavItems(lang, showIyengar);
+const footerNavItems = [
+  navItems[0],
+  { key: "private" as const, label: t.nav.private },
+  ...navItems.slice(1),
+];
 const year = new Date().getFullYear();
 ---
 
@@ -28,7 +33,7 @@ const year = new Date().getFullYear();
 
       <nav aria-label={t.footerNavAria} class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--color-muted)]">
         {
-          navItems.map((item) => (
+          footerNavItems.map((item) => (
             <a
               href={getLocalizedPath(lang, item.key)}
               class="hover:text-[var(--color-accent)] transition-colors"
@@ -37,12 +42,6 @@ const year = new Date().getFullYear();
             </a>
           ))
         }
-        <a
-          href={getLocalizedPath(lang, "private")}
-          class="hover:text-[var(--color-accent)] transition-colors"
-        >
-          {t.nav.private}
-        </a>
       </nav>
     </div>
 
