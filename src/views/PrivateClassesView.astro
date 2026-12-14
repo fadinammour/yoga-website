@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
 import { ui } from "../i18n/ui";
 import { getSiteContent, hasIyengarPage } from "../lib/content";
 import type { Lang } from "../lib/types";
@@ -14,6 +15,7 @@ const content = getSiteContent();
 const showIyengar = hasIyengarPage(content);
 const t = ui[lang];
 const p = t.privateClasses;
+const portrait = content.site.portraitImage;
 const privateParagraphs =
   content.classes.private[lang].length > 0
     ? content.classes.private[lang]
@@ -26,24 +28,55 @@ const contactHref = getContactPath(lang, "private_classes");
   route="private"
   pageTitle={p.metaTitle}
   description={p.metaDescription}
+  ogImage={portrait}
 >
-  <section class="editorial-container pt-14 sm:pt-20 pb-12">
-    <div class="max-w-3xl">
-      <p class="eyebrow">{p.eyebrow}</p>
-      <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight mt-3">
-        {p.heading}
-      </h1>
-      <p class="text-lg sm:text-xl text-[var(--color-muted)] mt-4 leading-relaxed">
-        {p.intro}
-      </p>
-      <div class="flex flex-wrap gap-3 mt-8">
-        <a href={contactHref} class="btn-primary">
-          {p.ctaContact}
-        </a>
-        <a href={getLocalizedPath(lang, "yoga")} class="btn-secondary">
-          {p.ctaAllClasses}
-        </a>
+  <section class="editorial-container pt-14 sm:pt-20 pb-12 sm:pb-16">
+    <div
+      class:list={[
+        "grid gap-10 lg:gap-14 items-center",
+        portrait ? "lg:grid-cols-12" : "max-w-3xl",
+      ]}
+    >
+      <div class={portrait ? "lg:col-span-7" : ""}>
+        <p class="eyebrow">{p.eyebrow}</p>
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight mt-3">
+          {p.heading}
+        </h1>
+        <p class="text-lg sm:text-xl text-[var(--color-muted)] mt-4 leading-relaxed">
+          {p.intro}
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href={contactHref} class="btn-primary">
+            {p.ctaContact}
+          </a>
+          <a href={getLocalizedPath(lang, "yoga")} class="btn-secondary">
+            {p.ctaAllClasses}
+          </a>
+        </div>
       </div>
+
+      {
+        portrait && (
+          <div class="lg:col-span-5">
+            <figure>
+              <div class="photo-frame overflow-hidden bg-[var(--color-surface)] border hairline">
+                <ResponsiveImage
+                  image={portrait}
+                  alt={portrait.caption[lang] || content.site.title[lang]}
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  eager={true}
+                  class="w-full h-auto block object-cover object-top max-h-[56vh]"
+                />
+              </div>
+              {portrait.caption[lang] && (
+                <figcaption class="text-xs text-[var(--color-muted)] mt-2.5 text-right">
+                  {portrait.caption[lang]}
+                </figcaption>
+              )}
+            </figure>
+          </div>
+        )
+      }
     </div>
   </section>
 
@@ -107,6 +140,34 @@ const contactHref = getContactPath(lang, "private_classes");
           ))
         }
       </div>
+    </div>
+  </section>
+
+  <!-- How it works: 3 simple steps -->
+  <section class="border-t hairline py-16 sm:py-20">
+    <div class="editorial-container">
+      <div class="max-w-2xl">
+        <p class="eyebrow">{p.stepsEyebrow}</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold mt-3">
+          {p.stepsHeading}
+        </h2>
+      </div>
+
+      <ol class="mt-8 grid md:grid-cols-3 gap-6">
+        {
+          p.steps.map((step, index) => (
+            <li class="surface-elevated p-7 sm:p-8">
+              <p class="eyebrow" aria-hidden="true">0{index + 1}</p>
+              <h3 class="text-lg font-semibold text-[var(--color-ink)] mt-3">
+                {step.title}
+              </h3>
+              <p class="text-sm text-[var(--color-muted)] mt-3 leading-relaxed">
+                {step.detail}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 

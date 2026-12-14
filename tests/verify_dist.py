@@ -331,23 +331,26 @@ def test_yoga_and_home_pages_render_studio_links():
 
 def test_zoom_and_private_flagship_hierarchy_and_preselected_ctas():
     manifest = _load_manifest()
-    for lang in ("fr", "en"):
+    for lang, private_path in (("fr", "/fr/cours-prives/"), ("en", "/en/private-classes/")):
         home_html = (DIST / f"{lang}/index.html").read_text(encoding="utf-8")
         yoga_html = (DIST / f"{lang}/yoga/index.html").read_text(encoding="utf-8")
 
-        for label, html in ((f"{lang}/home", home_html), (f"{lang}/yoga", yoga_html)):
-            assert "?theme=zoom_classes" in html, f"Missing preselected Zoom CTA in {label}"
-            assert "?theme=private_classes" in html, f"Missing preselected Private CTA in {label}"
-            assert "surface-elevated" in html, f"Missing .surface-elevated flagship card in {label}"
+        assert "?theme=zoom_classes" in home_html, f"Missing preselected Zoom CTA in {lang}/home"
+        assert private_path in home_html, f"Missing private classes link in {lang}/home"
+        assert "surface-elevated" in home_html, f"Missing .surface-elevated flagship card in {lang}/home"
 
-            zoom_pos = html.index("?theme=zoom_classes")
-            private_pos = html.index("?theme=private_classes")
-            studios = manifest.get("classes", {}).get("studios", {}).get(lang, [])
-            first_studio_urls = [s.get("url") for s in studios if s.get("url")]
-            if first_studio_urls:
-                studio_pos = html.index(first_studio_urls[0])
-                assert zoom_pos < studio_pos, f"Zoom CTA should precede studio links in {label}"
-                assert private_pos < studio_pos, f"Private CTA should precede studio links in {label}"
+        assert "?theme=zoom_classes" in yoga_html, f"Missing preselected Zoom CTA in {lang}/yoga"
+        assert "?theme=private_classes" in yoga_html, f"Missing preselected Private CTA in {lang}/yoga"
+        assert "surface-elevated" in yoga_html, f"Missing .surface-elevated flagship card in {lang}/yoga"
+
+        studios = manifest.get("classes", {}).get("studios", {}).get(lang, [])
+        first_studio_urls = [s.get("url") for s in studios if s.get("url")]
+        if first_studio_urls:
+            studio_url = first_studio_urls[0]
+            assert home_html.index("?theme=zoom_classes") < home_html.index(studio_url)
+            assert home_html.index(private_path) < home_html.index(studio_url)
+            assert yoga_html.index("?theme=zoom_classes") < yoga_html.index(studio_url)
+            assert yoga_html.index("?theme=private_classes") < yoga_html.index(studio_url)
 
     fr_home = (DIST / "fr/index.html").read_text(encoding="utf-8")
     assert 'content="#FAF9F5"' in fr_home, "Expected updated Pierre & Mousse theme-color #FAF9F5"
@@ -363,9 +366,28 @@ def test_private_classes_page_content_links_and_constraints():
         assert "/fr/cours-prives/" in html and "/en/private-classes/" in html, (
             f"Missing bilingual hreflang counterparts in {label}"
         )
+        assert "<ol " in html and ">01<" in html and ">03<" in html, (
+            f"Expected 3-step getting-started flow in {label}"
+        )
 
     assert "gratuit" not in fr_private.lower(), "FR private classes page must not advertise a free first class"
     assert "free" not in en_private.lower(), "EN private classes page must not advertise a free first class"
+
+    fr_home = (DIST / "fr/index.html").read_text(encoding="utf-8")
+    en_home = (DIST / "en/index.html").read_text(encoding="utf-8")
+    for label, html, private_path, gallery_path in (
+        ("fr", fr_home, "/fr/cours-prives/", "/fr/photographie/"),
+        ("en", en_home, "/en/private-classes/", "/en/photography/"),
+    ):
+        header_nav = re.search(r'<nav aria-label="Navigation"[^>]*>(.*?)</nav>', html, re.DOTALL)
+        assert header_nav is not None, f"Missing desktop header nav in {label}"
+        assert private_path in header_nav.group(1), f"Header nav should link to {private_path} in {label}"
+        assert gallery_path not in header_nav.group(1), f"Header nav should keep 5 links without {gallery_path} in {label}"
+
+        footer_match = re.search(r"<footer\b[^>]*>(.*?)</footer>", html, re.DOTALL)
+        assert footer_match is not None and gallery_path in footer_match.group(1), (
+            f"Footer should keep {gallery_path} accessible in {label}"
+        )
 
     fr_yoga = (DIST / "fr/yoga/index.html").read_text(encoding="utf-8")
     en_yoga = (DIST / "en/yoga/index.html").read_text(encoding="utf-8")

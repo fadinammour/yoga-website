@@ -158,18 +158,12 @@ const privateParagraphs = content.classes.private[lang];
                     {privateParagraphs.map((paragraph) => <p>{paragraph}</p>)}
                   </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <div>
                   <a
-                    href={getContactPath(lang, "private_classes")}
+                    href={getLocalizedPath(lang, "private")}
                     class="btn-primary"
                   >
                     {t.home.privateCta}
-                  </a>
-                  <a
-                    href={getLocalizedPath(lang, "private")}
-                    class="text-sm font-medium text-[var(--color-accent)] hover:underline underline-offset-4"
-                  >
-                    {t.home.privateMoreLink} →
                   </a>
                 </div>
               </article>

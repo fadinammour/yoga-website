@@ -14,9 +14,9 @@ const { lang, siteTitle, content, showIyengar = false } = Astro.props;
 const t = ui[lang];
 const navItems = getPrimaryNavItems(lang, showIyengar);
 const footerNavItems = [
-  navItems[0],
-  { key: "private" as const, label: t.nav.private },
-  ...navItems.slice(1),
+  ...navItems.slice(0, -1),
+  { key: "gallery" as const, label: t.nav.gallery },
+  navItems[navItems.length - 1],
 ];
 const year = new Date().getFullYear();
 ---

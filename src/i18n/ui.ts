@@ -31,7 +31,6 @@ export interface UiStrings {
     privateEyebrow: string;
     privateHeading: string;
     privateCta: string;
-    privateMoreLink: string;
     studiosStripTitle: string;
     studiosStripNote: string;
     yogaSectionLink: string;
@@ -80,6 +79,9 @@ export interface UiStrings {
     equipmentHeading: string;
     equipmentIntro: string;
     equipmentSteps: Array<{ title: string; detail: string }>;
+    stepsEyebrow: string;
+    stepsHeading: string;
+    steps: Array<{ title: string; detail: string }>;
     practicalHeading: string;
     practicalItems: Array<{ label: string; value: string }>;
     ctaContact: string;
@@ -223,8 +225,7 @@ export const ui: Record<Lang, UiStrings> = {
       zoomCta: "Recevoir les créneaux & le lien Zoom",
       privateEyebrow: "Sur mesure · Paris & Zoom · FR / EN / ES",
       privateHeading: "Cours privés",
-      privateCta: "Demander un cours privé",
-      privateMoreLink: "En savoir plus",
+      privateCta: "Découvrir les cours privés",
       studiosStripTitle: "En studio à Paris",
       studiosStripNote: "J'enseigne également chaque semaine en cours collectifs à Paris :",
       yogaSectionLink: "Tous les détails des cours",
@@ -296,6 +297,22 @@ export const ui: Record<Lang, UiStrings> = {
         {
           title: "Jusqu'aux équipements dédiés",
           detail: "Si vous disposez déjà de briques, sangles, couvertures de yoga, chaise ou bolster — ou si vous souhaitez vous équiper progressivement — nous les intégrons pleinement à votre progression.",
+        },
+      ],
+      stepsEyebrow: "Déroulement",
+      stepsHeading: "Comment ça se passe ?",
+      steps: [
+        {
+          title: "Vous m'écrivez",
+          detail: "Précisez le format souhaité (individuel, petit groupe ou Zoom), votre niveau et vos disponibilités.",
+        },
+        {
+          title: "Nous organisons la séance",
+          detail: "Nous convenons ensemble du créneau, du lieu (domicile, salle à Paris ou Zoom) et du tarif.",
+        },
+        {
+          title: "Vous pratiquez à votre rythme",
+          detail: "Une séance construite pour vous, progressive et adaptée au matériel dont vous disposez.",
         },
       ],
       practicalHeading: "En pratique",
@@ -471,8 +488,7 @@ export const ui: Record<Lang, UiStrings> = {
       zoomCta: "Request schedule & Zoom link",
       privateEyebrow: "Tailored · Paris & Zoom · EN / FR / ES",
       privateHeading: "Private sessions",
-      privateCta: "Inquire about private sessions",
-      privateMoreLink: "Learn more",
+      privateCta: "Explore private classes",
       studiosStripTitle: "In Paris studios",
       studiosStripNote: "I also teach weekly in-person group classes in Paris:",
       yogaSectionLink: "All class details",
@@ -544,6 +560,22 @@ export const ui: Record<Lang, UiStrings> = {
         {
           title: "Up to dedicated yoga props",
           detail: "If you already have blocks, straps, yoga blankets, a yoga chair, or a bolster — or choose to add them over time — we integrate them fully into your progression.",
+        },
+      ],
+      stepsEyebrow: "Getting started",
+      stepsHeading: "How it works",
+      steps: [
+        {
+          title: "Send a message",
+          detail: "Share your preferred format (one-on-one, small group, or Zoom), experience level, and availability.",
+        },
+        {
+          title: "Plan your session",
+          detail: "We agree together on the time slot, setting (at home, Paris studio, or Zoom), and rate.",
+        },
+        {
+          title: "Practice at your pace",
+          detail: "A progressive session shaped around your needs and adapted to whatever equipment you have.",
         },
       ],
       practicalHeading: "Practical details",
@@ -700,9 +732,9 @@ export function getPrimaryNavItems(lang: Lang, showIyengar: boolean): PrimaryNav
   const nav = ui[lang].nav;
   return [
     { key: "yoga", label: nav.yoga },
+    { key: "private", label: nav.private },
     ...(showIyengar ? [{ key: "iyengar" as RouteKey, label: nav.iyengar }] : []),
     { key: "about", label: nav.about },
-    { key: "gallery", label: nav.gallery },
     { key: "contact", label: nav.contact },
   ];
 }
