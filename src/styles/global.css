@@ -190,20 +190,31 @@
   color: var(--color-warm);
 }
 
-/* Mobile & language dropdown menus without JavaScript */
-details.mobile-nav > summary,
-details.lang-dropdown > summary {
-  list-style: none;
-}
-details.mobile-nav > summary::-webkit-details-marker,
-details.lang-dropdown > summary::-webkit-details-marker {
-  display: none;
-}
-details.lang-dropdown .lang-chevron {
+/* Mobile & language dropdown menus using zero-JS Popover API (native light-dismiss) */
+.lang-dropdown .lang-chevron {
   transition: transform 160ms ease;
 }
-details.lang-dropdown[open] .lang-chevron {
+.lang-dropdown:has([popover]:popover-open) .lang-chevron {
   transform: rotate(180deg);
+}
+
+@supports (position-area: block-end) {
+  .header-popover {
+    inset: auto;
+    margin: 0.5rem 0 0 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-inline, flip-block;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .header-popover {
+    position: fixed;
+    inset: auto;
+    top: 4.5rem;
+    right: clamp(1.25rem, 4vw, 2.5rem);
+    margin: 0;
+  }
 }
 
 /* Native HTML <dialog> Lightbox */
@@ -337,7 +348,7 @@ select.form-input {
   .btn-primary,
   .btn-secondary,
   .form-input,
-  details.lang-dropdown .lang-chevron {
+  .lang-dropdown .lang-chevron {
     transition: none;
   }
   .photo-frame:hover img,

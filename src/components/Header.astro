@@ -61,16 +61,19 @@ const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
 
       <span class="h-3.5 w-px bg-[var(--color-border)]" aria-hidden="true"></span>
 
-      <LanguageMenu lang={lang} route={route} slug={slug} />
+      <LanguageMenu lang={lang} route={route} slug={slug} id="lang-menu-desktop" />
     </nav>
 
-    <!-- Mobile Navigation (Zero-JS native <details>) -->
+    <!-- Mobile Navigation (Zero-JS native Popover API with light-dismiss) -->
     <div class="flex md:hidden items-center gap-2.5">
-      <LanguageMenu lang={lang} route={route} slug={slug} />
+      <LanguageMenu lang={lang} route={route} slug={slug} id="lang-menu-mobile" />
 
-      <details class="mobile-nav relative">
-        <summary
+      <div class="mobile-nav relative">
+        <button
+          type="button"
+          popovertarget="mobile-nav-popover"
           aria-label={t.menuLabel}
+          style="anchor-name: --mobile-nav-popover;"
           class="cursor-pointer select-none inline-flex items-center justify-center p-2 rounded-full border hairline text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
         >
           <svg
@@ -87,41 +90,46 @@ const navLinks = getPrimaryNavItems(lang, showIyengar).map((item) => ({
             <line x1="3" y1="15" x2="17" y2="15" />
           </svg>
           <span class="sr-only">{t.menuLabel}</span>
-        </summary>
-        <nav
-          aria-label={t.mobileNavAria}
-          class="absolute right-0 mt-2 w-56 bg-[var(--color-card)] border hairline rounded-2xl shadow-md py-3 px-4 flex flex-col gap-3 text-sm z-40"
+        </button>
+
+        <div
+          id="mobile-nav-popover"
+          popover="auto"
+          style="position-anchor: --mobile-nav-popover;"
+          class="header-popover w-56 bg-[var(--color-card)] border hairline rounded-2xl shadow-md py-3 px-4"
         >
-          <a
-            href={homeHref}
-            aria-current={route === "home" ? "page" : undefined}
-            class:list={[
-              "py-1",
-              route === "home"
-                ? "text-[var(--color-accent)] font-medium"
-                : "text-[var(--color-muted)]",
-            ]}
-          >
-            {t.nav.home}
-          </a>
-          {
-            navLinks.map((item) => (
-              <a
-                href={item.href}
-                aria-current={item.isCurrent ? "page" : undefined}
-                class:list={[
-                  "py-1",
-                  item.active
-                    ? "text-[var(--color-accent)] font-medium"
-                    : "text-[var(--color-muted)]",
-                ]}
-              >
-                {item.label}
-              </a>
-            ))
-          }
-        </nav>
-      </details>
+          <nav aria-label={t.mobileNavAria} class="flex flex-col gap-3 text-sm">
+            <a
+              href={homeHref}
+              aria-current={route === "home" ? "page" : undefined}
+              class:list={[
+                "py-1",
+                route === "home"
+                  ? "text-[var(--color-accent)] font-medium"
+                  : "text-[var(--color-muted)]",
+              ]}
+            >
+              {t.nav.home}
+            </a>
+            {
+              navLinks.map((item) => (
+                <a
+                  href={item.href}
+                  aria-current={item.isCurrent ? "page" : undefined}
+                  class:list={[
+                    "py-1",
+                    item.active
+                      ? "text-[var(--color-accent)] font-medium"
+                      : "text-[var(--color-muted)]",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+      </div>
     </div>
   </div>
 </header>
