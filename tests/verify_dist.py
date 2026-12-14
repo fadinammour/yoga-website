@@ -25,12 +25,14 @@ def test_all_expected_routes_exist():
         "404.html",
         "fr/index.html",
         "fr/yoga/index.html",
+        "fr/cours-prives/index.html",
         "fr/photographie/index.html",
         "fr/a-propos/index.html",
         "fr/contact/index.html",
         "fr/mentions-legales/index.html",
         "en/index.html",
         "en/yoga/index.html",
+        "en/private-classes/index.html",
         "en/photography/index.html",
         "en/about/index.html",
         "en/contact/index.html",
@@ -61,11 +63,13 @@ def test_text_pages_ship_zero_javascript():
     zero_js_pages = [
         "fr/index.html",
         "fr/yoga/index.html",
+        "fr/cours-prives/index.html",
         "fr/photographie/index.html",
         "fr/a-propos/index.html",
         "fr/mentions-legales/index.html",
         "en/index.html",
         "en/yoga/index.html",
+        "en/private-classes/index.html",
         "en/photography/index.html",
         "en/about/index.html",
         "en/legal/index.html",
@@ -333,3 +337,23 @@ def test_zoom_and_private_flagship_hierarchy_and_preselected_ctas():
 
     fr_home = (DIST / "fr/index.html").read_text(encoding="utf-8")
     assert 'content="#FAF9F5"' in fr_home, "Expected updated Pierre & Mousse theme-color #FAF9F5"
+
+
+def test_private_classes_page_content_links_and_constraints():
+    fr_private = (DIST / "fr/cours-prives/index.html").read_text(encoding="utf-8")
+    en_private = (DIST / "en/private-classes/index.html").read_text(encoding="utf-8")
+
+    for label, html in (("fr/cours-prives", fr_private), ("en/private-classes", en_private)):
+        assert "?theme=private_classes" in html, f"Missing private_classes contact CTA in {label}"
+        assert "Zoom" in html, f"Expected Zoom private format in {label}"
+        assert "/fr/cours-prives/" in html and "/en/private-classes/" in html, (
+            f"Missing bilingual hreflang counterparts in {label}"
+        )
+
+    assert "gratuit" not in fr_private.lower(), "FR private classes page must not advertise a free first class"
+    assert "free" not in en_private.lower(), "EN private classes page must not advertise a free first class"
+
+    fr_yoga = (DIST / "fr/yoga/index.html").read_text(encoding="utf-8")
+    en_yoga = (DIST / "en/yoga/index.html").read_text(encoding="utf-8")
+    assert "/fr/cours-prives/" in fr_yoga, "FR yoga page should link to /fr/cours-prives/"
+    assert "/en/private-classes/" in en_yoga, "EN yoga page should link to /en/private-classes/"

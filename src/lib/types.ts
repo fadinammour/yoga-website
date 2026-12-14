@@ -3,6 +3,7 @@ export type Lang = "fr" | "en";
 export type RouteKey =
   | "home"
   | "yoga"
+  | "private"
   | "iyengar"
   | "gallery"
   | "album"

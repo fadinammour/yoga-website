@@ -2,6 +2,7 @@ const ROUTE_PATHS = {
   fr: {
     home: "/fr/",
     yoga: "/fr/yoga/",
+    private: "/fr/cours-prives/",
     iyengar: "/fr/yoga-iyengar/",
     gallery: "/fr/photographie/",
     album: "/fr/photographie/",
@@ -12,6 +13,7 @@ const ROUTE_PATHS = {
   en: {
     home: "/en/",
     yoga: "/en/yoga/",
+    private: "/en/private-classes/",
     iyengar: "/en/iyengar-yoga/",
     gallery: "/en/photography/",
     album: "/en/photography/",
@@ -40,7 +42,7 @@ export function withBase(path, base = "/") {
 /**
  * Return the localized URL path for a given language, route key, and optional album slug.
  * @param {"fr"|"en"} lang
- * @param {"home"|"yoga"|"iyengar"|"gallery"|"album"|"about"|"contact"|"legal"} route
+ * @param {"home"|"yoga"|"private"|"iyengar"|"gallery"|"album"|"about"|"contact"|"legal"} route
  * @param {string} [slug]
  * @param {string} [base]
  * @returns {string}
@@ -57,7 +59,7 @@ export function getLocalizedPath(lang, route, slug, base = "/") {
 /**
  * Return the counterpart path in the other language, preserving the current route and album slug.
  * @param {"fr"|"en"} lang
- * @param {"home"|"yoga"|"iyengar"|"gallery"|"album"|"about"|"contact"|"legal"} route
+ * @param {"home"|"yoga"|"private"|"iyengar"|"gallery"|"album"|"about"|"contact"|"legal"} route
  * @param {string} [slug]
  * @param {string} [base]
  * @returns {string}

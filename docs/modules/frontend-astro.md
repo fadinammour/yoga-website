@@ -30,8 +30,8 @@ Renders a zero-bloat, WCAG AA accessible, bilingual (**FR / EN**) static portfol
 | `src/components/AlbumCard.astro` | Reusable album cover card (responsive cover or title fallback, configurable `h2`/`h3` heading, photo count, optional excerpt) shared by `HomeView` and `GalleryView`. |
 | `src/components/ResponsiveImage.astro` | Emits `<img srcset sizes width height loading decoding fetchpriority>` using Pillow WebP variants for zero CLS. |
 | `src/components/Lightbox.astro` | Native HTML `<dialog>` lightbox for album pages with keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`), click-outside-to-close (`#lightbox-stage`), touch swipe, captions, and focus restoration. |
-| `src/views/*.astro` | 8 shared bilingual views (`HomeView`, `YogaView`, `IyengarView`, `GalleryView`, `AlbumView`, `AboutView`, `ContactView`, `LegalView`). `ContactView` renders the private bilingual form posting via CORS-safe `text/plain` JSON to `PUBLIC_CONTACT_FORM_URL` with zero direct personal coordinates. |
-| `src/pages/**` | Thin FR/EN route wrappers, conditional `[...iyengar].astro` routes, dynamic `[slug].astro` album generators, `/` browser-language gateway, and bilingual `404.astro`. |
+| `src/views/*.astro` | 9 shared bilingual views (`HomeView`, `YogaView`, `PrivateClassesView`, `IyengarView`, `GalleryView`, `AlbumView`, `AboutView`, `ContactView`, `LegalView`). `PrivateClassesView` provides a dedicated SEO/landing page for private yoga sessions (individual, small group, Zoom, adaptable equipment), linked from `HomeView`, `YogaView`, and `Footer` while keeping the top header uncluttered. `ContactView` renders the private bilingual form posting via CORS-safe `text/plain` JSON to `PUBLIC_CONTACT_FORM_URL` with zero direct personal coordinates. |
+| `src/pages/**` | Thin FR/EN route wrappers (`cours-prives.astro` / `private-classes.astro`, etc.), conditional `[...iyengar].astro` routes, dynamic `[slug].astro` album generators, `/` browser-language gateway, and bilingual `404.astro`. |
 
 ---
 
@@ -42,6 +42,7 @@ Renders a zero-bloat, WCAG AA accessible, bilingual (**FR / EN**) static portfol
 | Language Gateway | `/` (`preferredLang` → `navigator.language`, `<noscript>` meta refresh fallback to `/fr/`) | — | Inline redirect |
 | `home` | `/fr/` | `/en/` | None |
 | `yoga` | `/fr/yoga/` | `/en/yoga/` | None |
+| `private` | `/fr/cours-prives/` | `/en/private-classes/` | None |
 | `iyengar` *(optional)* | `/fr/yoga-iyengar/` *(generated only when `[YOGA_IYENGAR]` is non-empty)* | `/en/iyengar-yoga/` | None |
 | `gallery` | `/fr/photographie/` | `/en/photography/` | None |
 | `album` | `/fr/photographie/[slug]/` | `/en/photography/[slug]/` | Native `<dialog>` lightbox |
